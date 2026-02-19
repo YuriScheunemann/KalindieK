@@ -1,16 +1,12 @@
 using UnityEngine;
 
-public class Money : MonoBehaviour
+public class Money : MonoBehaviour, IMoney
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
+    public string moneyValuetxt;
+    public int Value => 0;
+   
     void Update()
     {
-        
+        moneyValuetxt = "dinheiro" + Value;
     }
 }
