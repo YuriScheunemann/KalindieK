@@ -22,20 +22,16 @@ public class Desktop : MonoBehaviour, IFlicked
         DesktopObject.SetActive(false);
     }
 
-    void OnMouseDown()
-    {
-        ToggleComputador();
-    }
-
-    void ToggleComputador()
+    public void ToggleComputador()
     {
         isActive = !isActive;
         DesktopObject.SetActive(isActive);
 
         if (isActive)
             Flicked();
+        
         else
-            UnFlicked();
+          UnFlicked();
     }
 
     public void Flicked()

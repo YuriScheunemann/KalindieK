@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class InteractPC : MonoBehaviour
 {
-     public void Update()
+    void Update()
     {
         if (Input.GetMouseButtonDown(0))
         {
@@ -11,14 +11,12 @@ public class InteractPC : MonoBehaviour
 
             if (Physics.Raycast(ray, out hit))
             {
-                GameObject objetoAtingido = hit.transform.gameObject;
+                Desktop desktop = hit.transform.GetComponent<Desktop>();
 
-                var renderer = objetoAtingido.GetComponent<Renderer>();
-                if (renderer != null)
+                if (desktop != null)
                 {
-                    renderer.material.color = Color.red;
+                    desktop.ToggleComputador();
                 }
-
             }
         }
     }
