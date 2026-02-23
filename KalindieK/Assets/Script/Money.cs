@@ -1,12 +1,21 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class Money : MonoBehaviour, IMoney
 {
-    public string moneyValuetxt;
-    public int Value => 0;
+    public Text moneyValuetxt;
+    public int moneyAtualizated;
+    public int moneyPlayer { get; set; }
+
+    void Start()
+    {
+        moneyPlayer = 0;
+    }
    
+
     void Update()
     {
-        moneyValuetxt = "dinheiro" + Value;
+        moneyAtualizated = moneyPlayer;
+        moneyValuetxt.text = moneyAtualizated.ToString();
     }
 }

@@ -1,10 +1,12 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class MoneyTest : MonoBehaviour, IMoney
 {
+    public int moneyPlayer { get; set; }
     public int moneyWin = 0;
-    public string Name => "Value";
-    public int Value => moneyWin;
+    public Text Views;   
+    
 
     private void OnMouseDown()
     {

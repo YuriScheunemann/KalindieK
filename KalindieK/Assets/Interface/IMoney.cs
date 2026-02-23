@@ -2,5 +2,5 @@ using UnityEngine;
 
 public interface IMoney
 {
-    int Value { get; }
+    int moneyPlayer { get; set; }
 }
