@@ -1,9 +1,9 @@
+using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 public class Money : MonoBehaviour, IMoney
 {
-    public Text moneyValuetxt;
+    public TMP_Text moneyValuetxt;
     public int moneyAtualizated;
     public int moneyPlayer { get; set; }
 

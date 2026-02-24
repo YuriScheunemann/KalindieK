@@ -267,7 +267,6 @@ GameObject:
   - component: {fileID: 364335716}
   - component: {fileID: 364335718}
   - component: {fileID: 364335717}
-  - component: {fileID: 364335719}
   m_Layer: 5
   m_Name: MoneyValue
   m_TagString: Untagged
@@ -393,20 +392,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 364335715}
   m_CullTransparentMesh: 1
---- !u!114 &364335719
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 364335715}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Money
-  moneyValuetxt: {fileID: 0}
-  moneyAtualizated: 0
 --- !u!1 &460118379
 GameObject:
   m_ObjectHideFlags: 0
@@ -790,7 +775,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Money
-  moneyValuetxt: {fileID: 0}
+  moneyValuetxt: {fileID: 364335717}
   moneyAtualizated: 0
 --- !u!1 &1712953431
 GameObject:
