@@ -4,18 +4,22 @@ using UnityEngine;
 public class Money : MonoBehaviour, IMoney
 {
     public TMP_Text moneyValuetxt;
-    public int moneyAtualizated;
-    public int moneyPlayer { get; set; }
+    public float moneyAtualizated;
+
+    public float moneyWin = 0;
+    public float moneyPlayer { get; set; }   
+                
 
     void Start()
     {
-        moneyPlayer = 0;
+        moneyPlayer = 0.0f;
+        moneyAtualizated = moneyPlayer;        
     }
    
-
-    void Update()
+    public void OnButtonDown()
     {
-        moneyAtualizated = moneyPlayer;
-        moneyValuetxt.text = moneyAtualizated.ToString();
+        moneyWin += 10.0f;
+        moneyAtualizated = moneyPlayer = moneyWin;
+        moneyValuetxt.text = moneyAtualizated + ".00$".ToString();
     }
 }
