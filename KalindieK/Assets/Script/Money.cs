@@ -9,7 +9,7 @@ public class Money : MonoBehaviour, IMoney
     public float moneyAtualizated;   
     [Header("Money")]
     public float moneyWinPerSecond = 0f;
-    public float moneyWin = 10f;
+    public float moneyWin = 10.0f;
     public float moneyPlayer { get; set; }
     [Header("MaxMoneyWin")]
     public float maxMoneyWin = 100.0f;
@@ -40,8 +40,8 @@ public class Money : MonoBehaviour, IMoney
     {
         clickTrue = true;
         moneyWinPerSecond += moneyWin;
-        moneyAtualizated = moneyPlayer = moneyWinPerSecond;
-        moneyValuetxt.text = moneyAtualizated + ".00$".ToString();
+        moneyPlayer = moneyAtualizated = moneyWinPerSecond;
+        moneyValuetxt.text = moneyPlayer + ".00$".ToString();
        
     }
 }
