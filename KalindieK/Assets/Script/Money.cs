@@ -1,47 +1,19 @@
-using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class Money : MonoBehaviour, IMoney
+public class PostButton : MonoBehaviour
 {
-    [Header("HUD")]
-    public TMP_Text moneyValuetxt;    
-    public float moneyAtualizated;   
-    [Header("Money")]
-    public float moneyWinPerSecond = 0f;
-    public float moneyWin = 10.0f;
-    public float moneyPlayer { get; set; }
-    [Header("MaxMoneyWin")]
-    public float maxMoneyWin = 100.0f;
-    [Header("Button")]
-    public GameObject btnPost;
-    bool clickTrue = false;
-
-    void Start()
-    { 
-        moneyAtualizated = moneyPlayer;        
-    }
-   public void Update()
+    public bool clickTrue = false;
+    public bool _once = false;
+    public static PostButton Instance;
+    [SerializeField] public int[] buttonsIndex;
+    private void Awake()
     {
-        if(clickTrue == true)
-        {
-            if (moneyAtualizated < maxMoneyWin)
-            {
-                moneyWinPerSecond = Time.deltaTime;
-                moneyAtualizated = moneyAtualizated + moneyWinPerSecond;
-                moneyValuetxt.text = moneyAtualizated.ToString("F2") + "$";
-            }
-            else if (moneyAtualizated >= maxMoneyWin)
-                btnPost.SetActive(false);
-
-        }        
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
     }
+
     public void OnButtonDown()
     {
         clickTrue = true;
-        moneyWinPerSecond += moneyWin;
-        moneyPlayer = moneyAtualizated = moneyWinPerSecond;
-        moneyValuetxt.text = moneyPlayer + ".00$".ToString();
-       
     }
 }
