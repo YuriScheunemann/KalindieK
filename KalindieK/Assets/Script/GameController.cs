@@ -4,25 +4,20 @@ using UnityEngine;
 public class GameController : MonoBehaviour, IMoney
 {
     [Header("HUD")]
-    public TMP_Text moneyValuetxt;
-    public float moneyAtualizated;
-    [Header("Money")]
-    public float moneyWinPerSecond = 2f;   
-    public float moneyPlayer { get; set; }
-    [Header("MaxMoneyWin")]
-    public float maxMoneyWin = 100.0f;
-    public static GameController Instance;    
+    public TMP_Text moneyValuetxt;     
+    public float moneyPlayer { get; set; }    
+    private PostsMoneyScriptableObjects Configuration;
 
     void Update()
     {
        
         if (PostButton.Instance != null && PostButton.Instance.clickTrue)
         {
-            if (moneyAtualizated < maxMoneyWin)
+            if (Configuration.moneyAtualizated < Configuration.maxMoneyWin)
             {                
-                moneyAtualizated += Time.deltaTime * moneyWinPerSecond;
+                Configuration.moneyAtualizated += Time.deltaTime * Configuration.moneyWinPerSecond;
              
-                moneyAtualizated = Mathf.Min(moneyAtualizated, maxMoneyWin);
+                Configuration.moneyAtualizated = Mathf.Min(Configuration.moneyAtualizated, Configuration.maxMoneyWin);
 
                 UpdateUI();
             }
@@ -37,25 +32,10 @@ public class GameController : MonoBehaviour, IMoney
 
             if (currentID == 0)
             {
-                maxMoneyWin = 100.0f;
-                moneyWinPerSecond = 2f;
-                moneyAtualizated = 0f;
+              
                 UpdateUI();
             }
-            if (currentID == 1)
-            {
-                maxMoneyWin = 200.0f;
-                moneyWinPerSecond = 4f;
-                moneyAtualizated = 0f;
-                UpdateUI();
-            }
-            if (currentID == 2)
-            {
-                    maxMoneyWin = 300.0f;
-                    moneyWinPerSecond = 6f;
-                    moneyAtualizated = 0f;
-                    UpdateUI();
-            }
+           
         }
     }
 
@@ -63,7 +43,7 @@ public class GameController : MonoBehaviour, IMoney
     {
         if (moneyValuetxt != null)
         {
-            moneyValuetxt.text = moneyAtualizated.ToString("F2") + "$";
+            moneyValuetxt.text = Configuration.moneyAtualizated.ToString("F2") + "$";
         }
     }
 }
