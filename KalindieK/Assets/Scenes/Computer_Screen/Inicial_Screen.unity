@@ -617,7 +617,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!81 &1448318668
 AudioListener:
   m_ObjectHideFlags: 0
@@ -777,15 +777,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1576534502}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
+  m_Script: {fileID: 11500000, guid: aba2d850998a852459af2570185e1c06, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Money
+  m_EditorClassIdentifier: Assembly-CSharp::GameController
   moneyValuetxt: {fileID: 364335717}
   moneyAtualizated: 0
-  moneyWinPerSecond: 0
-  moneyWin: 0
+  moneyWinPerSecond: 25
   maxMoneyWin: 100
-  btnPost: {fileID: 0}
 --- !u!1 &1712953431
 GameObject:
   m_ObjectHideFlags: 0
@@ -1131,9 +1129,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 1712953435}
     m_Modifications:
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: _once
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyValuetxt
       value: 
       objectReference: {fileID: 364335717}
+    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: moneyWinPerSecond
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1273710609058285527, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
