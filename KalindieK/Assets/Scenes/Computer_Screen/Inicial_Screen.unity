@@ -880,7 +880,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Money
   moneyValuetxt: {fileID: 364335717}
   moneyAtualizated: 0
-  moneyWin: 0
+  moneyWinPerSecond: 0
+  maxMoneyWin: 100
+  btnPost: {fileID: 1235696103}
 --- !u!1 &1448318667
 GameObject:
   m_ObjectHideFlags: 0
@@ -1064,7 +1066,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Money
   moneyValuetxt: {fileID: 364335717}
   moneyAtualizated: 0
-  moneyWin: 0
+  moneyWinPerSecond: 0
+  maxMoneyWin: 100
+  btnPost: {fileID: 0}
 --- !u!1 &1712953431
 GameObject:
   m_ObjectHideFlags: 0
