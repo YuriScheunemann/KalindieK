@@ -1,37 +1,37 @@
 using TMPro;
 using UnityEngine;
 
-public class GameController : MonoBehaviour
+public class GameController : MonoBehaviour, IMoney
 {
     [Header("HUD")]
     public TMP_Text moneyValuetxt;
     public float moneyAtualizated;
     [Header("Money")]
-    public float moneyWinPerSecond = 0f;
-    public float moneyWin = 10.0f;
+    public float moneyWinPerSecond = 2f;   
     public float moneyPlayer { get; set; }
     [Header("MaxMoneyWin")]
-    public float maxMoneyWin = 100.0f;  
-    public bool moneyWinTrue = false;
+    public float maxMoneyWin = 100.0f;    
+   
+    void Update()
+    {
+        if (PostButton.Instance != null && PostButton.Instance.clickTrue)
+        {
+            if (moneyAtualizated < maxMoneyWin)
+            {                
+                moneyAtualizated += Time.deltaTime * moneyWinPerSecond;
+             
+                moneyAtualizated = Mathf.Min(moneyAtualizated, maxMoneyWin);
 
-
-    public void Update()
-    {       
-            if (Money.Instance.clickTrue == true)
-            {
-                if (moneyAtualizated < maxMoneyWin)
-                {
-                    moneyWinPerSecond = Time.deltaTime * 2;
-                    moneyAtualizated = moneyAtualizated + moneyWinPerSecond;
-                    moneyValuetxt.text = moneyAtualizated.ToString("F2") + "$";
-                }
-                else if (moneyAtualizated >= maxMoneyWin)
-                {
-                    moneyAtualizated = maxMoneyWin;
-                    moneyValuetxt.text = moneyAtualizated.ToString("F2") + "$";
-                }
-
+                UpdateUI();
+            }
         }
-       
+    }
+
+    void UpdateUI()
+    {
+        if (moneyValuetxt != null)
+        {
+            moneyValuetxt.text = moneyAtualizated.ToString("F2") + "$";
+        }
     }
 }
