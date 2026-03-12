@@ -594,11 +594,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!1 &1235696103 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2914229201327628241, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
-  m_PrefabInstance: {fileID: 3756797210981400409}
-  m_PrefabAsset: {fileID: 0}
 --- !u!224 &1235696104 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1273710609058285527, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
@@ -782,15 +777,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 1576534502}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aba2d850998a852459af2570185e1c06, type: 3}
+  m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameController
+  m_EditorClassIdentifier: Assembly-CSharp::Money
   moneyValuetxt: {fileID: 364335717}
   moneyAtualizated: 0
   moneyWinPerSecond: 0
-  moneyWin: 10
+  moneyWin: 0
   maxMoneyWin: 100
-  btnPost: {fileID: 1235696103}
+  btnPost: {fileID: 0}
 --- !u!1 &1712953431
 GameObject:
   m_ObjectHideFlags: 0
@@ -1139,10 +1134,6 @@ PrefabInstance:
       propertyPath: moneyValuetxt
       value: 
       objectReference: {fileID: 364335717}
-    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
-      propertyPath: moneyWinPerSecond
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 1273710609058285527, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
