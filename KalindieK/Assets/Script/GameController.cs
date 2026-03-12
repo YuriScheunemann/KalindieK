@@ -10,10 +10,12 @@ public class GameController : MonoBehaviour, IMoney
     public float moneyWinPerSecond = 2f;   
     public float moneyPlayer { get; set; }
     [Header("MaxMoneyWin")]
-    public float maxMoneyWin = 100.0f;    
-   
+    public float maxMoneyWin = 100.0f;
+    public static GameController Instance;    
+
     void Update()
     {
+       
         if (PostButton.Instance != null && PostButton.Instance.clickTrue)
         {
             if (moneyAtualizated < maxMoneyWin)
@@ -22,6 +24,22 @@ public class GameController : MonoBehaviour, IMoney
              
                 moneyAtualizated = Mathf.Min(moneyAtualizated, maxMoneyWin);
 
+                UpdateUI();
+            }
+        }
+    }
+
+    public void ButtonID(int typeIndex)
+    {       
+        if (typeIndex < PostButton.Instance.buttonsIndex.Length)
+        {
+            int currentID = PostButton.Instance.buttonsIndex[typeIndex];
+
+            if (currentID == 0)
+            {
+                maxMoneyWin = 100.0f;
+                moneyWinPerSecond = 2f;
+                moneyAtualizated = 0f;
                 UpdateUI();
             }
         }
