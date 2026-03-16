@@ -1,18 +1,22 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class ZoomMouse : MonoBehaviour
 {
-    public ScrollRect scrollRect;
-    public float scrollSpeed = 0.5f;
+    public float scrollSpeed = 10f;
+    public float minY = 0f;
+    public float maxY = 20f;
 
     void Update()
     {
         float scroll = Input.GetAxis("Mouse ScrollWheel");
 
-        if(scroll != 0)
+        if (scroll != 0)
         {
-            scrollRect.verticalNormalizedPosition += scroll * scrollSpeed;
+            Vector3 pos = transform.position;
+            pos.y += scroll * scrollSpeed;
+            pos.y = Mathf.Clamp(pos.y, minY, maxY);
+
+            transform.position = pos;
         }
     }
 }
