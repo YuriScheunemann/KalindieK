@@ -780,12 +780,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Money
-  moneyValuetxt: {fileID: 364335717}
-  moneyAtualizated: 0
-  moneyWinPerSecond: 0
-  moneyWin: 0
-  maxMoneyWin: 100
-  btnPost: {fileID: 0}
+  Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
 --- !u!1 &1712953431
 GameObject:
   m_ObjectHideFlags: 0
@@ -1130,6 +1125,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1712953435}
     m_Modifications:
+    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: Configuration
+      value: 
+      objectReference: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyValuetxt
       value: 

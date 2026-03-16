@@ -8,6 +8,5 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public float moneyWinPerSecond = 2f;
     public float moneyAtualizated;    
     [Header("MaxMoneyWin")]
-    public float maxMoneyWin = 100.0f;
-    public static GameController Instance;
+    public float maxMoneyWin = 100.0f;    
 }
