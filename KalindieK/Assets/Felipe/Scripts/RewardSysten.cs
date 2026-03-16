@@ -52,7 +52,7 @@ public class RewardSysten : MonoBehaviour
         rewardText.text = "pegue sua recompensa!";
         rewardPanel.SetActive(true);
         //SE QUISER TIRAR PAUSA O JOGO ENQUANTO O PAINEL APARECE
-        //Time.timeScale = 0f;
+        Time.timeScale = 0f;
     }
 
   public void ClaimReward()
@@ -63,6 +63,6 @@ public class RewardSysten : MonoBehaviour
 
         //esconde o painel
         rewardPanel.SetActive(false);
-        //Time.timeScale = 1f; //retorna o tempo do jogo
+         Time.timeScale = 1f; //retorna o tempo do jogo
     }
 }
