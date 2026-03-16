@@ -1,49 +1,52 @@
 using TMPro;
 using UnityEngine;
 
-public class GameController : MonoBehaviour, IMoney
+public class GameController : MonoBehaviour
 {
+    public static GameController Instance;
+
     [Header("HUD")]
-    public TMP_Text moneyValuetxt;     
-    public float moneyPlayer { get; set; }    
-    private PostsMoneyScriptableObjects Configuration;
+    public TMP_Text moneyValuetxt;
+
+    private PostsMoneyScriptableObjects activeConfig;
+    private bool isUpdating = false;
+
+    void Awake()
+    {
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
+    }
+    // Chamado pelo botão quando clicado
+    public void StartUpdating(PostsMoneyScriptableObjects config)
+    {
+        if (config == null) return;
+
+        activeConfig = config;
+        isUpdating = true;
+        UpdateUI();
+    }
 
     void Update()
     {
-       
-        if (PostButton.Instance != null && PostButton.Instance.clickTrue)
+        // Usamos uma flag bool (isUpdating) para evitar depender da instância do botão
+        if (isUpdating && activeConfig != null)
         {
-            if (Configuration.moneyAtualizated < Configuration.maxMoneyWin)
-            {                
-                Configuration.moneyAtualizated += Time.deltaTime * Configuration.moneyWinPerSecond;
-             
-                Configuration.moneyAtualizated = Mathf.Min(Configuration.moneyAtualizated, Configuration.maxMoneyWin);
-
-                UpdateUI();
-            }
-        }
-    }
-
-    public void ButtonID(int typeIndex)
-    {       
-        if (typeIndex < PostButton.Instance.buttonsIndex.Length)
-        {
-            int currentID = PostButton.Instance.buttonsIndex[typeIndex];
-
-            if (currentID == 0)
+            if (activeConfig.moneyAtualizated < activeConfig.maxMoneyWin)
             {
-              
+                activeConfig.moneyAtualizated += Time.deltaTime * activeConfig.moneyWinPerSecond;
+                activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, activeConfig.maxMoneyWin);
                 UpdateUI();
             }
-           
         }
     }
 
     void UpdateUI()
     {
-        if (moneyValuetxt != null)
+        // O check 'moneyValuetxt != null' evita o NullReference se a UI sumir
+        if (moneyValuetxt != null && activeConfig != null)
         {
-            moneyValuetxt.text = Configuration.moneyAtualizated.ToString("F2") + "$";
+            moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
         }
     }
 }
+

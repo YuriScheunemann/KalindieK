@@ -2,18 +2,23 @@ using UnityEngine;
 
 public class PostButton : MonoBehaviour
 {
-    public bool clickTrue = false;
-    public bool _once = false;
-    public static PostButton Instance;
-    [SerializeField] public int[] buttonsIndex;
-    private void Awake()
-    {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
-    }
+    [SerializeField] public PostsMoneyScriptableObjects Configuration;
 
     public void OnButtonDown()
     {
-        clickTrue = true;
+        if (Configuration == null)
+        {
+            Debug.LogError($"Arraste o ScriptableObject para o botão: {gameObject.name}");
+            return;
+        }
+
+        if (GameController.Instance != null)
+        {
+            GameController.Instance.StartUpdating(Configuration);
+        }
+        else
+        {
+            Debug.LogError("GameController não encontrado na cena!");
+        }
     }
 }
