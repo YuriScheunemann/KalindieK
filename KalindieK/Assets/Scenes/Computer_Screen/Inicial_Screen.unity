@@ -267,7 +267,7 @@ PrefabInstance:
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: Configuration
       value: 
-      objectReference: {fileID: 11400000, guid: 0b63203da298ea643a8c06851dcce50d, type: 2}
+      objectReference: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyValuetxt
       value: 
