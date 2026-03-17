@@ -15,6 +15,7 @@ public class PostButton : MonoBehaviour
         if (GameController.Instance != null)
         {
             GameController.Instance.StartUpdating(Configuration);
+            gameObject.SetActive(false);
         }
         else
         {
