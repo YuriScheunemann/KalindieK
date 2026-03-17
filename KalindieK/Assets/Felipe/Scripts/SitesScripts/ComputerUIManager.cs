@@ -4,6 +4,8 @@ using System.Collections.Generic;
 public class ComputerUIManager : MonoBehaviour
 {
     public List<ComputerPanelUI> panels;
+    public List<ComputerButton> buttons;
+
 
     private Dictionary<ComputerPanel, ComputerPanelUI> panelDict;
     private Stack<ComputerPanel> history = new Stack<ComputerPanel>();
@@ -26,22 +28,27 @@ public class ComputerUIManager : MonoBehaviour
         OpenPanel(ComputerPanel.Desktop);
     }
 
-    public void OpenPanel(ComputerPanel panel)
+   public void OpenPanel(ComputerPanel panel)
+{
+    if (panel != currentPanel)
     {
-        if (panel != currentPanel)
-        {
-            history.Push(currentPanel);
-        }
-
-        foreach (var p in panelDict.Values)
-        {
-            p.Hide();
-        }
-
-        panelDict[panel].Show();
-
-        currentPanel = panel;
+        history.Push(currentPanel);
     }
+
+    foreach (var p in panelDict.Values)
+    {
+        p.Hide();
+    }
+
+    var selectedPanel = panelDict[panel];
+
+    selectedPanel.Show();
+
+    // 🔥 ISSO RESOLVE TUDO
+    selectedPanel.transform.SetAsLastSibling();
+
+    currentPanel = panel;
+}
 
     public void GoBack()
     {
@@ -59,4 +66,9 @@ public class ComputerUIManager : MonoBehaviour
 
         currentPanel = previous;
     }
+    public void OpenDesktop()
+{
+    OpenPanel(ComputerPanel.Desktop);
+}
+
 }
