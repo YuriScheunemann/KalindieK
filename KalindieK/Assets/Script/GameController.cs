@@ -1,3 +1,4 @@
+using System;
 using TMPro;
 using UnityEngine;
 
@@ -11,6 +12,7 @@ public class GameController : MonoBehaviour
 
     private PostsMoneyScriptableObjects activeConfig;
     private bool isUpdating = false;
+    public int moneyWinPerButton;
 
     void Awake()
     {
@@ -21,8 +23,9 @@ public class GameController : MonoBehaviour
     public void StartUpdating(PostsMoneyScriptableObjects config)
     {
         if (config == null) return;
-
+        print($"Configuração recebida para atualização: {moneyWinPerButton}");       
         activeConfig = config;
+        config.maxMoneyWin += moneyWinPerButton;
         isUpdating = true;
         UpdateUI();
     }
@@ -39,12 +42,13 @@ public class GameController : MonoBehaviour
             }
             else if (activeConfig.moneyAtualizated > activeConfig.maxMoneyWin) 
             {
-                
+                isUpdating = false;                
+                print($"Configuração de dinheiro por botão aumentada para: {activeConfig.maxMoneyWin}");
             }
 
         }
     }
-
+   
     void UpdateUI()
     {
         if (moneyValuetxt != null && activeConfig != null)
