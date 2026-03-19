@@ -13,6 +13,7 @@ public class GameController : MonoBehaviour
     private PostsMoneyScriptableObjects activeConfig;
     private bool isUpdating = false;
     public int moneyWinPerButton;
+    public int moneySpendPerButton;
 
     void Awake()
     {
@@ -49,12 +50,17 @@ public class GameController : MonoBehaviour
         }
     }
    
-    void UpdateUI()
+    public void UpdateUI()
     {
         if (moneyValuetxt != null && activeConfig != null)
         {
             moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
         }
+    }
+
+    public void SpendMoney()
+    {
+        activeConfig.moneyAtualizated -= moneySpendPerButton;
     }
 }
 

@@ -2,15 +2,18 @@ using UnityEngine;
 
 public class SpendMoneyButton : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] public PostsMoneyScriptableObjects Configuration;
+    public int moneySpendPerButton;
+    public bool isNoMoreMoneySpend = false;
+    public void OnButtonDown()
     {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
+        if (GameController.Instance != null)
+        {
+            GameController.Instance.moneySpendPerButton = moneySpendPerButton; 
+           
+            GameController.Instance.SpendMoney();            
+        }
+        if(isNoMoreMoneySpend == true) 
+            gameObject.SetActive(false);
     }
 }
