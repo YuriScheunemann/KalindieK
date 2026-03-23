@@ -1,8 +1,6 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-
-
 public class GameController : MonoBehaviour
 {
     public static GameController Instance;
@@ -42,7 +40,7 @@ public class GameController : MonoBehaviour
                 activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, activeConfig.maxMoneyWin);
                 UpdateUI();
             }
-            else if (activeConfig.moneyAtualizated > activeConfig.maxMoneyWin) 
+            else if (activeConfig.moneyAtualizated >= activeConfig.maxMoneyWin) 
             {
                 isUpdating = false;                
                 print($"Configuração de dinheiro por botão aumentada para: {activeConfig.maxMoneyWin}");
@@ -64,6 +62,8 @@ public class GameController : MonoBehaviour
         if(activeConfig.moneyAtualizated < moneySpendPerButton)
             return;
         activeConfig.moneyAtualizated -= moneySpendPerButton;
+        moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
+        SpendMoneyButton.Instance.onButtonDown.Invoke();
     }
 }
 
