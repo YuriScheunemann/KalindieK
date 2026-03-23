@@ -1,6 +1,7 @@
-using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
+
 
 public class GameController : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class GameController : MonoBehaviour
     private PostsMoneyScriptableObjects activeConfig;
     private bool isUpdating = false;
     public int moneyWinPerButton;
-    public int moneySpendPerButton;
+    public float moneySpendPerButton;
 
     void Awake()
     {
@@ -60,6 +61,8 @@ public class GameController : MonoBehaviour
 
     public void SpendMoney()
     {
+        if(activeConfig.moneyAtualizated < moneySpendPerButton)
+            return;
         activeConfig.moneyAtualizated -= moneySpendPerButton;
     }
 }

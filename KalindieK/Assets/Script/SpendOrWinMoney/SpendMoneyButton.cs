@@ -3,7 +3,7 @@ using UnityEngine;
 public class SpendMoneyButton : MonoBehaviour
 {
     [SerializeField] public PostsMoneyScriptableObjects Configuration;
-    public int moneySpendPerButton;
+    public float moneySpendPerButton;
     public bool isNoMoreMoneySpend = false;
     public void OnButtonDown()
     {
