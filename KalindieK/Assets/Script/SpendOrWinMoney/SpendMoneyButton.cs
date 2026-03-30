@@ -7,6 +7,12 @@ public class SpendMoneyButton : MonoBehaviour
     public float moneySpendPerButton;
     public bool isNoMoreMoneySpend = false;
     public static SpendMoneyButton Instance;
+
+    private void Awake()
+    {
+        Instance = this;
+    }
+
     public void OnButtonDown()
     {
         if (GameController.Instance != null)
