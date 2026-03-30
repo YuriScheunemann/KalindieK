@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UIElements;
 public class SpendMoneyButton : MonoBehaviour
 {
     public UnityEvent onButtonDown;
@@ -7,7 +8,8 @@ public class SpendMoneyButton : MonoBehaviour
     public float moneySpendPerButton;
     public bool isNoMoreMoneySpend = false;
     public static SpendMoneyButton Instance;
-
+    public int[] howManyTimesPlayerCanPressButton;
+    public int timesPlayerPressedButton;
     private void Awake()
     {
         Instance = this;
@@ -15,13 +17,17 @@ public class SpendMoneyButton : MonoBehaviour
 
     public void OnButtonDown()
     {
-        if (GameController.Instance != null)
+        if (Configuration.moneyAtualizated < moneySpendPerButton)
+            return;
+        if(timesPlayerPressedButton >= howManyTimesPlayerCanPressButton.Length)
         {
-            GameController.Instance.moneySpendPerButton = moneySpendPerButton; 
-           
-            GameController.Instance.SpendMoney();            
+            gameObject.SetActive(false);           
         }
-        if(isNoMoreMoneySpend == true) 
-            gameObject.SetActive(false);
+        if (GameController.Instance != null)
+        {            
+            GameController.Instance.moneySpendPerButton = moneySpendPerButton;            
+            GameController.Instance.SpendMoney();
+            timesPlayerPressedButton += 1;
+        }           
     }
 }
