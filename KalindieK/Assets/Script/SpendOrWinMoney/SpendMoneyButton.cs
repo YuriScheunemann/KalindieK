@@ -1,22 +1,49 @@
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UIElements;
 public class SpendMoneyButton : MonoBehaviour
 {
-    public UnityEvent onButtonDown;
-    [SerializeField] public PostsMoneyScriptableObjects Configuration;
-    public float moneySpendPerButton;
-    public bool isNoMoreMoneySpend = false;
+    [Header("Instances")]
     public static SpendMoneyButton Instance;
-    public int[] howManyTimesPlayerCanPressButton;
+    [SerializeField] public PostsMoneyScriptableObjects Configuration;
+    public UpgradeManager upgradeManager;
+
+    [Header("Event")]
+    public UnityEvent onButtonDown;
+
+    [Header("Values")]
+    public float moneySpendPerButton;       
     public int timesPlayerPressedButton;
+    public bool isNoMoreMoneySpend = false;
+
+    [Header("Indexs")]
+    public int[] howManyTimesPlayerCanPressButton;
+    public int[] BtnIndex;
     private void Awake()
     {
         Instance = this;
     }
 
-    public void OnButtonDown()
+    private void Start()
     {
+        if (BtnIndex[0] == 1) 
+        { 
+            moneySpendPerButton = upgradeManager.upgradeCostAbaComentarios;
+            onButtonDown = upgradeManager.onUpgradeAbaComentarios;
+        }
+        else if (BtnIndex[0] == 2)
+        {
+            moneySpendPerButton = upgradeManager.upgradeCostAvaliation;
+            onButtonDown = upgradeManager.onUpgradeAvaliation;
+        }
+        else if (BtnIndex[0] == 3)
+        {
+            moneySpendPerButton = upgradeManager.upgradeCostAbaPatrocinios;
+            onButtonDown = upgradeManager.onUpgradeAbaPatrocinios;
+        }
+    }
+    public void OnSpend()
+    {
+
         if (Configuration.moneyAtualizated < moneySpendPerButton)
             return;
         if(timesPlayerPressedButton >= howManyTimesPlayerCanPressButton.Length)

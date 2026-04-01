@@ -4,33 +4,33 @@ using UnityEngine.Events;
 public class UpgradeManager : MonoBehaviour
 {
     [SerializeField] public PostsMoneyScriptableObjects Configuration;
-
+    public static UpgradeManager Instance;
     [Header("Upgrade AbaComentários")]
     public UnityEvent onUpgradeAbaComentarios;
-    public float upgradeCostAbaComentarios = 200f;
+    public float upgradeCostAbaComentarios;
 
     [Header("Upgrade Avaliation")]
     public UnityEvent onUpgradeAvaliation;
-    public float upgradeCostAvaliation = 100f;
+    public float upgradeCostAvaliation;
 
     [Header("Upgrade AbaPatrocínios")]
     public UnityEvent onUpgradeAbaPatrocinios;
-    public float upgradeCostAbaPatrocinios = 150f;
+    public float upgradeCostAbaPatrocinios;
 
     [Header("Upgrade Blur")]
     internal int upgradeLevelBlur = 0;
-    public float upgradeCostBlur = 60f;
+    public float upgradeCostBlur;
 
     void Start()
     {
-        
+        Instance = this;
     }
 
     public void UpgradeAbaComentarios()
     {
-        if(Configuration.moneyAtualizated < upgradeCostAbaComentarios)
-            return;
-        Configuration.moneyAtualizated -= upgradeCostAbaComentarios;
+        SpendMoneyButton.Instance.OnSpend();
+        if (Configuration.moneyAtualizated < upgradeCostAbaComentarios)
+            return;        
         onUpgradeAbaComentarios.Invoke();
     }
 

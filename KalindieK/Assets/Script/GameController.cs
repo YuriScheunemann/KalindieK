@@ -62,8 +62,7 @@ public class GameController : MonoBehaviour
         if(activeConfig.moneyAtualizated < moneySpendPerButton)
             return;
         activeConfig.moneyAtualizated -= moneySpendPerButton;
-        moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
-        SpendMoneyButton.Instance.onButtonDown.Invoke();
+        moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";        
     }
 }
 
