@@ -211,6 +211,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerPanelUI
   panelType: 6
+  tutorialGroup: {fileID: 354304882}
+  duration: 10
+  fadeTime: 0.5
 --- !u!1 &146227547
 GameObject:
   m_ObjectHideFlags: 0
@@ -627,6 +630,7 @@ GameObject:
   - component: {fileID: 354304879}
   - component: {fileID: 354304881}
   - component: {fileID: 354304880}
+  - component: {fileID: 354304882}
   m_Layer: 5
   m_Name: TextAnunciamento
   m_TagString: Untagged
@@ -753,6 +757,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 354304878}
   m_CullTransparentMesh: 1
+--- !u!225 &354304882
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354304878}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &472201216
 GameObject:
   m_ObjectHideFlags: 0
@@ -846,6 +862,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerPanelUI
   panelType: 0
+  tutorialGroup: {fileID: 1388635259}
+  duration: 10
+  fadeTime: 0.5
 --- !u!1 &502596344
 GameObject:
   m_ObjectHideFlags: 0
@@ -936,6 +955,7 @@ GameObject:
   - component: {fileID: 509221463}
   - component: {fileID: 509221465}
   - component: {fileID: 509221464}
+  - component: {fileID: 509221466}
   m_Layer: 5
   m_Name: TextAnunciamento
   m_TagString: Untagged
@@ -1061,6 +1081,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 509221462}
   m_CullTransparentMesh: 1
+--- !u!225 &509221466
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 509221462}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &561782090
 GameObject:
   m_ObjectHideFlags: 0
@@ -1522,6 +1554,7 @@ GameObject:
   - component: {fileID: 679933899}
   - component: {fileID: 679933901}
   - component: {fileID: 679933900}
+  - component: {fileID: 679933902}
   m_Layer: 5
   m_Name: TextAnunciamento
   m_TagString: Untagged
@@ -1649,6 +1682,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 679933898}
   m_CullTransparentMesh: 1
+--- !u!225 &679933902
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 679933898}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &691502393
 GameObject:
   m_ObjectHideFlags: 0
@@ -1741,6 +1786,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerPanelUI
   panelType: 5
+  tutorialGroup: {fileID: 679933902}
+  duration: 10
+  fadeTime: 0.5
 --- !u!1 &692765366
 GameObject:
   m_ObjectHideFlags: 0
@@ -1832,6 +1880,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerPanelUI
   panelType: 1
+  tutorialGroup: {fileID: 1521764326}
+  duration: 10
+  fadeTime: 0.5
 --- !u!1 &751715694
 GameObject:
   m_ObjectHideFlags: 0
@@ -1923,6 +1974,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerPanelUI
   panelType: 3
+  tutorialGroup: {fileID: 1973719915}
+  duration: 10
+  fadeTime: 0.5
 --- !u!1 &808547400
 GameObject:
   m_ObjectHideFlags: 0
@@ -2425,6 +2479,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerPanelUI
   panelType: 2
+  tutorialGroup: {fileID: 509221466}
+  duration: 10
+  fadeTime: 0.5
 --- !u!1 &1114808709
 GameObject:
   m_ObjectHideFlags: 0
@@ -3112,6 +3169,7 @@ GameObject:
   - component: {fileID: 1388635256}
   - component: {fileID: 1388635258}
   - component: {fileID: 1388635257}
+  - component: {fileID: 1388635259}
   m_Layer: 5
   m_Name: TextAnunciamento
   m_TagString: Untagged
@@ -3237,6 +3295,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1388635255}
   m_CullTransparentMesh: 1
+--- !u!225 &1388635259
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1388635255}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1470985185
 GameObject:
   m_ObjectHideFlags: 0
@@ -3384,6 +3454,7 @@ GameObject:
   - component: {fileID: 1521764323}
   - component: {fileID: 1521764325}
   - component: {fileID: 1521764324}
+  - component: {fileID: 1521764326}
   m_Layer: 5
   m_Name: TextAnunciamento
   m_TagString: Untagged
@@ -3509,6 +3580,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1521764322}
   m_CullTransparentMesh: 1
+--- !u!225 &1521764326
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1521764322}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1565425425
 GameObject:
   m_ObjectHideFlags: 0
@@ -4329,6 +4412,7 @@ GameObject:
   - component: {fileID: 1690437367}
   - component: {fileID: 1690437369}
   - component: {fileID: 1690437368}
+  - component: {fileID: 1690437370}
   m_Layer: 5
   m_Name: TextAnunciamento
   m_TagString: Untagged
@@ -4455,6 +4539,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1690437366}
   m_CullTransparentMesh: 1
+--- !u!225 &1690437370
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1690437366}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1805232944
 GameObject:
   m_ObjectHideFlags: 0
@@ -4869,6 +4965,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerPanelUI
   panelType: 4
+  tutorialGroup: {fileID: 1690437370}
+  duration: 10
+  fadeTime: 0.5
 --- !u!1 &1942828690
 GameObject:
   m_ObjectHideFlags: 0
@@ -5018,6 +5117,7 @@ GameObject:
   - component: {fileID: 1973719912}
   - component: {fileID: 1973719914}
   - component: {fileID: 1973719913}
+  - component: {fileID: 1973719915}
   m_Layer: 5
   m_Name: TextShop
   m_TagString: Untagged
@@ -5145,6 +5245,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1973719911}
   m_CullTransparentMesh: 1
+--- !u!225 &1973719915
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1973719911}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &1988591240
 GameObject:
   m_ObjectHideFlags: 0
