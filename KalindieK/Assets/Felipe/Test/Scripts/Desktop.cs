@@ -17,10 +17,13 @@ public class Desktop : MonoBehaviour, IFlicked
     private bool isActive = false;
     private Coroutine flickCoroutine;
 
+
+    private Camera cam;
     void Start()
     {
         DesktopObject.SetActive(false);
     }
+   
 
     public void ToggleComputador()
     {

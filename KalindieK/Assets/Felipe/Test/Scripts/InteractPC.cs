@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class InteractPC : MonoBehaviour
 {
-    void Update()
+        void Update()
     {
         if (Input.GetMouseButtonDown(0))
         {
