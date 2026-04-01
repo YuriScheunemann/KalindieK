@@ -16,7 +16,7 @@ public class ComputerPanelUI : MonoBehaviour
     {
         gameObject.SetActive(true);
 
-        if (!alreadyShown)
+        if (!alreadyShown && tutorialGroup != null)
         {
             StartCoroutine(ShowTutorial());
             alreadyShown = true;
@@ -25,20 +25,26 @@ public class ComputerPanelUI : MonoBehaviour
 
     public void Hide()
     {
+        StopAllCoroutines();
+
+        if (tutorialGroup != null)
+        {
+            tutorialGroup.alpha = 0;
+            tutorialGroup.blocksRaycasts = false;
+        }
+
         gameObject.SetActive(false);
     }
 
-    IEnumerator ShowTutorial()
-    {
-        // 🔥 Fade IN
-        yield return StartCoroutine(Fade(0, 1, fadeTime));
+       IEnumerator ShowTutorial()
+{
+    yield return StartCoroutine(Fade(0, 1, fadeTime));
 
-        // ⏱️ espera
-        yield return new WaitForSeconds(duration);
+    yield return new WaitForSecondsRealtime(duration); // ⬅️ importante
 
-        // 🔥 Fade OUT
-        yield return StartCoroutine(Fade(1, 0, fadeTime));
-    }
+    yield return StartCoroutine(Fade(1, 0, fadeTime));
+}
+
 
     IEnumerator Fade(float start, float end, float time)
     {
@@ -55,7 +61,6 @@ public class ComputerPanelUI : MonoBehaviour
 
         tutorialGroup.alpha = end;
 
-        // desativa clique quando invisível
         if (end == 0)
             tutorialGroup.blocksRaycasts = false;
     }

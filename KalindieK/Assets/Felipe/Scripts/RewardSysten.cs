@@ -2,67 +2,77 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections;
-using Unity.VisualScripting;
-using System.Runtime.CompilerServices;
 
 public class RewardSysten : MonoBehaviour
 {
     [Header("Referencias de UI")]
-    [Space(10)]
-    public GameObject rewardPanel;// painel/canvas que vai aparecer
-    public TextMeshProUGUI rewardText; //texto do prompt
-    public Button acceptButton; // botao para aceitar   
+    public GameObject rewardPanel;
+    public TextMeshProUGUI rewardText;
+    public Button acceptButton;
 
-    [Header("Settings")]
-    [Space(10)]
-    public float timeBetweenRewards = 30f; // 30 segundos
+    [Header("Tempo")]
+    public float timeBetweenRewards = 30f;
 
+    [Header("Sistema de Chance")]
+    public float baseChance = 0.1f; // 10%
+    public float pityIncrease = 0.05f; // +5% por falha
+    public int maxPity = 10; // limite
+
+    [Header("Recompensa")]
+    public int minMoney = 50;
+    public int maxMoney = 150;
+
+    private int currentPity = 0;
     private bool isWaiting;
-
-        
-    
-
 
     void Start()
     {
-        // garante que o painel comece escondido
         rewardPanel.SetActive(false);
-        //configura o clique do botao via codigo
         acceptButton.onClick.AddListener(ClaimReward);
-
-        //inicia a rotina de tempo
         StartCoroutine(RewardTimerRoutine());
-
     }
 
     IEnumerator RewardTimerRoutine()
     {
         while (true)
         {
-            //espera 30 seg
             yield return new WaitForSeconds(timeBetweenRewards);
-
-            //quando o tempo bate, mostra o painel
             ShowRewardPanel();
         }
     }
 
     void ShowRewardPanel()
     {
-        rewardText.text = "pegue sua recompensa!";
+        rewardText.text = "Tente ganhar dinheiro!";
         rewardPanel.SetActive(true);
-        //SE QUISER TIRAR PAUSA O JOGO ENQUANTO O PAINEL APARECE
         Time.timeScale = 0f;
     }
 
-  public void ClaimReward()
+    public void ClaimReward()
     {
-        //Acao de recompensa
-        Debug.Log("Recompensa aceita");
-        //Money.
+        float finalChance = baseChance + (currentPity * pityIncrease);
+        finalChance = Mathf.Clamp01(finalChance); // limita a 100%
 
-        //esconde o painel
-        rewardPanel.SetActive(false);
-         Time.timeScale = 1f; //retorna o tempo do jogo
+        float roll = Random.value;
+
+        Debug.Log($"Chance: {finalChance} | Roll: {roll}");
+
+        if (roll <= finalChance)
+        {
+            int money = Random.Range(minMoney, maxMoney + 1);
+            Debug.Log("GANHOU: $" + money);
+
+            rewardText.text = "Você ganhou $" + money;
+
+            currentPity = 0; // reseta pity
+        }
+        else
+        {
+            currentPity++;
+            currentPity = Mathf.Min(currentPity, maxPity);
+
+            rewardText.text = "Nada dessa vez...";
+            Debug.Log("Perdeu. Pity atual: " + currentPity);
+        }
     }
 }
