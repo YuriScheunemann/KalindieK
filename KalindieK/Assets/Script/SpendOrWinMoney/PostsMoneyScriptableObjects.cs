@@ -9,4 +9,10 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public float moneyAtualizated;    
     [Header("MaxMoneyWin")]
     public float maxMoneyWin = 100.0f;    
+
+    void OnEnable()
+    {
+        moneyAtualizated = 0f;
+        maxMoneyWin = 0f;
+    }
 }
