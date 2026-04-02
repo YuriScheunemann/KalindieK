@@ -12,6 +12,7 @@ public class GameController : MonoBehaviour
     private PostsMoneyScriptableObjects activeConfig;
     private bool isUpdating = false;
     public int moneyWinPerButton;
+    public int moneyWinPerButtonMax;
     public float moneySpendPerButton;
 
     void Awake()
