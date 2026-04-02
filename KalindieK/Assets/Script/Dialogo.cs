@@ -12,7 +12,7 @@ public class Dialogo : MonoBehaviour
     [Header("Conteúdo")]
     [TextArea(3, 10)]
     public string[] message;
-    private int index;
+    private int index = 0;
     public int MaxIndex;
     [Header("Events")]
     public UnityEvent DialogoEnd;    
@@ -24,9 +24,6 @@ public class Dialogo : MonoBehaviour
     private void Start()
     {
         dialogPanel.SetActive(true);
-        index = 0;
-        if (message.Length > 0)
-            textDisplay.text = message[index];
         StartCoroutine(TypeDialogueText());
     }
 
@@ -34,7 +31,13 @@ public class Dialogo : MonoBehaviour
     {
         if (Input.GetButtonDown("Fire1"))
         {
+            if (index >= MaxIndex)
+            {
+                HideDialog();
+                DialogoEnd.Invoke();
+            }
             NextSentence();
+            StartCoroutine(TypeDialogueText());
         }
     }
 
@@ -44,12 +47,7 @@ public class Dialogo : MonoBehaviour
         {
             index++;
             textDisplay.text = message[index];
-        }
-        if (index >= MaxIndex)
-        {
-            HideDialog();
-            DialogoEnd.Invoke();                     
-        }
+        }       
     }
 
     void HideDialog()

@@ -1718,7 +1718,7 @@ MonoBehaviour:
   message:
   - sadasfasfas
   - ffffffffffffffffffffffff
-  MaxIndex: 2
+  MaxIndex: 1
   DialogoEnd:
     m_PersistentCalls:
       m_Calls: []
