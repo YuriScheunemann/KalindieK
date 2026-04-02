@@ -290,7 +290,7 @@ MonoBehaviour:
   moneySpendPerButton: 0
   timesPlayerPressedButton: 0
   isNoMoreMoneySpend: 0
-  howManyTimesPlayerCanPressButton: 00000000
+  howManyTimesPlayerCanPressButton: 
   BtnIndex: 01000000
 --- !u!1 &7972077514816506162
 GameObject:

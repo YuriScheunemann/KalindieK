@@ -47,9 +47,8 @@ public class SpendMoneyButton : MonoBehaviour
         if (Configuration.moneyAtualizated < moneySpendPerButton)
             return;
         if(timesPlayerPressedButton >= howManyTimesPlayerCanPressButton.Length)
-        {
-            gameObject.SetActive(false);           
-        }
+           gameObject.SetActive(false);           
+        
         if (GameController.Instance != null)
         {            
             GameController.Instance.moneySpendPerButton = moneySpendPerButton;            
