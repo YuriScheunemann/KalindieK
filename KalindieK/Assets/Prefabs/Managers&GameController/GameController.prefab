@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7986338006953521811}
   - component: {fileID: 4420107665623345690}
+  - component: {fileID: 3857088015390635508}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -47,3 +48,24 @@ MonoBehaviour:
   moneyValuetxt: {fileID: 0}
   moneyWinPerButton: 0
   moneySpendPerButton: 0
+--- !u!114 &3857088015390635508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3482022892952239212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26d3d8d4eb469a448d5dfc5e3715a51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogo
+  dialogPanel: {fileID: 0}
+  textDisplay: {fileID: 0}
+  message:
+  - sadasfasfas
+  - ffffffffffffffffffffffff
+  MaxIndex: 1
+  DialogoEnd:
+    m_PersistentCalls:
+      m_Calls: []
