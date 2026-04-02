@@ -2636,7 +2636,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1280452912506505173, guid: 4c92ec46126fcf2448775473ab715e8e, type: 3}
       propertyPath: near clip plane
-      value: 0.3
+      value: 0.01
       objectReference: {fileID: 0}
     - target: {fileID: 1598785155701748103, guid: 4c92ec46126fcf2448775473ab715e8e, type: 3}
       propertyPath: m_Enabled
