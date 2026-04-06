@@ -6,14 +6,10 @@ public class PostsMoneyScriptableObjects : ScriptableObject
 {    
     [Header("Money")]
     public float moneyWinPerSecond = 2f;
-    public float moneyAtualizated;  
-
+    public float moneyAtualizated;
 
     void OnEnable()
     {
         moneyAtualizated = 0f;
-
-        if(maxMoneyWin <= 0f)
-        maxMoneyWin = 1000f;
     }
 }
