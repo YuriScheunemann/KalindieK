@@ -21,7 +21,11 @@ public class GameController : MonoBehaviour
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
     }
-    
+
+    private void Start()
+    { 
+        UpdateUI();
+    }
     public void StartUpdating(PostsMoneyScriptableObjects config)
     {
         if (config == null) return;
