@@ -276,6 +276,10 @@ PrefabInstance:
       propertyPath: moneyWinPerButton
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: moneyWinPerButtonMax
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 1273710609058285527, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -2471,7 +2475,11 @@ PrefabInstance:
       objectReference: {fileID: 364335717}
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyWinPerButton
-      value: 0
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: moneyWinPerButtonMax
+      value: 15
       objectReference: {fileID: 0}
     - target: {fileID: 1273710609058285527, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: m_Pivot.x

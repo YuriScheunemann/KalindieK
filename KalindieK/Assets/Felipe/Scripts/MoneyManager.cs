@@ -9,8 +9,8 @@ public class MoneyManager : MonoBehaviour
         moneyData.moneyAtualizated += amount;
 
         // trava no máximo
-        if (moneyData.moneyAtualizated > moneyData.maxMoneyWin)
-            moneyData.moneyAtualizated = moneyData.maxMoneyWin;
+        //if (moneyData.moneyAtualizated > moneyData.maxMoneyWin)
+          //  moneyData.moneyAtualizated = moneyData.maxMoneyWin;
 
         Debug.Log("Money: " + moneyData.moneyAtualizated);
     }
