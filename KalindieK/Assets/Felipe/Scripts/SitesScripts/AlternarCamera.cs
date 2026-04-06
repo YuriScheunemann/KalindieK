@@ -1,37 +1,38 @@
 using UnityEngine;
 using Unity.Cinemachine;
+using UnityEngine.EventSystems;
 
 public class AlternarCamera : MonoBehaviour
 {
     public CinemachineCamera camera1;
     public CinemachineCamera camera2;
 
-    private bool isCam1Active = true;
+    [Header("Desktop")]
+    public Desktop desktop;  
+
+    private bool jaFoi = false;
 
     void Update()
     {
-        // Detecta clique com o botão esquerdo do mouse
         if (Input.GetMouseButtonDown(0))
         {
-            ToggleCameras();
+
+            if (!jaFoi)
+            {
+                AtivarTudo();
+            }
         }
     }
 
-    void ToggleCameras()
+    void AtivarTudo()
     {
-        if (isCam1Active)
+        camera1.Priority = 5;
+        camera2.Priority = 10;
+
+        if (desktop != null)
         {
-            // Cam2 vira a principal, Cam1 vira secundária
-            camera1.Priority = 5;
-            camera2.Priority = 10;
-        }
-        else
-        {
-            // Cam1 vira a principal, Cam2 vira secundária
-            camera1.Priority = 10;
-            camera2.Priority = 5;
+            desktop.ToggleComputador();
         }
 
-        isCam1Active = !isCam1Active;
     }
 }

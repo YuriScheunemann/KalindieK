@@ -2147,7 +2147,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &830425218
 Transform:
   m_ObjectHideFlags: 0
@@ -5825,31 +5825,31 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 70.3481
+      value: -83.98761
       objectReference: {fileID: 0}
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -2.29908
       objectReference: {fileID: 0}
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -188.37819
+      value: -32.08895
       objectReference: {fileID: 0}
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.23751622
+      value: 0.6928074
       objectReference: {fileID: 0}
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.7211228
       objectReference: {fileID: 0}
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.9713836
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3125996177455702185, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -5872,9 +5872,25 @@ PrefabInstance:
       value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5596802490900418551, guid: 953388d1a214f9343a79b31d90204054, type: 3}
+      propertyPath: field of view
+      value: 60
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596802490900418551, guid: 953388d1a214f9343a79b31d90204054, type: 3}
+      propertyPath: far clip plane
+      value: 979.98
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596802490900418551, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_TargetTexture
       value: 
       objectReference: {fileID: 8400000, guid: 4d4c9592503ef6e4c944dd6f328e3182, type: 2}
+    - target: {fileID: 5596802490900418551, guid: 953388d1a214f9343a79b31d90204054, type: 3}
+      propertyPath: near clip plane
+      value: 0.01
+      objectReference: {fileID: 0}
+    - target: {fileID: 5596802490900418551, guid: 953388d1a214f9343a79b31d90204054, type: 3}
+      propertyPath: orthographic size
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 8297344611130515002, guid: 953388d1a214f9343a79b31d90204054, type: 3}
       propertyPath: m_Name
       value: Camera

@@ -17,7 +17,7 @@ public class MenuManager : MonoBehaviour
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject creditsPanel;
 
-    void Start()
+    public void Start()
     {
         if (startButton != null)
             startButton.onClick.AddListener(StartGame);
@@ -35,12 +35,12 @@ public class MenuManager : MonoBehaviour
    
 
 
-    void StartGame()
+    public void StartGame()
     {
         SceneManager.LoadScene("Game");
     }
 
-    void OpenCredits()
+    public void OpenCredits()
     {
         if (creditsPanel != null)
         {
@@ -49,7 +49,7 @@ public class MenuManager : MonoBehaviour
         }
     }
 
-    void QuitGame()
+    public void QuitGame()
     {
         Application.Quit();  
     }
