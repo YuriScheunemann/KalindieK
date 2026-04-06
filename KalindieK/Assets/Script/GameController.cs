@@ -6,10 +6,12 @@ public class GameController : MonoBehaviour
     public static GameController Instance;
 
     [Header("HUD")]
-    [SerializeField]
-    private TMP_Text moneyValuetxt;
+    [SerializeField] private TMP_Text moneyValuetxt;
 
+    [Header("Config")]
     private PostsMoneyScriptableObjects activeConfig;
+
+    [Header("Money Config")]
     private bool isUpdating = false;
     private bool MaxMoneyCapNew = false;
     public int moneyWinPerButton;
