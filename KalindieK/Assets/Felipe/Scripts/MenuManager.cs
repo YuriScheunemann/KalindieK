@@ -1,39 +1,42 @@
 using UnityEngine;
-using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-
-
 
 public class MenuManager : MonoBehaviour 
 {
-    [Header("Botões do Menu")]
-    [Space(10)]
-    [SerializeField] private Button startButton;
-    [SerializeField] private Button creditsButton;
-    [SerializeField] private Button quitButton;
-
     [Header("Painéis")]
     [Space(10)]
     [SerializeField] private GameObject mainMenuPanel;
     [SerializeField] private GameObject creditsPanel;
 
-    public void Start()
+    void Start()
     {
-        if (startButton != null)
-            startButton.onClick.AddListener(StartGame);
-
-        if (creditsButton != null)
-            creditsButton.onClick.AddListener(OpenCredits);
-
-        if (quitButton != null)
-            quitButton.onClick.AddListener(QuitGame);
-
         if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
         if (creditsPanel != null) creditsPanel.SetActive(false);
     }
 
-   
+    void Update()
+    {
+        // 🎮 START
+        if (Input.GetKeyDown(KeyCode.F))
+        {
+            StartGame();
+        }
 
+        // 📜 CREDITS
+        if (Input.GetKeyDown(KeyCode.V))
+        {
+            OpenCredits();
+        }
+
+        if (Input.GetKeyDown(KeyCode.Q))
+        {
+            QuitGame();
+        }
+        if (Input.GetKeyDown(KeyCode.E))
+        {
+            BackToMenu();
+        }
+    }
 
     public void StartGame()
     {
@@ -51,7 +54,8 @@ public class MenuManager : MonoBehaviour
 
     public void QuitGame()
     {
-        Application.Quit();  
+        Application.Quit();
+        Debug.Log("Saiu do jogo");  
     }
 
     public void BackToMenu()
@@ -62,6 +66,4 @@ public class MenuManager : MonoBehaviour
             mainMenuPanel.SetActive(true);
         }
     }
-
 }
-

@@ -23,7 +23,6 @@ public class MoneyManager : MonoBehaviour
     public void SpendMoney(float amount)
     {
         moneyData.moneyAtualizated -= amount;
-
         if (moneyData.moneyAtualizated < 0)
             moneyData.moneyAtualizated = 0;
     }

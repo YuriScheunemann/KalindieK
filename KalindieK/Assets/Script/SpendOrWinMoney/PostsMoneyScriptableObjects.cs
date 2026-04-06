@@ -13,5 +13,6 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     void OnEnable()
     {
         moneyAtualizated = 0f;
+        maxMoneyWin = 0f;
     }
 }

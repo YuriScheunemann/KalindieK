@@ -2,13 +2,7 @@ using UnityEngine;
 
 public class InteractPC : MonoBehaviour
 {
-
-    void Start()
-    {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
-    }
-    void Update()
+        void Update()
     {
         if (Input.GetMouseButtonDown(0))
         {

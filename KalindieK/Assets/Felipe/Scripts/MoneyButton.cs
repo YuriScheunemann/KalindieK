@@ -13,7 +13,6 @@ public class MoneyButton : MonoBehaviour
 
     public void Work()
     {
-        Debug.Log(("CLICO"));
         if (!isWorking)
             StartCoroutine(WorkRoutine());
     }

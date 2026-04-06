@@ -47,6 +47,7 @@ public class Empregado : MonoBehaviour
 
             totalEmployees++;
 
+            // aumenta preço (tycoon padrão)
             employeePrice *= priceMultiplier;
 
             UpdateUI();
