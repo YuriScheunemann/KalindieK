@@ -15,7 +15,7 @@ public class GameController : MonoBehaviour
     public int moneyWinPerButton;
     public int moneyWinPerButtonMax;
     public float moneySpendPerButton;
-
+    public float maxMoneyWin;
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -31,7 +31,7 @@ public class GameController : MonoBehaviour
         if (config == null) return;
         print($"Configuração recebida para atualização: {moneyWinPerButton}");       
         activeConfig = config;
-        config.maxMoneyWin += moneyWinPerButton;
+        maxMoneyWin += moneyWinPerButton;
         isUpdating = true;
         UpdateUI();
     }
@@ -49,14 +49,14 @@ public class GameController : MonoBehaviour
             if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
             {
                 activeConfig.moneyAtualizated += Time.deltaTime * activeConfig.moneyWinPerSecond;
-                activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, activeConfig.maxMoneyWin);
+                activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
                 UpdateUI();
             }
             else if (activeConfig.moneyAtualizated >= moneyWinPerButtonMax) 
             {
                 isUpdating = false;  
                 MaxMoneyCapNew = true;
-                print($"Configuração de dinheiro por botão aumentada para: {activeConfig.maxMoneyWin}");
+                print($"Configuração de dinheiro por botão aumentada para: {maxMoneyWin}");
             }
 
         }
