@@ -1,6 +1,6 @@
 using UnityEngine;
-using UnityEngine.UI;
 using TMPro;
+
 public class Empregado : MonoBehaviour
 {
     [Header("Empregados")]
@@ -9,7 +9,7 @@ public class Empregado : MonoBehaviour
 
     [Header("Preço")]
     public float employeePrice = 100;
-    public float priceMultiplier = 1.2f; // preço sobe
+    public float priceMultiplier = 1.2f;
 
     [Header("Referências")]
     public MoneyManager moneyManager;
@@ -26,16 +26,26 @@ public class Empregado : MonoBehaviour
         return busyEmployees < totalEmployees;
     }
 
-    public void UseEmployee()
+    public bool TryUseEmployee()
     {
-        busyEmployees++;
-        UpdateUI();
+        if (HasFreeEmployee())
+        {
+            busyEmployees++;
+            UpdateUI();
+            return true;
+        }
+
+        Debug.Log("Sem empregados livres!");
+        return false;
     }
 
     public void ReleaseEmployee()
     {
         busyEmployees--;
-        if (busyEmployees < 0) busyEmployees = 0;
+
+        if (busyEmployees < 0)
+            busyEmployees = 0;
+
         UpdateUI();
     }
 
@@ -47,7 +57,6 @@ public class Empregado : MonoBehaviour
 
             totalEmployees++;
 
-            // aumenta preço (tycoon padrão)
             employeePrice *= priceMultiplier;
 
             UpdateUI();

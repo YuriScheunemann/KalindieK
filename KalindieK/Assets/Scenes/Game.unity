@@ -2626,6 +2626,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 988682492232054631, guid: 4c92ec46126fcf2448775473ab715e8e, type: 3}
+      propertyPath: m_TagString
+      value: Player
+      objectReference: {fileID: 0}
     - target: {fileID: 1280452912506505173, guid: 4c92ec46126fcf2448775473ab715e8e, type: 3}
       propertyPath: m_Depth
       value: 25.88

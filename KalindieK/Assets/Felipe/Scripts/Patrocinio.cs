@@ -1,82 +1,109 @@
 using UnityEngine;
 using TMPro;
-using UnityEngine.UI;
 using System.Collections;
+
 public class Patrocinio : MonoBehaviour
 {
-    public Empregado employeeSystem;
-    public MoneyManager moneyManager;
-
-    public Button sponsorButton;
-    public TextMeshProUGUI feedbackText;
-
-    [Header("Cooldown")]
-    public float cooldown = 60f;
-    private bool isOnCooldown = false;
-
-    [Header("Trabalho")]
-    public float workDuration = 10f;
-
-    [Header("Chance + Pity")]
-    public float baseChance = 0.2f;
-    public float pityIncrease = 0.05f;
-    private int currentPity = 0;
-
-    void Start()
+    public enum TipoPatrocinio
     {
-        sponsorButton.onClick.AddListener(StartSponsorship);
+        Ruim,
+        Medio,
+        Hard
     }
 
-    void StartSponsorship()
+    [Header("Referências")]
+    public PostsMoneyScriptableObjects moneySO;
+    public Empregado empregado;
+
+    [Header("UI")]
+    public GameObject painelPatrocinio;
+    public TextMeshProUGUI textoPatrocinio;
+
+    private TipoPatrocinio tipoAtual;
+    private float recompensaAtual;
+    private bool ativo = false;
+
+    void Update()
     {
-        if (isOnCooldown)
-        {
-            feedbackText.text = "Em cooldown!";
-            return;
-        }
+        if ((Input.GetKeyDown(KeyCode.Return) || Input.GetKeyDown(KeyCode.KeypadEnter)))
+    {
+        Debug.Log("ENTER DETECTADO");
 
-        if (!employeeSystem.HasFreeEmployee())
+        if (painelPatrocinio.activeSelf)
         {
-            feedbackText.text = "Sem empregados livres!";
-            return;
+            AceitarPatrocinio();
         }
+    }
+}
 
-        employeeSystem.UseEmployee();
-        StartCoroutine(DoSponsorship());
+
+    public void TentarPatrocinio()
+    {
+        if (ativo) return;
+
+        float chance = Random.value;
+
+        if (chance < 0.3f)
+        {
+            GerarPatrocinio();
+        }
     }
 
-    IEnumerator DoSponsorship()
+    void GerarPatrocinio()
     {
-        feedbackText.text = "Trabalhando...";
-        sponsorButton.interactable = false;
-        isOnCooldown = true;
+        ativo = true;
 
-        yield return new WaitForSeconds(workDuration);
+        float rand = Random.value;
 
-        float finalChance = baseChance + (currentPity * pityIncrease);
-        finalChance = Mathf.Clamp01(finalChance);
-
-        if (Random.value <= finalChance)
+        if (rand < 0.5f)
         {
-            float reward = Random.Range(100f, 300f);
-
-            moneyManager.AddMoney(reward);
-
-            feedbackText.text = "Ganhou $" + reward;
-            currentPity = 0;
+            tipoAtual = TipoPatrocinio.Ruim;
+            recompensaAtual = 50f;
+        }
+        else if (rand < 0.8f)
+        {
+            tipoAtual = TipoPatrocinio.Medio;
+            recompensaAtual = 75f;
         }
         else
         {
-            feedbackText.text = "Falhou...";
-            currentPity++;
+            tipoAtual = TipoPatrocinio.Hard;
+            recompensaAtual = 100f;
         }
 
-        employeeSystem.ReleaseEmployee();
+        textoPatrocinio.text =
+            "Patrocínio " + tipoAtual +
+            "\nRecompensa: $" + recompensaAtual +
+            "\nDuração: 60s";
 
-        yield return new WaitForSeconds(cooldown);
+        painelPatrocinio.SetActive(true);
+    }
 
-        isOnCooldown = false;
-        sponsorButton.interactable = true;
-        feedbackText.text = "Pronto!";
+    public void AceitarPatrocinio()
+    {
+        if (!empregado.TryUseEmployee())
+        {
+            textoPatrocinio.text = "Sem empregados livres!";
+            return;
+        }
+
+        StartCoroutine(PatrocinioRoutine());
+    }
+
+    IEnumerator PatrocinioRoutine()
+    {
+        painelPatrocinio.SetActive(false);
+
+        Debug.Log("Patrocínio iniciado...");
+
+        yield return new WaitForSeconds(60f);
+
+        moneySO.moneyAtualizated += recompensaAtual;
+
+        Debug.Log("Ganhou: $" + recompensaAtual);
+
+        empregado.ReleaseEmployee();
+
+        ativo = false;
     }
 }

@@ -10,7 +10,7 @@ public class PCButton : MonoBehaviour
     public Collider creditsCollider;
     public Collider quitCollider;
 
-    private bool podeClicar = true; // 🔒 evita bug
+    private bool podeClicar = true;  
 
     void Update()
     {
