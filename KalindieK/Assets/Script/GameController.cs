@@ -13,15 +13,12 @@ public class GameController : MonoBehaviour
 
     [Header("Money Config")]
     private bool isUpdating = false;
-    private bool MaxMoneyCapNew = false;    
+    public bool MaxMoneyCapNew = false;    
     public int moneyWinPerButton;
     public int moneyWinPerButtonMax;
     public float moneySpendPerButton;
     public float maxMoneyWin;
-
-    [Header("Views")]
-    public bool isButtonPressed = false;
-    public bool viewsStopUpdated = false;
+    
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -49,8 +46,8 @@ public class GameController : MonoBehaviour
             if (MaxMoneyCapNew)
             {
                 moneyWinPerButtonMax += moneyWinPerButton;
-                MaxMoneyCapNew = false;
-               
+                print($"Configuração de dinheiro por botão aumentada para: {moneyWinPerButtonMax}");
+                MaxMoneyCapNew = false;               
             }
             if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
             {
@@ -60,10 +57,7 @@ public class GameController : MonoBehaviour
             }
             else if (activeConfig.moneyAtualizated >= moneyWinPerButtonMax) 
             {
-                isUpdating = false;  
-                MaxMoneyCapNew = true;
-                isButtonPressed = false;
-                viewsStopUpdated = true;
+                isUpdating = false;                
                 print($"Configuração de dinheiro por botão aumentada para: {maxMoneyWin}");
             }
 
@@ -75,7 +69,6 @@ public class GameController : MonoBehaviour
         if (moneyValuetxt != null && activeConfig != null)
         {
             moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
-            isButtonPressed = true;
         }
     }
 
