@@ -2,17 +2,34 @@ using UnityEngine;
 
 public class TimeLineManager : MonoBehaviour
 {
-    public MonoBehaviour playerController;  
+ public MonoBehaviour playerMove;
+public MonoBehaviour mouseLook;
+public Camera camPlayer;
+public Camera camTimeline;
 
-    public void IniciarCutscene()
-    {
-        Debug.Log("Cutscene iniciada. Player control desativado.");
-        playerController.enabled = false;
-    }
+public void DesativarPlayer()
+{
+    playerMove.enabled = false;
+    mouseLook.enabled = false;
+}
 
-    public void FinalizarCutscene()
-    {
-        Debug.Log("Cutscene finalizada. Player control ativado.");
-        playerController.enabled = true;
-    }
+public void AtivarPlayer()
+{
+    playerMove.enabled = true;
+    mouseLook.enabled = true;
+}
+
+
+public void AtivarTimeline()
+{
+    camPlayer.enabled = false;
+    camTimeline.enabled = true;
+}
+
+public void VoltarPlayer()
+{
+    camPlayer.enabled = true;
+    camTimeline.enabled = false;
+}
+
 }
