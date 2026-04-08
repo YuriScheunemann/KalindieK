@@ -5,11 +5,17 @@ using UnityEngine.Events;
 
 public class Dialogo : MonoBehaviour
 {
+
+    [Header("Sons")]
+    [Space(10)]
+    public AudioSource audioSource;
+    public AudioClip[] falas;
+
     public static Dialogo Instance;
-    [Header("Configurações de UI")]
+    [Header("Configuraï¿½ï¿½es de UI")]
     public GameObject dialogPanel;
     public TextMeshProUGUI textDisplay;
-    [Header("Conteúdo")]
+    [Header("Conteï¿½do")]
     [TextArea(3, 10)]
     public string[] message;
     private int index = 0;
@@ -23,8 +29,15 @@ public class Dialogo : MonoBehaviour
     }
     private void Start()
     {
+         dialogPanel.SetActive(true);
+          StartCoroutine(TypeDialogueText());
+    }
+    public void StartDialogo()
+    {
         dialogPanel.SetActive(true);
+        index = 0;
         StartCoroutine(TypeDialogueText());
+
     }
 
     private void Update()
@@ -59,6 +72,12 @@ public class Dialogo : MonoBehaviour
     IEnumerator TypeDialogueText()
     {
         textDisplay.text = message[index];
+        if (falas != null && index < falas.Length)
+    {
+        audioSource.clip = falas[index];
+        audioSource.Play();
+    }
+
         textDisplay.maxVisibleCharacters = 0;
         for (int i = 0; i <= message[index].Length; i++)
         {
