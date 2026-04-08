@@ -41,14 +41,12 @@ public class Dialogo : MonoBehaviour
 
     public void StartDialogo()
     {
-        public void StartDialogo()
-{
-    dialogPanel.SetActive(true);
-    index = 0;
+        dialogPanel.SetActive(true);
+        index = 0;
 
-    StopAllCoroutines(); // evita bug
-    StartCoroutine(TypeDialogueText());
-}
+        StopAllCoroutines(); // evita bug
+        StartCoroutine(TypeDialogueText());
+    }
 
 
     private void Update()

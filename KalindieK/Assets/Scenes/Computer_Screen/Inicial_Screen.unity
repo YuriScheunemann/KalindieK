@@ -173,7 +173,8 @@ MonoBehaviour:
   postButton: {fileID: 3756797210981400410}
   viewsText: {fileID: 56578338}
   Views: 0
-  viewPerMoney: 2
+  viewPerMoney: 0.5
+  viewReductionPerSecond: 1
 --- !u!114 &56578338
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1462,7 +1463,8 @@ MonoBehaviour:
   postButton: {fileID: 154780426}
   viewsText: {fileID: 761035623}
   Views: 0
-  viewPerMoney: 2
+  viewPerMoney: 1
+  viewReductionPerSecond: 1
 --- !u!114 &761035623
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2816,7 +2818,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyWinPerButtonMax
-      value: 15
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1273710609058285527, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: m_Pivot.x
