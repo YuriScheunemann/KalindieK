@@ -2719,7 +2719,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &472201217
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2740,6 +2740,9 @@ RectTransform:
   - {fileID: 1941726786}
   - {fileID: 324746264}
   - {fileID: 1086835653}
+  - {fileID: 937710853}
+  - {fileID: 624288324}
+  - {fileID: 1808509281}
   m_Father: {fileID: 869135793}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -3332,7 +3335,7 @@ RectTransform:
   m_LocalScale: {x: 0.38157853, y: 0.38157853, z: 0.38157853}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1088543175}
+  m_Father: {fileID: 472201217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -5252,10 +5255,10 @@ RectTransform:
   m_GameObject: {fileID: 937710852}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.35405418, y: 0.35405418, z: 0.35405418}
+  m_LocalScale: {x: 0.35405415, y: 0.35405415, z: 0.35405415}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1088543175}
+  m_Father: {fileID: 472201217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -5800,8 +5803,8 @@ MonoBehaviour:
   m_text: 86Box v2.00 [dd93543] - 65% - [386DX] AMI 386DX clone - i386DX/16 - Click
     to capture mouse
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
+  m_sharedMaterial: {fileID: -4406428672775297824, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -5825,8 +5828,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 23.9
-  m_fontSizeBase: 23.9
+  m_fontSize: 13.9
+  m_fontSizeBase: 13.9
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -5895,7 +5898,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1088543175
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5924,9 +5927,6 @@ RectTransform:
   - {fileID: 340766575}
   - {fileID: 518156556}
   - {fileID: 685002201}
-  - {fileID: 937710853}
-  - {fileID: 624288324}
-  - {fileID: 1808509281}
   m_Father: {fileID: 869135793}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -8999,7 +8999,7 @@ RectTransform:
   m_LocalScale: {x: 0.35445023, y: 0.35445023, z: 0.35445023}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1088543175}
+  m_Father: {fileID: 472201217}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
