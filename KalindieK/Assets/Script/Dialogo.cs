@@ -21,24 +21,35 @@ public class Dialogo : MonoBehaviour
     private int index = 0;
     public int MaxIndex;
     [Header("Events")]
-    public UnityEvent DialogoEnd;    
+    public UnityEvent DialogoEnd;  
+    [Header("Controle")]
+    public bool iniciarAutomatico = true;
+  
     
     private void Awake()
     {
         Instance = this;
     }
-    private void Start()
+        private void Start()
     {
-         dialogPanel.SetActive(true);
-          StartCoroutine(TypeDialogueText());
+        if (iniciarAutomatico)
+        {
+        dialogPanel.SetActive(true);
+        StartCoroutine(TypeDialogueText());
+        }
     }
+
     public void StartDialogo()
     {
-        dialogPanel.SetActive(true);
-        index = 0;
-        StartCoroutine(TypeDialogueText());
+        public void StartDialogo()
+{
+    dialogPanel.SetActive(true);
+    index = 0;
 
-    }
+    StopAllCoroutines(); // evita bug
+    StartCoroutine(TypeDialogueText());
+}
+
 
     private void Update()
     {
