@@ -54,7 +54,7 @@ public class GameController : MonoBehaviour
             {
                 activeConfig.moneyAtualizated += Time.deltaTime * activeConfig.moneyWinPerSecond;
                 activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
-                moneyWinPerButtonCap += Time.deltaTime * activeConfig.moneyWinPerSecond;
+                moneyWinPerButtonCap += Time.deltaTime * activeConfig.moneyWinPerSecond;                
                 UpdateUI();
             }
             else if (activeConfig.moneyAtualizated >= moneyWinPerButtonMax) 

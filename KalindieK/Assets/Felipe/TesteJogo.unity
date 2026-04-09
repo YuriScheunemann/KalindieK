@@ -7621,12 +7621,20 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1182731108487583949, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
       propertyPath: ViewsCap
-      value: 285
+      value: 425
       objectReference: {fileID: 0}
     - target: {fileID: 1182731108487583949, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
       propertyPath: postButton
       value: 
       objectReference: {fileID: 1537641580}
+    - target: {fileID: 1182731108487583949, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
+      propertyPath: viewPerMoney
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1182731108487583949, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
+      propertyPath: viewReductionPerSecond
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1637424871323591752, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

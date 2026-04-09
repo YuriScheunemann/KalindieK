@@ -29,17 +29,13 @@ public class ViewsSystem : MonoBehaviour
 
     IEnumerator ViewsPerSecond()
     {
-        if(Views >= ViewsCap)
-        {
-            Views = ViewsCap;
-            yield break;
-        }
-        Views += Time.deltaTime * viewPerMoney;
-        Views += Mathf.Min(Views, viewPerMoney);
-        viewsText.text = $"Views: {Views.ToString("F0")}";
-        if(Configuration.moneyAtualizated >= GameController.Instance.moneyWinPerButtonMax)
+        if(GameController.Instance.moneyWinPerButtonCap >= GameController.Instance.moneyWinPerButtonMax)
+            Destroy(this);        
+        if (Configuration.moneyAtualizated >= GameController.Instance.moneyWinPerButtonMax)
             Destroy(this);
-        
+        Views += Time.deltaTime * viewPerMoney;
+        Views += Mathf.Min(viewPerMoney);
+        viewsText.text = $"Views: {Views.ToString("F0")}";       
         yield return new WaitForSeconds(viewReductionPerSecond);
     }
 }
