@@ -769,15 +769,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a26d3d8d4eb469a448d5dfc5e3715a51, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dialogo
-  audioSource: {fileID: 879501435}
-  falas:
-  - {fileID: 0}
-  - {fileID: 0}
   dialogPanel: {fileID: 867172754}
   textDisplay: {fileID: 260450460}
+  autorText: {fileID: 260450460}
+  audioSource: {fileID: 879501435}
   message:
   - OLAAAAA
-  MaxIndex: 0
+  dialogoSO: {fileID: 0}
+  iniciarAutomatico: 0
   DialogoEnd:
     m_PersistentCalls:
       m_Calls:
@@ -793,7 +792,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-  iniciarAutomatico: 0
 --- !u!4 &207758602
 Transform:
   m_ObjectHideFlags: 0
