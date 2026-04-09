@@ -19,7 +19,9 @@ public class GameController : MonoBehaviour
     public float moneyWinPerButtonCap;
     public float moneySpendPerButton;
     public float maxMoneyWin;
-    
+
+    [Header("Events")]
+    public UnityEvent onMoneyMaxReached;
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -59,11 +61,12 @@ public class GameController : MonoBehaviour
             }
             else if (activeConfig.moneyAtualizated >= moneyWinPerButtonMax) 
             {
+                onMoneyMaxReached.Invoke();
                 isUpdating = false;                
                 print($"Configuração de dinheiro por botão aumentada para: {maxMoneyWin}");
             }
 
-        }
+        }       
     }
    
     public void UpdateUI()

@@ -5359,6 +5359,66 @@ PrefabInstance:
       propertyPath: moneyValuetxt
       value: 
       objectReference: {fileID: 532958964}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1537641581}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 856932551}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: onMoneyMaxReached.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7986338006953521811, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 321.17975
@@ -7731,6 +7791,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Views (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 4298917342681903852, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6940522392060206001, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
       propertyPath: m_text
       value: Views1
@@ -7743,6 +7807,11 @@ PrefabInstance:
 --- !u!224 &856932550 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 1637424871323591752, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
+  m_PrefabInstance: {fileID: 856932549}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &856932551 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4298917342681903852, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
   m_PrefabInstance: {fileID: 856932549}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &869135789
@@ -12841,6 +12910,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: MoneyButtonTest (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 2914229201327628241, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7321225116616319452, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: m_text
       value: Postar
@@ -12860,12 +12933,17 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
   m_PrefabInstance: {fileID: 1537641578}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1537641581}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Money
+--- !u!1 &1537641581 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2914229201327628241, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+  m_PrefabInstance: {fileID: 1537641578}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1537957134
 GameObject:
   m_ObjectHideFlags: 0
