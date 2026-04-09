@@ -4697,8 +4697,28 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3482022892952239212, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 587271056}
   m_SourcePrefab: {fileID: 100100000, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+--- !u!1 &587271055 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3482022892952239212, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+  m_PrefabInstance: {fileID: 587271054}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &587271056
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587271055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8ae8dbe5e39ea23469bf313118ed399a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UnclockMouse
 --- !u!1 &609829684
 GameObject:
   m_ObjectHideFlags: 0
