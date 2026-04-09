@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.Events;
 public class SpendMoneyButton : MonoBehaviour
 {
-    [Header("Instances")]
-    public static SpendMoneyButton Instance;
+    [Header("Instances")]    
     [SerializeField] public PostsMoneyScriptableObjects Configuration;
     public UpgradeManager upgradeManager;
 
@@ -13,47 +12,37 @@ public class SpendMoneyButton : MonoBehaviour
     [Header("Values")]
     public float moneySpendPerButton;       
     public int timesPlayerPressedButton;
+    public int howManyTimesPlayerCanPressButton;    
+    public int BtnIndex;
     public bool isNoMoreMoneySpend = false;
 
-    [Header("Indexs")]
-    public int[] howManyTimesPlayerCanPressButton;
-    public int[] BtnIndex;
-    private void Awake()
+    public bool CanSpend()
     {
-        Instance = this;
+        DeterminarCusto();
+
+        if (Configuration.moneyAtualizated < moneySpendPerButton) return false;
+        if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton) return false;
+        return true;
     }
 
-    private void Start()
+    private void DeterminarCusto()
     {
-        if (BtnIndex[0] == 1) 
-        { 
-            moneySpendPerButton = upgradeManager.upgradeCostAbaComentarios;
-            onButtonDown = upgradeManager.onUpgradeAbaComentarios;
-        }
-        else if (BtnIndex[0] == 2)
-        {
-            moneySpendPerButton = upgradeManager.upgradeCostAvaliation;
-            onButtonDown = upgradeManager.onUpgradeAvaliation;
-        }
-        else if (BtnIndex[0] == 3)
-        {
-            moneySpendPerButton = upgradeManager.upgradeCostAbaPatrocinios;
-            onButtonDown = upgradeManager.onUpgradeAbaPatrocinios;
-        }
+        if (BtnIndex == 1) moneySpendPerButton = upgradeManager.upgradeCostAbaComentarios;
+        else if (BtnIndex == 2) moneySpendPerButton = upgradeManager.upgradeCostAvaliation;
+        else if (BtnIndex == 3) moneySpendPerButton = upgradeManager.upgradeCostAbaPatrocinios;
     }
-    public void OnSpend()
-    {
 
-        if (Configuration.moneyAtualizated < moneySpendPerButton)
-            return;
-        if(timesPlayerPressedButton >= howManyTimesPlayerCanPressButton.Length)
-           gameObject.SetActive(false);           
-        
+    public void ConfirmSpend()
+    {
         if (GameController.Instance != null)
-        {            
-            GameController.Instance.moneySpendPerButton = moneySpendPerButton;            
+        {
+            GameController.Instance.moneySpendPerButton = moneySpendPerButton;
             GameController.Instance.SpendMoney();
             timesPlayerPressedButton += 1;
-        }           
+
+            if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton)
+                gameObject.SetActive(false);
+        }
     }
 }
+

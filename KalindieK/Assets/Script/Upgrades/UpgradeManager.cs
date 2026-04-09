@@ -21,36 +21,53 @@ public class UpgradeManager : MonoBehaviour
     internal int upgradeLevelBlur = 0;
     public float upgradeCostBlur;
 
+    [Header("Booleanas")]
+    public bool AbaComentariosOn = false;
+    public bool AbaPatrociniosOn = false;
+    public bool AvaliationOn = false;
+
     void Start()
     {
         Instance = this;
     }
 
-    public void UpgradeAbaComentarios()
+    public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
-        SpendMoneyButton.Instance.OnSpend();
         if (Configuration.moneyAtualizated < upgradeCostAbaComentarios)
-            return;        
-        onUpgradeAbaComentarios.Invoke();
+            return;
+        if (spendBtn.CanSpend())
+        {            
+            spendBtn.ConfirmSpend();
+            onUpgradeAbaComentarios.Invoke();
+            AbaComentariosOn = true;
+        }
     }
 
-    public void UpgradeAvaliation()
+    public void UpgradeAvaliation(SpendMoneyButton spendBtn)
     {
         if (Configuration.moneyAtualizated < upgradeCostAvaliation)
             return;
-       Configuration.moneyAtualizated -= upgradeCostAvaliation;
-       onUpgradeAvaliation.Invoke();
+        if (spendBtn.CanSpend())
+        {
+            spendBtn.ConfirmSpend();
+            onUpgradeAvaliation.Invoke();
+            AvaliationOn = true;
+        }
     }
 
-    public void UpgradeAbaPatrocinios()
+    public void UpgradeAbaPatrocinios(SpendMoneyButton spendBtn)
     {
         if (Configuration.moneyAtualizated < upgradeCostAbaPatrocinios)
             return;
-        Configuration.moneyAtualizated -= upgradeCostAbaPatrocinios;
-        onUpgradeAbaPatrocinios.Invoke();
+        if (spendBtn.CanSpend())
+        {
+            spendBtn.ConfirmSpend();
+            onUpgradeAbaPatrocinios.Invoke();
+            AbaPatrociniosOn = true;
+        }
     }
 
-    public void UpgradeBlur()
+    public void UpgradeBlur(SpendMoneyButton spendBtn)
     {
         if (Configuration.moneyAtualizated < upgradeCostBlur)
             return;
