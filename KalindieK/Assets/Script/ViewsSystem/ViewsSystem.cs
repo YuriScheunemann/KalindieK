@@ -8,6 +8,7 @@ public class ViewsSystem : MonoBehaviour
     public PostButton postButton;
     public TextMeshProUGUI viewsText;
     public float Views;  
+    public float ViewsCap;
     public float viewPerMoney = 2; 
     public float viewReductionPerSecond = 1f;
     private CompanyBuilder CompanyBuilder;
@@ -28,7 +29,11 @@ public class ViewsSystem : MonoBehaviour
 
     IEnumerator ViewsPerSecond()
     {
-        // Cada vez que o viewPerMoney e o viewReductionPerSecond tiverem os mesmos valores no inspector ,sendo 1 ou superior a 1 sem ser n�mero quebrado, o valor das views ir� ter seu valor aumentado de 300 em 300 para cada + 1 adicionado nos respectivos floats (o valor 300 sendo um valor arrdondado do que acontece no jogo).
+        if(Views >= ViewsCap)
+        {
+            Views = ViewsCap;
+            yield break;
+        }
         Views += Time.deltaTime * viewPerMoney;
         Views += Mathf.Min(Views, viewPerMoney);
         viewsText.text = $"Views: {Views.ToString("F0")}";
