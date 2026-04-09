@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 98dac273205d0c54085c57c0b8f4e6f3, type: 3}
+  m_Name: DialogueScriptable
+  m_EditorClassIdentifier: Assembly-CSharp::DialogueSO
+  linhas:
+  - autor: Pete
+    fala: "Al\xF4, al\xF4 e a\xED Jeannie, como voc\xEA est\xE1?"
+    audio: {fileID: 0}
+  - autor: Jeannie
+    fala: "Estou bem Pete e voc\xEA como est\xE1?"
+    audio: {fileID: 0}
+  - autor: Pete
+    fala: "Bem bem, mas vamos direto ao assunto Jeannie eu te liguei pra te falar
+      uma ideia genial que tal a gente fundar um site que fosse um ponto de encontro
+      para TODO o mundo dos jogos independentes e do universo art\xEDstico, algo
+      que unisse criatividade e inova\xE7\xE3o. Imagine a gente conseguindo ganhar
+      RIOS DE DINHEIRO com este site! O que tu acha?"
+    audio: {fileID: 0}
+  - autor: Jeannie
+    fala: "Que ideia brilhante Pete! Como voc\xEA pretende fazer isso?"
+    audio: {fileID: 0}
+  - autor: Pete
+    fala: "Cara eu pensei da gente fazer o seguinte, voc\xEA ficaria respons\xE1vel
+      pela administra\xE7\xE3o do site e da programa\xE7\xE3o do site enquanto isso
+      eu ficaria respons\xE1vel pela propaganda ao nosso site, claro que como voc\xEA
+      vai fazer a parte mais dif\xEDcil voc\xEA ir\xE1 ficar com a maior parte do
+      dinheiro o que achas? "
+    audio: {fileID: 0}
+  - autor: Jeannie
+    fala: "Gostei dessa ideia, o que voc\xEA acha de eu come\xE7ar a fazer a base
+      deste site agorinha mesmo e ap\xF3s terminar eu te mostrar pessoalmente de
+      como ficou a base?"
+    audio: {fileID: 0}
+  - autor: Pete
+    fala: Pode ser, ficarei no aguardo Jeannie.
+    audio: {fileID: 0}
