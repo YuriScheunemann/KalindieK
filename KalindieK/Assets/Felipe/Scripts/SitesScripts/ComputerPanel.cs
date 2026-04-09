@@ -7,5 +7,6 @@
     Shop,
     Files,
     Stats,
-    Settings
+    Settings,
+    Company
 }
