@@ -4,6 +4,7 @@ public class PostButton : MonoBehaviour
 {
     [SerializeField] public PostsMoneyScriptableObjects Configuration;
     public int moneyWinPerButton;
+    public float moneyWinPerButtonCap;
     public bool viewsPerButton = false;
     public void OnButtonDown()
     {
@@ -13,8 +14,9 @@ public class PostButton : MonoBehaviour
         if (GameController.Instance != null)
         {
             GameController.Instance.moneyWinPerButton = moneyWinPerButton;            
-            GameController.Instance.StartUpdating(Configuration);
-            GameController.Instance.MaxMoneyCapNew = true;
+            GameController.Instance.StartUpdating(Configuration);            
+            GameController.Instance.MaxMoneyMaxNew = true;
+            GameController.Instance.moneyWinPerButtonCap = moneyWinPerButtonCap;
             viewsPerButton = true;
             gameObject.SetActive(false);
         }       

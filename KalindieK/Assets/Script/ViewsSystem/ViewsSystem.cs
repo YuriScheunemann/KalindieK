@@ -9,7 +9,7 @@ public class ViewsSystem : MonoBehaviour
     public TextMeshProUGUI viewsText;
     public float Views;  
     public float ViewsCap;
-    public float viewPerMoney = 2; 
+    public float viewPerMoney = 1; 
     public float viewReductionPerSecond = 1f;
     private CompanyBuilder CompanyBuilder;
     void Start()
@@ -23,7 +23,7 @@ public class ViewsSystem : MonoBehaviour
         if(postButton.viewsPerButton)
         {           
             StartCoroutine(ViewsPerSecond());
-            CompanyBuilder.LiberarParte(0);
+            //CompanyBuilder.LiberarParte(0);
         }           
     }
 
