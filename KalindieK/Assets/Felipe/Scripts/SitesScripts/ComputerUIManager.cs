@@ -44,7 +44,6 @@ public class ComputerUIManager : MonoBehaviour
 
     selectedPanel.Show();
 
-    // 🔥 ISSO RESOLVE TUDO
     selectedPanel.transform.SetAsLastSibling();
 
     currentPanel = panel;
