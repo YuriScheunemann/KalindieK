@@ -282,6 +282,10 @@ PrefabInstance:
       value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: moneyWinPerButtonCap
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyWinPerButtonMax
       value: 10
       objectReference: {fileID: 0}
@@ -1473,7 +1477,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   moneySpendPerButton: 0
-  timesPlayerPressedButton: 2
+  timesPlayerPressedButton: 1
   howManyTimesPlayerCanPressButton: 0
   BtnIndex: 2
   isNoMoreMoneySpend: 0
@@ -2962,6 +2966,10 @@ PrefabInstance:
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyWinPerButton
       value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
+      propertyPath: moneyWinPerButtonCap
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 78770588209709948, guid: 8cd66c3a253a16b45ad790c0c550518d, type: 3}
       propertyPath: moneyWinPerButtonMax

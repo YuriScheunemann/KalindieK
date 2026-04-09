@@ -13,9 +13,10 @@ public class GameController : MonoBehaviour
 
     [Header("Money Config")]
     private bool isUpdating = false;
-    public bool MaxMoneyCapNew = false;    
+    public bool MaxMoneyMaxNew = false;    
     public int moneyWinPerButton;
     public int moneyWinPerButtonMax;
+    public float moneyWinPerButtonCap;
     public float moneySpendPerButton;
     public float maxMoneyWin;
     
@@ -41,18 +42,19 @@ public class GameController : MonoBehaviour
 
     void Update()
     {        
-        if (isUpdating && activeConfig != null)
+        if (isUpdating && activeConfig != null && moneyWinPerButtonCap <= moneyWinPerButtonMax)
         {
-            if (MaxMoneyCapNew)
+            if (MaxMoneyMaxNew)
             {
                 moneyWinPerButtonMax += moneyWinPerButton;
                 print($"Configuração de dinheiro por botão aumentada para: {moneyWinPerButtonMax}");
-                MaxMoneyCapNew = false;               
+                MaxMoneyMaxNew = false;               
             }
             if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
             {
                 activeConfig.moneyAtualizated += Time.deltaTime * activeConfig.moneyWinPerSecond;
                 activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
+                moneyWinPerButtonCap += Time.deltaTime * activeConfig.moneyWinPerSecond;                
                 UpdateUI();
             }
             else if (activeConfig.moneyAtualizated >= moneyWinPerButtonMax) 
