@@ -59,14 +59,12 @@ public class GameController : MonoBehaviour
                 moneyWinPerButtonCap += Time.deltaTime * activeConfig.moneyWinPerSecond;                
                 UpdateUI();
             }
-            else if (activeConfig.moneyAtualizated >= moneyWinPerButtonMax) 
-            {
-                onMoneyMaxReached.Invoke();
-                isUpdating = false;                
-                print($"Configuração de dinheiro por botão aumentada para: {maxMoneyWin}");
-            }
-
-        }       
+        }
+        else if (isUpdating && activeConfig != null && moneyWinPerButtonCap >= moneyWinPerButtonMax)
+        {
+            onMoneyMaxReached.Invoke();
+            isUpdating = false;
+        }
     }
    
     public void UpdateUI()
