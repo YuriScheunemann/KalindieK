@@ -1,6 +1,7 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
-using System.Collections;
+using UnityEngine.UIElements;
 
 public class ViewsSystem : MonoBehaviour
 {
@@ -29,13 +30,13 @@ public class ViewsSystem : MonoBehaviour
 
     IEnumerator ViewsPerSecond()
     {
-        if(GameController.Instance.moneyWinPerButtonCap >= GameController.Instance.moneyWinPerButtonMax)
-            Destroy(this);        
-        if (Configuration.moneyAtualizated >= GameController.Instance.moneyWinPerButtonMax)
-            Destroy(this);
-        Views += Time.deltaTime * viewPerMoney;
-        Views += Mathf.Min(viewPerMoney);
-        viewsText.text = $"Views: {Views.ToString("F0")}";       
-        yield return new WaitForSeconds(viewReductionPerSecond);
+        float viewMax = ViewsCap;
+        if (Views < viewMax && postButton.viewsPerButton)
+        {
+            Views += Time.deltaTime * viewPerMoney;
+            Views += Mathf.Min(viewPerMoney);
+            viewsText.text = $"Views: {Views.ToString("F0")}";
+            yield return new WaitForSeconds(viewReductionPerSecond);
+        }
     }
 }
