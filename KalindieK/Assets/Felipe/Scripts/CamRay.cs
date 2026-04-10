@@ -59,7 +59,7 @@ public class CamRay : MonoBehaviour
             {
                 if (currentInteract != null)
                 {
-                    SceneManager.LoadScene(currentInteract.nomeCena);
+                     SceneManager.LoadScene(currentInteract.nomeCena);
                 }
             }
         }
