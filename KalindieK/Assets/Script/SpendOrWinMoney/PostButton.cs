@@ -6,6 +6,7 @@ public class PostButton : MonoBehaviour
     public int moneyWinPerButton;
     public float moneyWinPerButtonCap;
     public bool viewsPerButton = false;
+    public bool avaliationPerButton = false;
     public void OnButtonDown()
     {
         if (Configuration == null)
@@ -18,6 +19,7 @@ public class PostButton : MonoBehaviour
             GameController.Instance.MaxMoneyMaxNew = true;
             GameController.Instance.moneyWinPerButtonCap = moneyWinPerButtonCap;
             viewsPerButton = true;
+            avaliationPerButton = true;
             gameObject.SetActive(false);
         }       
     }
