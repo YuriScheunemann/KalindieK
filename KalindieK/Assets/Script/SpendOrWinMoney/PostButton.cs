@@ -7,6 +7,12 @@ public class PostButton : MonoBehaviour
     public float moneyWinPerButtonCap;
     public bool viewsPerButton = false;
     public bool avaliationPerButton = false;
+
+    private void Start()
+    {
+        if(GameController.Instance.eventInvoked && GameController.Instance.moneyWinPerButtonCap >= GameController.Instance.moneyWinPerButtonMax)
+            gameObject.SetActive(false);
+    }
     public void OnButtonDown()
     {
         if (Configuration == null)

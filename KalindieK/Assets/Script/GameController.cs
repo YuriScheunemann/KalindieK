@@ -19,6 +19,7 @@ public class GameController : MonoBehaviour
     public float moneyWinPerButtonCap;
     public float moneySpendPerButton;
     public float maxMoneyWin;
+    public bool eventInvoked = false;
 
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
@@ -62,8 +63,9 @@ public class GameController : MonoBehaviour
         }
         else if (isUpdating && activeConfig != null && moneyWinPerButtonCap >= moneyWinPerButtonMax)
         {
-            onMoneyMaxReached.Invoke();
             isUpdating = false;
+            onMoneyMaxReached?.Invoke();
+            eventInvoked = true;
         }
     }
    
