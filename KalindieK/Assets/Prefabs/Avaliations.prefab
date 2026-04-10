@@ -48,7 +48,7 @@ GameObject:
   - component: {fileID: 6069142961569354889}
   - component: {fileID: 907383001886233920}
   - component: {fileID: 5035113264866035711}
-  - component: {fileID: 7346662495280991606}
+  - component: {fileID: 1561473709113717392}
   m_Layer: 5
   m_Name: Liketxt
   m_TagString: Untagged
@@ -174,7 +174,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &7346662495280991606
+--- !u!114 &1561473709113717392
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -183,14 +183,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 848244942210973087}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: be169d442b2cb4a4fbc6963d2d97a5c7, type: 3}
+  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Like
-  likesText: {fileID: 5035113264866035711}
-  Likes: 0
-  LikesCap: 125
-  likePerMoney: 0.4
-  likeReductionPerSecond: 1
+  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
+  dislikesText: {fileID: 5035113264866035711}
+  DislikesAndLikes: 0
+  DislikesAndLikesCap: 125
+  dislikeAndLikePerMoney: 0.4
+  dislikeAndLikePerSecond: 1
   postButton: {fileID: 0}
 --- !u!1 &3083646396206692794
 GameObject:
@@ -203,7 +203,7 @@ GameObject:
   - component: {fileID: 4512431932272599416}
   - component: {fileID: 5478494638633482251}
   - component: {fileID: 3638035522813748766}
-  - component: {fileID: 1858165519393539491}
+  - component: {fileID: 3508202557102802505}
   m_Layer: 5
   m_Name: Disliketxt
   m_TagString: Untagged
@@ -331,7 +331,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &1858165519393539491
+--- !u!114 &3508202557102802505
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -340,14 +340,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 3083646396206692794}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13c322fab8c58bc4d9dafbfe4449f0dc, type: 3}
+  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Dislike
+  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
   dislikesText: {fileID: 3638035522813748766}
-  Dislikes: 0
-  DislikesCap: 20
-  dislikePerMoney: 0.065
-  dislikeReductionPerSecond: 1
+  DislikesAndLikes: 0
+  DislikesAndLikesCap: 20
+  dislikeAndLikePerMoney: 0.065
+  dislikeAndLikePerSecond: 1
   postButton: {fileID: 0}
 --- !u!1 &4098481767133037533
 GameObject:
@@ -516,7 +516,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4399090530087558956
 RectTransform:
   m_ObjectHideFlags: 0
@@ -526,7 +526,7 @@ RectTransform:
   m_GameObject: {fileID: 8475096020573989029}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalScale: {x: 0.47189236, y: 0.47189236, z: 0.47189236}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4569147926169827626}
