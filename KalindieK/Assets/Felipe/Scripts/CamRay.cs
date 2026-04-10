@@ -5,18 +5,23 @@ public class CamRay : MonoBehaviour
 {
     public float distance = 5f;
     public TriggerPC currentInteract;
+    public GameObject reticula;
 
-    private Behaviour currentOutline;
+    private Outline currentOutline;
+    public LayerMask InteractableLayer;
 
     void Update()
     {
-         Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+        Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         RaycastHit hit;
 
-        if (Physics.Raycast(ray, out hit, distance))
+        if (Physics.Raycast(ray, out hit, distance, InteractableLayer))
         {
-            var outline = hit.collider.GetComponent<Outline>();
-            var interact = hit.collider.GetComponent<TriggerPC>();
+            Debug.Log("ACERTOU: " + hit.collider.name);
+
+         var outline = hit.collider.GetComponentInParent<Outline>();
+            var interact = hit.collider.GetComponentInParent<TriggerPC>();
+
 
             if (outline != null)
             {
@@ -30,6 +35,9 @@ public class CamRay : MonoBehaviour
                     currentOutline = outline;
                     currentInteract = interact;
                 }
+                
+                if (!reticula.activeSelf)
+                    reticula.SetActive(true);
             }
         }
         else
@@ -40,6 +48,9 @@ public class CamRay : MonoBehaviour
                 currentOutline = null;
                 currentInteract = null;
             }
+
+              if (reticula.activeSelf)
+                reticula.SetActive(false);
         }
 
         if (Input.GetMouseButtonDown(0))

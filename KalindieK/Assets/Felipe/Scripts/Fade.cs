@@ -4,28 +4,27 @@ using System.Collections;
 
 public class Fade : MonoBehaviour
 {
-    public Image fadeImage;
+   public Image fadeImage; // imagem preta na tela
+    public float tempo = 1f;
 
-    public IEnumerator FadeIn()
+    public IEnumerator FadeOut()
     {
-        Color c = fadeImage.color;
-
-        for (float i = 1; i >= 0; i -= Time.deltaTime)
+        float t = 0;
+        while (t < tempo)
         {
-            c.a = i;
-            fadeImage.color = c;
+            t += Time.deltaTime;
+            fadeImage.color = new Color(0, 0, 0, t / tempo);
             yield return null;
         }
     }
 
-    public IEnumerator FadeOut()
+    public IEnumerator FadeIn()
     {
-        Color c = fadeImage.color;
-
-        for (float i = 0; i <= 1; i += Time.deltaTime)
+        float t = tempo;
+        while (t > 0)
         {
-            c.a = i;
-            fadeImage.color = c;
+            t -= Time.deltaTime;
+            fadeImage.color = new Color(0, 0, 0, t / tempo);
             yield return null;
         }
     }

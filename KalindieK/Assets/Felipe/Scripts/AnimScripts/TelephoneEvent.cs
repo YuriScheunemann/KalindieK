@@ -6,8 +6,14 @@ public class TelephoneEvent : MonoBehaviour, TelephoneRing
 
     public void TocarETrazerDialogo()
     {
+        audioSource.loop = true;  
         audioSource.Play();
 
         Dialogo.Instance.StartDialogo();
+    }
+
+    public void PararTelefone()
+    {
+        audioSource.Stop();
     }
 }
