@@ -4820,6 +4820,144 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 561782090}
   m_CullTransparentMesh: 1
+--- !u!1001 &562974468
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1208513019}
+    m_Modifications:
+    - target: {fileID: 366085331668237868, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_Name
+      value: Avaliation2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1561473709113717392, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: postButton
+      value: 
+      objectReference: {fileID: 1021328144}
+    - target: {fileID: 1858165519393539491, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: postButton
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 3508202557102802505, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: postButton
+      value: 
+      objectReference: {fileID: 1021328144}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 0.4355007
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.4355007
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 0.4355007
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -9.491904
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -130.0183
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7346662495280991606, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: postButton
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8475096020573989029, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_Name
+      value: Avaliations2 (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8475096020573989029, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+--- !u!224 &562974469 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 4399090530087558956, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+  m_PrefabInstance: {fileID: 562974468}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &567201841
 GameObject:
   m_ObjectHideFlags: 0
@@ -8606,7 +8744,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Money
   Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
-  moneyWinPerButton: 15
+  moneyWinPerButton: 15.1
   viewsPerButton: 0
   avaliationPerButton: 0
   viewsSystem: {fileID: 856932552}
@@ -10167,6 +10305,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2050859182}
+  - {fileID: 562974469}
   - {fileID: 1153464237}
   m_Father: {fileID: 1463952325}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -15444,6 +15583,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1208513019}
     m_Modifications:
+    - target: {fileID: 366085331668237868, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_Name
+      value: Avaliation2
+      objectReference: {fileID: 0}
     - target: {fileID: 1561473709113717392, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
       propertyPath: postButton
       value: 
@@ -15554,7 +15697,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8475096020573989029, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
       propertyPath: m_Name
-      value: Avaliations
+      value: Avaliations2
       objectReference: {fileID: 0}
     - target: {fileID: 8475096020573989029, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
       propertyPath: m_IsActive
@@ -17223,7 +17366,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 366085331668237868, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1561473709113717392, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
       propertyPath: postButton
@@ -17327,7 +17470,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8475096020573989029, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
       propertyPath: m_Name
-      value: Avaliations
+      value: Avaliations1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8475096020573989029, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
