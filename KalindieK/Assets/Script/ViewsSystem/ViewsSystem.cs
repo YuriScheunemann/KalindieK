@@ -1,42 +1,55 @@
 using System.Collections;
 using TMPro;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class ViewsSystem : MonoBehaviour
 {
     public PostsMoneyScriptableObjects Configuration;
-    public PostButton postButton;
     public TextMeshProUGUI viewsText;
-    public float Views;  
-    public float ViewsCap;
-    public float viewPerMoney = 1; 
-    public float viewReductionPerSecond = 1f;
-    private CompanyBuilder CompanyBuilder;
-    void Start()
+
+    [Header("Values")]
+    public float views;
+    public float viewsCap;
+    public float viewPertick = 1;
+    public float viewPerSecond = 0.02f; 
+
+    private bool isCoroutineRunning = false;
+
+    public void ResetAndStartViews(float novoCap)
     {
-        Views = 0;
-        viewsText.text = $"Views: {Views.ToString("F0")}";
-    }
-    
-    void Update()
-    {
-        if(postButton.viewsPerButton)
-        {           
-            StartCoroutine(ViewsPerSecond());
-            //CompanyBuilder.LiberarParte(0);
-        }           
+        viewsCap = novoCap;
+        views = 0;
+        UpdateUi();
+
+        if (isCoroutineRunning)
+        {
+            StopAllCoroutines();
+        }
+
+        StartCoroutine(ViewsPerSecondRoutine());
     }
 
-    IEnumerator ViewsPerSecond()
+    IEnumerator ViewsPerSecondRoutine()
     {
-        float viewMax = ViewsCap;
-        if (Views < viewMax && postButton.viewsPerButton)
+        isCoroutineRunning = true;
+
+        while (views < viewsCap)
         {
-            Views += Time.deltaTime * viewPerMoney;
-            Views += Mathf.Min(viewPerMoney);
-            viewsText.text = $"Views: {Views.ToString("F0")}";
-            yield return new WaitForSeconds(viewReductionPerSecond);
+            views += viewPertick;
+
+            if (views > viewsCap) views = viewsCap;
+
+            UpdateUi();
+
+            yield return new WaitForSeconds(viewPerSecond);
         }
+
+        isCoroutineRunning = false;
+    }
+
+    void UpdateUi()
+    {
+        if (viewsText != null)
+            viewsText.text = $"Views: {views.ToString("F0")}";
     }
 }

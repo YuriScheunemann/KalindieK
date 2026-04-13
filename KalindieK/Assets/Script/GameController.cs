@@ -14,15 +14,15 @@ public class GameController : MonoBehaviour
     [Header("Money Config")]
     private bool isUpdating = false;
     public bool MaxMoneyMaxNew = false;    
-    public int moneyWinPerButton;
-    public int moneyWinPerButtonMax;
+    public float moneyWinPerButton;
+    public float moneyWinPerButtonMax;
     public float moneyWinPerButtonCap;
     public float moneySpendPerButton;
-    public float maxMoneyWin;
-    public bool eventInvoked = false;
+    public float maxMoneyWin;    
 
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
+    bool eventInvoked = true;
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -33,39 +33,44 @@ public class GameController : MonoBehaviour
     { 
         UpdateUI();
     }
-    public void StartUpdating(PostsMoneyScriptableObjects config)
+    public void StartUpdating(PostsMoneyScriptableObjects config, float moneyWinPerButton)
     {
         if (config == null) return;
-        print($"Configuração recebida para atualização: {moneyWinPerButton}");       
+
         activeConfig = config;
+
+        moneyWinPerButtonMax += moneyWinPerButton;
+
         maxMoneyWin += moneyWinPerButton;
-        isUpdating = true;
+
+        isUpdating = true;               
+
         UpdateUI();
     }
 
     void Update()
-    {        
-        if (isUpdating && activeConfig != null && moneyWinPerButtonCap <= moneyWinPerButtonMax)
-        {
-            if (MaxMoneyMaxNew)
-            {
-                moneyWinPerButtonMax += moneyWinPerButton;
-                print($"Configuração de dinheiro por botão aumentada para: {moneyWinPerButtonMax}");
-                MaxMoneyMaxNew = false;               
-            }
-            if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
-            {
-                activeConfig.moneyAtualizated += Time.deltaTime * activeConfig.moneyWinPerSecond;
-                activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
-                moneyWinPerButtonCap += Time.deltaTime * activeConfig.moneyWinPerSecond;                
-                UpdateUI();
-            }
+    {
+        if (!isUpdating || activeConfig == null) return;
+
+        if (moneyWinPerButtonCap < moneyWinPerButtonMax)
+        {            
+            float frameGain = Time.deltaTime * activeConfig.moneyWinPerSecond;
+            
+            activeConfig.moneyAtualizated += frameGain;
+            moneyWinPerButtonCap += frameGain;
+
+            activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
+            UpdateUI();
         }
-        else if (isUpdating && activeConfig != null && moneyWinPerButtonCap >= moneyWinPerButtonMax)
+        else
         {
-            isUpdating = false;
-            onMoneyMaxReached?.Invoke();
-            eventInvoked = true;
+            isUpdating = false;           
+
+            if (eventInvoked)
+            {
+                onMoneyMaxReached.Invoke();
+                eventInvoked = false;
+            }
         }
     }
    
@@ -81,8 +86,8 @@ public class GameController : MonoBehaviour
     {
         if(activeConfig.moneyAtualizated < moneySpendPerButton)
             return;
-        activeConfig.moneyAtualizated -= moneySpendPerButton;
-        moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";        
+        activeConfig.moneyAtualizated -= moneySpendPerButton;       
+        UpdateUI();
     }
 }
 
