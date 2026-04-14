@@ -19,6 +19,9 @@ public class Dialogo : MonoBehaviour
     [TextArea(3, 10)]
     public string[] message;
 
+    [Header("WaitSeconds")]
+    public float waitSeconds = 0.05f;
+
     [Header("Novo Sistema (SO)")]
     public DialogueSO dialogoSO;
 
@@ -95,7 +98,6 @@ public class Dialogo : MonoBehaviour
 
         string textoAtual;
 
-        // 👉 Define texto e autor
         if (dialogoSO != null)
         {
             textoAtual = dialogoSO.linhas[index].fala;
@@ -103,8 +105,7 @@ public class Dialogo : MonoBehaviour
 
             if (autorText != null)
                 autorText.text = dialogoSO.linhas[index].autor;
-
-            // 🔊 áudio do SO
+                        
             if (dialogoSO.linhas[index].audio != null)
             {
                 audioSource.Stop();
@@ -129,7 +130,7 @@ public class Dialogo : MonoBehaviour
             }
 
             textDisplay.maxVisibleCharacters = i;
-            yield return new WaitForSeconds(0.05f);
+            yield return new WaitForSeconds(waitSeconds);
         }
 
         isTyping = false;
