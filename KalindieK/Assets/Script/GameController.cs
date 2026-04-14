@@ -7,6 +7,7 @@ public class GameController : MonoBehaviour
 
     [Header("HUD")]
     [SerializeField] private TMP_Text moneyValuetxt;
+    [SerializeField] private TMP_Text moneyShoptxt;
 
     [Header("Config")]
     private PostsMoneyScriptableObjects activeConfig;
@@ -79,6 +80,7 @@ public class GameController : MonoBehaviour
         if (moneyValuetxt != null && activeConfig != null)
         {
             moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
+            moneyShoptxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
         }
     }
 
