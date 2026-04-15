@@ -1,9 +1,10 @@
 using UnityEngine;
 using TMPro;
+using System.Collections;
 
 public class Empregado : MonoBehaviour
 {
-    [Header("Empregados")]
+     [Header("Empregados")]
     public int totalEmployees = 0;
     public int busyEmployees = 0;
 
@@ -16,9 +17,16 @@ public class Empregado : MonoBehaviour
     public TextMeshProUGUI employeeText;
     public TextMeshProUGUI priceText;
 
+    [Header("Feedback")]
+    public TextMeshProUGUI feedbackText;
+    public float feedbackDuration = 2f;
+
     void Start()
     {
         UpdateUI();
+
+        if (feedbackText != null)
+            feedbackText.text = "";
     }
 
     public bool HasFreeEmployee()
@@ -35,7 +43,7 @@ public class Empregado : MonoBehaviour
             return true;
         }
 
-        Debug.Log("Sem empregados livres!");
+        ShowFeedback("Sem empregados livres!");
         return false;
     }
 
@@ -61,10 +69,13 @@ public class Empregado : MonoBehaviour
 
             UpdateUI();
 
+            ShowFeedback("Você comprou um empregado! ");
+
             Debug.Log("Comprou empregado!");
         }
         else
         {
+            ShowFeedback("Dinheiro insuficiente!");
             Debug.Log("Dinheiro insuficiente!");
         }
     }
@@ -76,5 +87,20 @@ public class Empregado : MonoBehaviour
 
         if (priceText != null)
             priceText.text = $"Comprar: ${employeePrice:F0}";
+    }
+
+    void ShowFeedback(string msg)
+    {
+        if (feedbackText != null)
+            StartCoroutine(FeedbackRoutine(msg));
+    }
+
+    IEnumerator FeedbackRoutine(string msg)
+    {
+        feedbackText.text = msg;
+
+        yield return new WaitForSeconds(feedbackDuration);
+
+        feedbackText.text = "";
     }
 }
