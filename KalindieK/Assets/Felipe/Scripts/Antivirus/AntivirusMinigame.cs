@@ -44,12 +44,12 @@ public class AntivirusMinigame : MonoBehaviour
         SelectCell(0);
     }
 
-    void OnEnable()
+    /*void OnEnable()
     {
         StartGame();
         StartCoroutine(UpdateNumbersRoutine());
     }
-
+*/
     void StartGame()
     {
         timeLeft = 30f;
@@ -113,12 +113,14 @@ public class AntivirusMinigame : MonoBehaviour
         string value = cells[selectedIndex].txt.text;
 
         if (value == target)
-        {
+    {
             GameState.Instance.CleanInfection(0.1f);
+
+            VirusEventManager.Instance.EndVirus();  
 
             active = false;
             StartCoroutine(SuccessFlow());
-        }
+    }
         else
         {
             GameState.Instance.IncreaseInfection(0.05f);
@@ -168,4 +170,12 @@ public class AntivirusMinigame : MonoBehaviour
         // MOSTRA TELA FINAL
         sistemaSeguroPanel.SetActive(true);
     }
+    public void StartMinigame()
+{
+    StopAllCoroutines();
+
+    StartGame();
+    StartCoroutine(UpdateNumbersRoutine());
+}
+
 }

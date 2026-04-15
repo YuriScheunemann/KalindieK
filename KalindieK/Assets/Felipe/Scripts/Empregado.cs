@@ -4,6 +4,7 @@ using System.Collections;
 
 public class Empregado : MonoBehaviour
 {
+    bool virusTrigged = false;
      [Header("Empregados")]
     public int totalEmployees = 0;
     public int busyEmployees = 0;
@@ -72,6 +73,13 @@ public class Empregado : MonoBehaviour
             ShowFeedback("Você comprou um empregado! ");
 
             Debug.Log("Comprou empregado!");
+
+            if (totalEmployees >= 5 && !virusTrigged)
+        {
+            virusTrigged = true;
+
+            VirusEventManager.Instance.StartVirus();
+        }
         }
         else
         {
