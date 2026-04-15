@@ -4630,7 +4630,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1801130266}
         m_TargetAssemblyTypeName: Empregado, Assembly-CSharp
-        m_MethodName: ReleaseEmployee
+        m_MethodName: BuyEmployee
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5928,9 +5928,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Demitir
-
-'
+  m_text: Designar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
   m_sharedMaterial: {fileID: -4406428672775297824, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
@@ -6526,7 +6524,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1801130266}
         m_TargetAssemblyTypeName: Empregado, Assembly-CSharp
-        m_MethodName: BuyEmployee
+        m_MethodName: ReleaseEmployee
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -14065,9 +14063,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_text: "Bot\xF5es de ganhar dinheiro atrav\xE9s de posts e/ou \u201Ctrabalho\u201D
-    do jogador e funcion\xE1rios contratados, gastar dinheiro comprando upgrades
-    para o site ou comprando funcion\xE1rios, aumento de views, likes e dislikes
-    em cada post postado.\r\n"
+    do jogador, gastar dinheiro comprando upgrades para o site ou comprando funcion\xE1rios,
+    aumento de views, likes e dislikes em cada post postado.\r\n"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -16481,7 +16478,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -23.747932, y: 0, z: 0, w: 0}
+  m_margin: {x: -23.747932, y: 0, z: -55.737938, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
