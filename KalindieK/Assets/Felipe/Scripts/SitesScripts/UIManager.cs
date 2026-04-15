@@ -1,4 +1,4 @@
-using UnityEngine;
+/*using UnityEngine;
 using TMPro;
 using System.Collections.Generic;
 
@@ -10,14 +10,14 @@ public class MoneyUIManager : MonoBehaviour
     [Header("UI")]
     public TextMeshProUGUI totalText;
 
-    private List<IMoneySource> sources = new List<IMoneySource>();
+    //private List<IMoneySource> sources = new List<IMoneySource>();
 
     void Start()
     {
         // pega todos os scripts automaticamente
         foreach (GameObject obj in moneyObjects)
         {
-            IMoneySource source = obj.GetComponent<IMoneySource>();
+            //IMoneySource source = obj.GetComponent<IMoneySource>();
 
             if (source != null)
             {
@@ -25,7 +25,7 @@ public class MoneyUIManager : MonoBehaviour
             }
             else
             {
-                Debug.LogWarning(obj.name + " não tem IMoneySource!");
+                Debug.LogWarning(obj.name + " nï¿½o tem IMoneySource!");
             }
         }
     }
@@ -41,4 +41,4 @@ public class MoneyUIManager : MonoBehaviour
 
         totalText.text = "Renda: $" + total.ToString("F0") + "/s";
     }
-}
+}*/
