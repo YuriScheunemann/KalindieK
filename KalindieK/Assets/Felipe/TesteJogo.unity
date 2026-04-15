@@ -17834,6 +17834,8 @@ MonoBehaviour:
   moneyManager: {fileID: 1346579021}
   employeeText: {fileID: 2137969398}
   priceText: {fileID: 926552117}
+  feedbackText: {fileID: 0}
+  feedbackDuration: 2
 --- !u!4 &1801130267
 Transform:
   m_ObjectHideFlags: 0
