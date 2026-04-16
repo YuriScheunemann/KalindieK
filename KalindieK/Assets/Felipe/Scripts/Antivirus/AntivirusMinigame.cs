@@ -20,7 +20,6 @@ public class AntivirusMinigame : MonoBehaviour
 
     [Header("Grid")]
     public List<NumberCells> cells;
-
     public GridLayoutGroup grid;
     public Transform gridParent;
 
@@ -34,28 +33,40 @@ public class AntivirusMinigame : MonoBehaviour
     string target;
     bool active;
 
-    void Start()
+    public void StartMinigame()
     {
-        columns = grid.constraintCount;
+        StopAllCoroutines();
+
+        SetupGrid();
+        StartGame();
+
+        StartCoroutine(UpdateNumbersRoutine());
+    }
+
+    void SetupGrid()
+    {
+        columns = grid.constraint == GridLayoutGroup.Constraint.FixedColumnCount
+            ? grid.constraintCount
+            : 1;
+
+        if (columns <= 0) columns = 1;
+
         cells = new List<NumberCells>(
             gridParent.GetComponentsInChildren<NumberCells>()
         );
 
-        SelectCell(0);
+        Debug.Log("Cells: " + cells.Count);
+        Debug.Log("Columns: " + columns);
     }
 
-    /*void OnEnable()
-    {
-        StartGame();
-        StartCoroutine(UpdateNumbersRoutine());
-    }
-*/
     void StartGame()
     {
         timeLeft = 30f;
+
         GenerateTarget();
         FillGrid();
         SelectCell(0);
+
         active = true;
     }
 
@@ -77,6 +88,8 @@ public class AntivirusMinigame : MonoBehaviour
 
     void HandleInput()
     {
+        if (cells.Count == 0 || columns <= 0) return;
+
         int row = selectedIndex / columns;
         int col = selectedIndex % columns;
 
@@ -92,7 +105,10 @@ public class AntivirusMinigame : MonoBehaviour
 
         int newIndex = row * columns + col;
 
-        if (newIndex < cells.Count)
+        if (newIndex >= cells.Count)
+            newIndex = cells.Count - 1;
+
+        if (newIndex >= 0 && newIndex < cells.Count)
             SelectCell(newIndex);
 
         if (Input.GetKeyDown(KeyCode.Return))
@@ -101,6 +117,8 @@ public class AntivirusMinigame : MonoBehaviour
 
     void SelectCell(int index)
     {
+        if (cells.Count == 0) return;
+
         cells[selectedIndex].SetSelected(false);
 
         selectedIndex = index;
@@ -113,14 +131,14 @@ public class AntivirusMinigame : MonoBehaviour
         string value = cells[selectedIndex].txt.text;
 
         if (value == target)
-    {
+        {
             GameState.Instance.CleanInfection(0.1f);
 
-            VirusEventManager.Instance.EndVirus();  
+            VirusEventManager.Instance.EndVirus();
 
             active = false;
             StartCoroutine(SuccessFlow());
-    }
+        }
         else
         {
             GameState.Instance.IncreaseInfection(0.05f);
@@ -140,7 +158,8 @@ public class AntivirusMinigame : MonoBehaviour
             c.SetNumber(Random.Range(1000, 9999).ToString());
         }
 
-        cells[Random.Range(0, cells.Count)].SetNumber(target);
+        if (cells.Count > 0)
+            cells[Random.Range(0, cells.Count)].SetNumber(target);
     }
 
     IEnumerator UpdateNumbersRoutine()
@@ -156,26 +175,14 @@ public class AntivirusMinigame : MonoBehaviour
 
     IEnumerator SuccessFlow()
     {
-        // MOSTRA TEXTO
         popupAcerto.SetActive(true);
         popupText.text = "ACESSO LIBERADO";
 
-        // ESPERA
         yield return new WaitForSeconds(2.5f);
 
-        // DESLIGA ANTIVIRUS
         antivirusGroup.SetActive(false);
         popupAcerto.SetActive(false);
 
-        // MOSTRA TELA FINAL
         sistemaSeguroPanel.SetActive(true);
     }
-    public void StartMinigame()
-{
-    StopAllCoroutines();
-
-    StartGame();
-    StartCoroutine(UpdateNumbersRoutine());
-}
-
 }

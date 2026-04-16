@@ -1,40 +1,30 @@
 using UnityEngine;
-using System;
 
 public class VirusEventManager : MonoBehaviour
 {
     public static VirusEventManager Instance;
 
-    public bool virusActive;
+    public bool virusActive = false;
 
-    // EVENTOS
-    public Action OnVirusStart;
-    public Action OnVirusEnd;
+    public VirusPopUp virusPopup; 
 
-   void Awake()
-{
-    if (Instance == null)
+    void Awake()
+    {
         Instance = this;
-    else
-        Destroy(gameObject);
-}
-
+    }
 
     public void StartVirus()
     {
         virusActive = true;
-
         Debug.Log("Virus INICIADO");
 
-        OnVirusStart?.Invoke();
+        if (virusPopup != null)
+            virusPopup.ShowPopup(); // <- CHAMA O POPUP
     }
 
     public void EndVirus()
     {
         virusActive = false;
-
         Debug.Log("Virus FINALIZADO");
-
-        OnVirusEnd?.Invoke();
     }
 }

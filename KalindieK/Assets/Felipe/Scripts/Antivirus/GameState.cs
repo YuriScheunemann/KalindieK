@@ -4,28 +4,57 @@ public class GameState : MonoBehaviour
 {
     public static GameState Instance;
 
-    public float infectionLevel;
-    public bool virusActive;
+    [Header("Virus")]
+    public float infectionLevel = 0f;
+    public bool virusActive = false;
+
+    [Header("Auto Infection")]
+    public float infectionRate = 0.02f;
+
+    bool virusSystemUnlocked = false;  
 
     void Awake()
     {
-        if (Instance == null)
+        Instance = this;
+    }
+
+    void Update()
+    {
+        if (!virusSystemUnlocked) return; 
+
+        IncreaseInfection(infectionRate * Time.deltaTime);
+    }
+
+    public void UnlockVirusSystem()
+    {
+        virusSystemUnlocked = true;
+        Debug.Log("Sistema de vírus ATIVADO");
+    }
+
+    public void IncreaseInfection(float amount)
+    {
+        infectionLevel += amount;
+        infectionLevel = Mathf.Clamp01(infectionLevel);
+
+        if (infectionLevel >= 0.5f && !virusActive)
         {
-            Instance = this;
-            DontDestroyOnLoad(gameObject);
+            virusActive = true;
+
+            Debug.Log("VIRUS DISPARADO");
+
+            if (VirusEventManager.Instance != null)
+                VirusEventManager.Instance.StartVirus();
         }
-        else Destroy(gameObject);
     }
 
-    public void IncreaseInfection(float v)
+    public void CleanInfection(float amount)
     {
-        infectionLevel = Mathf.Clamp01(infectionLevel + v);
-        virusActive = infectionLevel > 0;
-    }
+        infectionLevel -= amount;
+        infectionLevel = Mathf.Clamp01(infectionLevel);
 
-    public void CleanInfection(float v)
-    {
-        infectionLevel = Mathf.Clamp01(infectionLevel - v);
-        virusActive = infectionLevel > 0;
+        if (infectionLevel <= 0)
+        {
+            virusActive = false;
+        }
     }
 }

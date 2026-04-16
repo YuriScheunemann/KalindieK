@@ -2,37 +2,28 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 
-public class VirusPopup : MonoBehaviour
+public class VirusPopUp : MonoBehaviour
 {
     public GameObject popup;
     public TMP_Text popupText;
 
-    void OnEnable()
-{
-    if (VirusEventManager.Instance != null)
-        VirusEventManager.Instance.OnVirusStart += ShowVirusPopup;
-}
-
-void OnDisable()
-{
-    if (VirusEventManager.Instance != null)
-        VirusEventManager.Instance.OnVirusStart -= ShowVirusPopup;
-}
-
-
-    void ShowVirusPopup()
+    public void ShowPopup()
     {
-        StopAllCoroutines();
-        StartCoroutine(PopupRoutine());
+        if (popup == null || popupText == null)
+        {
+            Debug.LogError("Popup NÃO configurado!");
+            return;
+        }
+
+        popup.SetActive(true);
+        popupText.text = "⚠ SISTEMA INFECTADO ⚠";
+
+        StartCoroutine(HidePopup());
     }
 
-    IEnumerator PopupRoutine()
+    IEnumerator HidePopup()
     {
-        popup.SetActive(true);
-        popupText.text = "⚠ SISTEMA COMPROMETIDO ⚠";
-
-        yield return new WaitForSeconds(5f);
-
+        yield return new WaitForSeconds(10f);
         popup.SetActive(false);
     }
 }

@@ -11,20 +11,17 @@ public class VirusController : MonoBehaviour
 
     void Update()
     {
-        float target = GameState.Instance.infectionLevel;
+        if (GameState.Instance == null || virusMat == null) return;
 
-        // suaviza crescimento
-        current = Mathf.SmoothDamp(current, target, ref velocity, 0.6f);
+    float target = GameState.Instance.infectionLevel;
 
-        // pulso quando erra
-        extraPulse = Mathf.Lerp(extraPulse, 0, Time.deltaTime * 3f);
+    current = Mathf.SmoothDamp(current, target, ref velocity, 0.6f);
+    extraPulse = Mathf.Lerp(extraPulse, 0, Time.deltaTime * 3f);
 
-        float final = current + extraPulse;
+    float final = current + extraPulse;
 
-        virusMat.SetFloat("_Intensity", final);
-
-        // efeitos extras ficando mais agressivos
-        virusMat.SetFloat("_ScanlineSpeed", 3 + final * 15);
+    virusMat.SetFloat("_Intensity", final);
+    virusMat.SetFloat("_ScanlineSpeed", 3 + final * 15);
     }
 
     public void PulseError()
