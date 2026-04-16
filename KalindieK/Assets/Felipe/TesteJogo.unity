@@ -1032,6 +1032,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 107823345}
   m_CullTransparentMesh: 1
+--- !u!1 &109882154 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3869180511545770589, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+  m_PrefabInstance: {fileID: 179119882}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &129201291
 GameObject:
   m_ObjectHideFlags: 0
@@ -3294,7 +3299,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7112934561306044077, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7183422784313603864, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3424,6 +3429,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -230
       objectReference: {fileID: 0}
+    - target: {fileID: 7546039500509355132, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+      propertyPath: virusOverlay
+      value: 
+      objectReference: {fileID: 2079284950}
     - target: {fileID: 8131009368644720296, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_Color.a
       value: 0.29803923
@@ -3656,7 +3665,8 @@ PrefabInstance:
       propertyPath: m_RaycastTarget
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 7546039500509355132, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 2480113992640344273, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
@@ -3675,6 +3685,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6294699784438979317, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 525228913}
+    - targetCorrespondingSourceObject: {fileID: 3869180511545770589, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 570669882}
   m_SourcePrefab: {fileID: 100100000, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
 --- !u!1 &179119883 stripped
 GameObject:
@@ -7677,7 +7690,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirusPopup
   popup: {fileID: 662799940}
-  text: {fileID: 0}
+  text: {fileID: 1688937417}
 --- !u!1 &532958962
 GameObject:
   m_ObjectHideFlags: 0
@@ -7878,6 +7891,10 @@ PrefabInstance:
       propertyPath: moneyManager
       value: 
       objectReference: {fileID: 1346579021}
+    - target: {fileID: 8321951156829626716, guid: 1dd11297720a8094292ff2b2d0ec4e0f, type: 3}
+      propertyPath: infectionRate
+      value: 0.05
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8441,6 +8458,19 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 2480113992640344273, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
   m_PrefabInstance: {fileID: 179119882}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &570669882
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109882154}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97e36a0beda834b4ab07fc2167d1f819, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::VirusController
+  virusMat: {fileID: 2100000, guid: bb9a4dc0cf5b5c94da0ea9022e5774d3, type: 2}
 --- !u!1 &572047080
 GameObject:
   m_ObjectHideFlags: 0
@@ -8705,8 +8735,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff3c2710113039f439288972d235e113, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirusEventManager
-  virusActive: 0
-  popup: {fileID: 0}
+  virusOverlay: {fileID: 2079284950}
 --- !u!4 &592533280
 Transform:
   m_ObjectHideFlags: 0
@@ -11817,9 +11846,6 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 2983261560396168479, guid: 81e9907bbc5094840af14d8d67adafce, type: 3}
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 2357464701325437879, guid: 81e9907bbc5094840af14d8d67adafce, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1691709501}
     - targetCorrespondingSourceObject: {fileID: 2357464701325437879, guid: 81e9907bbc5094840af14d8d67adafce, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1134380266}
@@ -21548,6 +21574,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2073269156}
   m_CullTransparentMesh: 1
+--- !u!1 &2079284950 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7112934561306044077, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+  m_PrefabInstance: {fileID: 179119882}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2089911468
 PrefabInstance:
   m_ObjectHideFlags: 0
