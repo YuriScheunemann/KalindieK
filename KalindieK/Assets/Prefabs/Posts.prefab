@@ -180,7 +180,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2560552905097375886}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1822,7 +1822,7 @@ MonoBehaviour:
   moneyWinPerButton: 10
   viewsPerButton: 0
   avaliationPerButton: 0
-  viewsSystem: {fileID: 0}
+  viewsSystem: {fileID: 2210710714186682974, guid: d780635a4061e96498e3da36de109585, type: 3}
   viewsCap: 436
 --- !u!1 &8132465590426963787
 GameObject:

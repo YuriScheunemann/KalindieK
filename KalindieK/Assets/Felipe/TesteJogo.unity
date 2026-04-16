@@ -12262,56 +12262,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144676257}
   m_CullTransparentMesh: 1
---- !u!1 &1154090667
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1154090668}
-  - component: {fileID: 1154090669}
-  m_Layer: 0
-  m_Name: ViewSystem1
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1154090668
+--- !u!4 &1154090668 stripped
 Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
+  m_CorrespondingSourceObject: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+  m_PrefabInstance: {fileID: 5649039129015666591}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1154090667}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1221544540}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1154090669
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1154090667}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8390f07595b58964a9c1d37b94efef2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ViewsSystem
-  Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
-  viewsText: {fileID: 2243758165861640377}
-  views: 0
-  viewsCap: 0
-  viewPertick: 3
-  viewPerSecond: 0.02
 --- !u!1 &1164347109
 GameObject:
   m_ObjectHideFlags: 0
@@ -21111,6 +21066,67 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
+--- !u!1001 &5649039129015666591
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1221544540}
+    m_Modifications:
+    - target: {fileID: 2210710714186682974, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: viewsText
+      value: 
+      objectReference: {fileID: 2243758165861640377}
+    - target: {fileID: 5456925502502637434, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_Name
+      value: ViewSystem1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d780635a4061e96498e3da36de109585, type: 3}
 --- !u!1 &5739897299200604195
 GameObject:
   m_ObjectHideFlags: 0
@@ -21704,19 +21720,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &8434020928059755824
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8950075604578928876}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8a4b190003cb35445bdfa90fb567b41c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PostAddictionInScroller
-  PostBtn: {fileID: 2560552905097375886, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
 --- !u!114 &8605407501844375682
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21758,6 +21761,7 @@ GameObject:
   - component: {fileID: 4703618794221499409}
   - component: {fileID: 6860775086634301241}
   - component: {fileID: 1160383183670479756}
+  - component: {fileID: 8678307450895521157}
   m_Layer: 5
   m_Name: Content
   m_TagString: Untagged
@@ -21765,6 +21769,19 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!114 &8678307450895521157
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8678307450895521156}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a4b190003cb35445bdfa90fb567b41c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PostAddictionInScroller
+  PostBtn: {fileID: 2560552905097375886, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
 --- !u!224 &8913879312220289182
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21989,7 +22006,6 @@ GameObject:
   - component: {fileID: 357626073657560615}
   - component: {fileID: 4389844267105138726}
   - component: {fileID: 8605407501844375682}
-  - component: {fileID: 8434020928059755824}
   m_Layer: 5
   m_Name: SitePanelScroller
   m_TagString: Untagged
@@ -22017,10 +22033,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
       objectReference: {fileID: 5516279385335935518}
-    - target: {fileID: 4805788224508739066, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: viewsSystem
-      value: 
-      objectReference: {fileID: 1154090669}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
