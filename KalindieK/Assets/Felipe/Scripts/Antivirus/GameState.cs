@@ -1,4 +1,6 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using System.Collections;
 
 public class GameState : MonoBehaviour
 {
@@ -11,7 +13,13 @@ public class GameState : MonoBehaviour
     [Header("Auto Infection")]
     public float infectionRate = 0.02f;
 
-    bool virusSystemUnlocked = false;  
+    bool virusSystemUnlocked = false;
+    bool virusPaused = false;
+    bool isGameOver = false;
+
+    [Header("Referências")]
+    public Empregado empregado;
+    public MoneyManager moneyManager;
 
     void Awake()
     {
@@ -20,7 +28,7 @@ public class GameState : MonoBehaviour
 
     void Update()
     {
-        if (!virusSystemUnlocked) return; 
+        if (!virusSystemUnlocked || virusPaused || isGameOver) return;
 
         IncreaseInfection(infectionRate * Time.deltaTime);
     }
@@ -28,19 +36,25 @@ public class GameState : MonoBehaviour
     public void UnlockVirusSystem()
     {
         virusSystemUnlocked = true;
-        Debug.Log("Sistema de vírus ATIVADO");
+        Debug.Log("Sistema de vírus liberado");
     }
 
     public void IncreaseInfection(float amount)
     {
+        if (isGameOver) return;
+
         infectionLevel += amount;
         infectionLevel = Mathf.Clamp01(infectionLevel);
+
+        if (infectionLevel >= 1f)
+        {
+            TriggerGameOver();
+            return;
+        }
 
         if (infectionLevel >= 0.5f && !virusActive)
         {
             virusActive = true;
-
-            Debug.Log("VIRUS DISPARADO");
 
             if (VirusEventManager.Instance != null)
                 VirusEventManager.Instance.StartVirus();
@@ -51,10 +65,35 @@ public class GameState : MonoBehaviour
     {
         infectionLevel -= amount;
         infectionLevel = Mathf.Clamp01(infectionLevel);
+    }
 
-        if (infectionLevel <= 0)
-        {
-            virusActive = false;
-        }
+    void TriggerGameOver()
+    {
+        isGameOver = true;
+        virusActive = false;
+
+        if (VirusEventManager.Instance != null)
+            VirusEventManager.Instance.EndVirus();
+
+        SceneManager.LoadScene("GameOver");
+    }
+
+    public void StopVirusTemporarily()
+    {
+        virusPaused = true;
+        virusActive = false;
+
+        if (VirusEventManager.Instance != null)
+            VirusEventManager.Instance.EndVirus();
+    }
+
+    public void ResetVirus()
+    {
+        infectionLevel = 0f;
+        virusActive = false;
+        virusPaused = false;
+
+        if (VirusEventManager.Instance != null)
+            VirusEventManager.Instance.EndVirus();
     }
 }

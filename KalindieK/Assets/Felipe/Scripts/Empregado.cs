@@ -58,28 +58,29 @@ public class Empregado : MonoBehaviour
         UpdateUI();
     }
 
-        public void BuyEmployee()
+    public void BuyEmployee()
     {
-    
-    if (moneyManager.HasMoney(employeePrice))
-    {
-        moneyManager.SpendMoney(employeePrice);
-
-        totalEmployees++;
-
-        employeePrice *= priceMultiplier;
-
-        UpdateUI();
-
-        ShowFeedback("Você comprou um empregado!");
-
-        if (totalEmployees >= 5)
+        if (moneyManager.HasMoney(employeePrice))
         {
-            GameState.Instance.UnlockVirusSystem();
+            moneyManager.SpendMoney(employeePrice);
+
+            totalEmployees++;
+
+            employeePrice *= priceMultiplier;
+
+            UpdateUI();
+
+            ShowFeedback("Você comprou um empregado! ");
+
+            Debug.Log("Comprou empregado!");
+
+            if (totalEmployees >= 5 && !virusTrigged)
+        {
+            virusTrigged = true;
+
+            VirusEventManager.Instance.StartVirus();
         }
-    }
-
-
+        }
         else
         {
             ShowFeedback("Dinheiro insuficiente!");
