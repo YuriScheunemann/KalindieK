@@ -101,14 +101,14 @@ Material:
     - _GlossMapScale: 0
     - _Glossiness: 0
     - _GlossyReflections: 0
-    - _Intensity: 0.107918784
+    - _Intensity: 0.3472304
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _ScanlineDensity: 200
-    - _ScanlineSpeed: 4.6187816
+    - _ScanlineSpeed: 8.208456
     - _Smoothness: 0.5
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1

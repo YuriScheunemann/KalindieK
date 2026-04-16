@@ -6,7 +6,7 @@ public class VirusEventManager : MonoBehaviour
 
     public bool virusActive = false;
 
-    public VirusPopUp popup;
+    public VirusPopUp virusPopup; 
 
     void Awake()
     {
@@ -16,18 +16,15 @@ public class VirusEventManager : MonoBehaviour
     public void StartVirus()
     {
         virusActive = true;
+        Debug.Log("Virus INICIADO");
 
-        Debug.Log("Virus iniciado");
-
-        GameState.Instance.SaveCheckpoint();
-
-        if (popup != null)
-            popup.ShowPopup();
+        if (virusPopup != null)
+            virusPopup.ShowPopup(); // <- CHAMA O POPUP
     }
 
     public void EndVirus()
     {
         virusActive = false;
-        Debug.Log("Virus finalizado");
+        Debug.Log("Virus FINALIZADO");
     }
 }

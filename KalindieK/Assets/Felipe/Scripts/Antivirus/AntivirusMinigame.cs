@@ -134,11 +134,7 @@ public class AntivirusMinigame : MonoBehaviour
         {
             GameState.Instance.CleanInfection(0.1f);
 
-            GameState.Instance.ResetVirus();
-            GameState.Instance.StopVirusTemporarily();
             VirusEventManager.Instance.EndVirus();
-            GameState.Instance.SaveCheckpoint();
-
 
             active = false;
             StartCoroutine(SuccessFlow());

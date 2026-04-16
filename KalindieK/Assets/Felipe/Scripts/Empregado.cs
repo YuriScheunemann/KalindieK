@@ -74,10 +74,9 @@ public class Empregado : MonoBehaviour
         ShowFeedback("Você comprou um empregado!");
 
         if (totalEmployees >= 5)
-    {
-        GameState.Instance.UnlockVirusSystem();
-    }
-
+        {
+            GameState.Instance.UnlockVirusSystem();
+        }
     }
 
 
@@ -88,7 +87,7 @@ public class Empregado : MonoBehaviour
         }
     }
 
-    public void UpdateUI()
+    void UpdateUI()
     {
         if (employeeText != null)
             employeeText.text = $"Empregados: {totalEmployees} ({busyEmployees} ocupados)";
