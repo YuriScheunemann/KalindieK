@@ -5,23 +5,17 @@ using System.Collections;
 public class VirusPopUp : MonoBehaviour
 {
     public GameObject popup;
-    public TMP_Text popupText;
+    public TMP_Text text;
 
     public void ShowPopup()
     {
-        if (popup == null || popupText == null)
-        {
-            Debug.LogError("Popup NÃO configurado!");
-            return;
-        }
-
         popup.SetActive(true);
-        popupText.text = "⚠ SISTEMA INFECTADO ⚠";
+        text.text = "⚠ SISTEMA INFECTADO ⚠";
 
-        StartCoroutine(HidePopup());
+        StartCoroutine(Hide());
     }
 
-    IEnumerator HidePopup()
+    IEnumerator Hide()
     {
         yield return new WaitForSeconds(10f);
         popup.SetActive(false);
