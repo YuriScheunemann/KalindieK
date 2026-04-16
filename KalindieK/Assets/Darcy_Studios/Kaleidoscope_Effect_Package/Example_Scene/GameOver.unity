@@ -119,6 +119,19 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &177217469 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7717551084753850332, guid: 6078a43a44763446ab6eec65e0c39026, type: 3}
+  m_PrefabInstance: {fileID: 1498702671}
+  m_PrefabAsset: {fileID: 0}
+--- !u!81 &177217474
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 177217469}
+  m_Enabled: 1
 --- !u!1 &1231478729
 GameObject:
   m_ObjectHideFlags: 0
@@ -460,7 +473,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 7717551084753850332, guid: 6078a43a44763446ab6eec65e0c39026, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 177217474}
   m_SourcePrefab: {fileID: 100100000, guid: 6078a43a44763446ab6eec65e0c39026, type: 3}
 --- !u!1 &1670335099
 GameObject:
@@ -607,8 +623,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1914818427}
-  - component: {fileID: 1914818426}
   - component: {fileID: 1914818428}
+  - component: {fileID: 1914818429}
   m_Layer: 0
   m_Name: GameoverReturn
   m_TagString: Untagged
@@ -616,22 +632,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1914818426
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1914818425}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ef07e54122d320643a8849db0080654a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::GameOverController
-  gameOverText: {fileID: 1670335101}
-  typingAudio: {fileID: 1914818428}
-  typingSpeed: 0.03
-  fadeDuration: 1.5
 --- !u!4 &1914818427
 Transform:
   m_ObjectHideFlags: 0
@@ -658,19 +658,19 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 0}
   m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 0}
-  m_PlayOnAwake: 1
+  m_Resource: {fileID: 8300000, guid: 7cfbf33a3cae3144eae040c33b12b660, type: 3}
+  m_PlayOnAwake: 0
   m_Volume: 1
-  m_Pitch: 1
-  Loop: 0
+  m_Pitch: 2.83
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 1
+  Priority: 0
+  DopplerLevel: 0
   MinDistance: 1
-  MaxDistance: 500
-  Pan2D: 0
+  MaxDistance: 15130.479
+  Pan2D: 1
   rolloffMode: 0
   BypassEffects: 0
   BypassListenerEffects: 0
@@ -744,6 +744,23 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1914818429
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1914818425}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f6fa8a1a12259446884dce5f0036cf6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameOverController
+  gameOverText: {fileID: 1670335101}
+  typingAudio: {fileID: 1914818428}
+  typingSpeed: 0.09
+  fadeDuration: 1.5
+  minTimeBetweenSounds: 1.6
 --- !u!1001 &1970538408
 PrefabInstance:
   m_ObjectHideFlags: 0
