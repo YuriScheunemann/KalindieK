@@ -65,8 +65,9 @@ public class GameController : MonoBehaviour
         }
         else
         {
-            isUpdating = false;           
+            isUpdating = false;
 
+            PostAddictionInScroller.Instance.AddPostInScroller();
             if (eventInvoked)
             {
                 onMoneyMaxReached.Invoke();
