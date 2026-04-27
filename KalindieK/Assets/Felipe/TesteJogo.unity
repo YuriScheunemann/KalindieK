@@ -12262,22 +12262,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1144676257}
   m_CullTransparentMesh: 1
---- !u!4 &1154090668 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-  m_PrefabInstance: {fileID: 5649039129015666591}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1154090669 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2210710714186682974, guid: d780635a4061e96498e3da36de109585, type: 3}
-  m_PrefabInstance: {fileID: 5649039129015666591}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8390f07595b58964a9c1d37b94efef2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ViewsSystem
 --- !u!1 &1164347109
 GameObject:
   m_ObjectHideFlags: 0
@@ -13235,6 +13219,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1221544540}
+  - component: {fileID: 1221544541}
   m_Layer: 0
   m_Name: ViewsSystem
   m_TagString: Untagged
@@ -13254,11 +13239,27 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1154090668}
-  - {fileID: 1362969351}
+  m_Children: []
   m_Father: {fileID: 587271059}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1221544541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221544539}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8390f07595b58964a9c1d37b94efef2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ViewsSystem
+  Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  viewsText: {fileID: 0}
+  views: 0
+  viewsCap: 0
+  viewPertick: 1
+  viewPerSecond: 0.02
 --- !u!1 &1238711678
 GameObject:
   m_ObjectHideFlags: 0
@@ -14434,56 +14435,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1362969350
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1362969351}
-  - component: {fileID: 1362969352}
-  m_Layer: 0
-  m_Name: ViewSystem2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1362969351
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1362969350}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1221544540}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1362969352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1362969350}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8390f07595b58964a9c1d37b94efef2c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ViewsSystem
-  Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
-  viewsText: {fileID: 0}
-  views: 0
-  viewsCap: 0
-  viewPertick: 2.5
-  viewPerSecond: 0.02
 --- !u!1 &1366012096
 GameObject:
   m_ObjectHideFlags: 0
@@ -20429,17 +20380,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &2243758165861640377 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5256417848609787399, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-  m_PrefabInstance: {fileID: 8964227601394585409}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!114 &2372809193536367841
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21208,67 +21148,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 0
---- !u!1001 &5649039129015666591
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1221544540}
-    m_Modifications:
-    - target: {fileID: 2210710714186682974, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: viewsText
-      value: 
-      objectReference: {fileID: 2243758165861640377}
-    - target: {fileID: 5456925502502637434, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_Name
-      value: ViewSystem1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8910824550203049314, guid: d780635a4061e96498e3da36de109585, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d780635a4061e96498e3da36de109585, type: 3}
 --- !u!1 &5739897299200604195
 GameObject:
   m_ObjectHideFlags: 0
@@ -21360,7 +21239,7 @@ MonoBehaviour:
   moneyWinPerButton: 15.1
   viewsPerButton: 0
   avaliationPerButton: 0
-  viewsSystem: {fileID: 1362969352}
+  viewsSystem: {fileID: 0}
   viewsCap: 586
 --- !u!114 &6041376694799340642
 MonoBehaviour:
@@ -22178,7 +22057,7 @@ PrefabInstance:
     - target: {fileID: 4805788224508739066, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: viewsSystem
       value: 
-      objectReference: {fileID: 1154090669}
+      objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -22263,6 +22142,10 @@ PrefabInstance:
       propertyPath: postButton
       value: 
       objectReference: {fileID: 5852076872776988169}
+    - target: {fileID: 8952261691820413178, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
