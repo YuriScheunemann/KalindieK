@@ -3,22 +3,25 @@ using UnityEngine;
 [System.Serializable]
 public class NewViewSystem
 {
-   
+    /*public int ViewsPerSecond { get; internal set; }
+    public int ViewsMax { get; internal set; }
+    public int ViewsActually { get; internal set; }*/
 }
 [System.Serializable]
 public class ViewNumberConfig : NewViewSystem
 {
     [SerializeField] private GameObject _viewPrefab;
-    private ViewTxt _viewScript;
-    [SerializeField] private bool _isCoroutineRunning = false;
+    private ViewTxt _viewScript;    
     [SerializeField] private int _viewsNumberMax;
     [SerializeField] private int _viewsNumberPerSecond;
+    [SerializeField] private int _viewsNumberActually;
 
-    public ViewNumberConfig(int viewsNumberMax, int viewsNumberPerSecond, GameObject viewPrefab)
+    public ViewNumberConfig(int viewsNumberMax, int viewsNumberPerSecond, int  viewsNumberActually,GameObject viewPrefab)
     {
         _viewsNumberMax = viewsNumberMax;
         _viewsNumberPerSecond = viewsNumberPerSecond;
         _viewPrefab = viewPrefab;
+        _viewsNumberActually = viewsNumberActually;
     }
 
     public void Initialize()
@@ -44,7 +47,7 @@ public class ViewNumberConfig : NewViewSystem
      }*/
     public int ViewsMax { get => _viewsNumberMax; }
     public int ViewsPerSecond { get => _viewsNumberPerSecond; }
+    public int ViewsActually { get => _viewsNumberActually; set => _viewsNumberActually = value; }
     public GameObject ViewPrefab { get => _viewPrefab; }
-     public ViewTxt ViewScript { get => _viewScript; }
-     public bool IsCoroutineRunning { get => _isCoroutineRunning; set => _isCoroutineRunning = value; }
+     public ViewTxt ViewScript { get => _viewScript; }    
 }

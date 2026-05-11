@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 
@@ -7,21 +8,45 @@ public class ViewTxt : MonoBehaviour
 {
     [SerializeField] private List<NewViewSystem> _viewSystem;
     public List<NewViewSystem> ViewSystem { get => _viewSystem; set => _viewSystem = value; }
-    public int ViewsMax { get => ViewsMax; }
-    public int ViewsPerSecond { get => ViewsPerSecond; }
+
+    [SerializeField] private NewViewSystem _newViewSystem;
+    public int ViewsMax;
+    public int ViewsPerSecond; 
+    public int ViewsActually; 
+    public bool IsCoroutineRunning;
+    public TextMeshProUGUI viewsText;
+
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        ViewsMax = _newViewSystem.ViewsMax;
+        ViewsPerSecond = _newViewSystem.ViewsPerSecond;
+        ViewsActually = _newViewSystem.ViewsActually;
         StartCoroutine(ViewsPerSecondRoutine());
     }
 
     IEnumerator ViewsPerSecondRoutine()
     {
-        while (true)
+        IsCoroutineRunning = true;
+
+        while (ViewsActually < ViewsMax)
         {
-            // Increment views here
-            yield return new WaitForSeconds(1f); // Wait for 1 second before the next increment
+            ViewsActually += ViewsPerSecond;
+
+            if (ViewsActually > ViewsMax)
+                ViewsActually = ViewsMax;
+
+            UpdateUi();
+
+            yield return new WaitForSeconds(ViewsPerSecond);
         }
+
+        IsCoroutineRunning = false;
+    }
+    void UpdateUi()
+    {
+        if (viewsText != null)
+            viewsText.text = $"Views: {ViewsActually.ToString("F0")}";
     }
 }
