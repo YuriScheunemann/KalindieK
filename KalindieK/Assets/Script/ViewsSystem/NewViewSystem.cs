@@ -14,24 +14,24 @@ public class ViewNumberConfig : NewViewSystem
     [SerializeField] private int _viewsNumberMax;
     [SerializeField] private int _viewsNumberPerSecond;
 
-    public NewViewSystem(int viewsNumberMax, int viewsNumberPerSecond, GameObject viewPrefab)
+    public ViewNumberConfig(int viewsNumberMax, int viewsNumberPerSecond, GameObject viewPrefab)
     {
         _viewsNumberMax = viewsNumberMax;
         _viewsNumberPerSecond = viewsNumberPerSecond;
         _viewPrefab = viewPrefab;
     }
 
-    private void Start()
+    public void Initialize()
     {
         if (_viewPrefab == null)
         {
-            Debug.LogError($"<color=red>Erro:</color> O Prefab 'viewPrefab' não foi arrastado para o script em {gameObject.name}!");
+            Debug.LogError($"<color=red>Erro:</color> O Prefab 'viewPrefab' não foi arrastado para o script em {ViewPrefab.name}!");
             return;
         }
         _viewScript = _viewPrefab.GetComponentInChildren<ViewTxt>();
-        if (_viewPrefab == null)
+        if (_viewScript == null)
         {
-            Debug.LogError($"<color=red>Erro:</color> O componente 'ViewTxt' não foi encontrado no prefab 'viewPrefab' em {gameObject.name}!");
+            Debug.LogError($"<color=red>Erro:</color> O componente 'ViewTxt' não foi encontrado no prefab 'viewPrefab' em {ViewPrefab.name}!");
         }
 
     }
@@ -44,4 +44,7 @@ public class ViewNumberConfig : NewViewSystem
      }*/
     public int ViewsMax { get => _viewsNumberMax; }
     public int ViewsPerSecond { get => _viewsNumberPerSecond; }
+    public GameObject ViewPrefab { get => _viewPrefab; }
+     public ViewTxt ViewScript { get => _viewScript; }
+     public bool IsCoroutineRunning { get => _isCoroutineRunning; set => _isCoroutineRunning = value; }
 }
