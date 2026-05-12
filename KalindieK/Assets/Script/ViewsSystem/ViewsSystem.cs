@@ -5,18 +5,32 @@ using UnityEngine;
 public class ViewsSystem : MonoBehaviour
 {
     public PostsMoneyScriptableObjects Configuration;
-    public TextMeshProUGUI viewsText;
+    private TextMeshProUGUI viewsText;
 
     [Header("Values")]
     public float views;
     public float viewsCap;
     public float viewPertick = 1;
-    public float viewPerSecond = 0.02f; 
-
+    public float viewPerSecond = 0.02f;
     private bool isCoroutineRunning = false;
-
+      
     public void ResetAndStartViews(float novoCap)
     {
+        GameObject txtObject = GameObject.FindGameObjectWithTag("ViewsTxt");
+
+        if (txtObject != null)
+        {
+            viewsText = txtObject.GetComponent<TextMeshProUGUI>();
+        }
+        else
+        {
+            viewsText = GetComponentInChildren<TextMeshProUGUI>();
+        }
+
+        if (viewsText == null)
+        {
+            Debug.LogError("TextMeshProUGUI não encontrado!");
+        }
         viewsCap = novoCap;
         views = 0;
         UpdateUi();

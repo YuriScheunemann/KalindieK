@@ -9,7 +9,7 @@ public class ViewTxt : MonoBehaviour
     [SerializeField] private List<NewViewSystem> _viewSystem;
     public List<NewViewSystem> ViewSystem { get => _viewSystem; set => _viewSystem = value; }
 
-    [SerializeField] private NewViewSystem _newViewSystem;
+    [SerializeField] private ViewNumberConfig _viewNumberConfig;
     public int ViewsMax;
     public int ViewsPerSecond; 
     public int ViewsActually; 
@@ -20,9 +20,9 @@ public class ViewTxt : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        ViewsMax = _newViewSystem.ViewsMax;
-        ViewsPerSecond = _newViewSystem.ViewsPerSecond;
-        ViewsActually = _newViewSystem.ViewsActually;
+        ViewsMax = _viewNumberConfig.ViewsMax;
+        ViewsPerSecond = _viewNumberConfig.ViewsPerSecond;
+        ViewsActually = _viewNumberConfig.ViewsActually;
         StartCoroutine(ViewsPerSecondRoutine());
     }
 

@@ -6,13 +6,25 @@ public class PostButton : MonoBehaviour
     public float moneyWinPerButton;
     public bool viewsPerButton = false;
     public bool avaliationPerButton = false;
-    public ViewsSystem viewsSystem;
+    private ViewsSystem viewsSystem;
     public float viewsCap;
+
+    private void Awake()
+    {
+        viewsSystem = FindFirstObjectByType<ViewsSystem>();
+
+        if (viewsSystem == null)
+        {
+            Debug.LogError("Nenhum objeto com ViewsSystem foi encontrado na cena!");
+        }
+    }
 
     public void OnButtonDown()
     {
         GameController.Instance.StartUpdating(Configuration, moneyWinPerButton);
-        viewsSystem.ResetAndStartViews(viewsCap);
+        if (viewsSystem != null)
+            viewsSystem.ResetAndStartViews(viewsCap);
+        
         avaliationPerButton = true;
         gameObject.SetActive(false);
     }

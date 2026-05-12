@@ -1822,7 +1822,6 @@ MonoBehaviour:
   moneyWinPerButton: 10
   viewsPerButton: 0
   avaliationPerButton: 0
-  viewsSystem: {fileID: 2210710714186682974, guid: d780635a4061e96498e3da36de109585, type: 3}
   viewsCap: 436
 --- !u!1 &8132465590426963787
 GameObject:
@@ -2049,7 +2048,7 @@ GameObject:
   - component: {fileID: 5256417848609787399}
   m_Layer: 5
   m_Name: Views
-  m_TagString: Untagged
+  m_TagString: ViewsTxt
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
