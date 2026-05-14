@@ -6,7 +6,6 @@ public class ComputerUIManager : MonoBehaviour
     public List<ComputerPanelUI> panels;
     public List<ComputerButton> buttons;
 
-
     private Dictionary<ComputerPanel, ComputerPanelUI> panelDict;
     private Stack<ComputerPanel> history = new Stack<ComputerPanel>();
 
@@ -18,56 +17,101 @@ public class ComputerUIManager : MonoBehaviour
 
         foreach (var panel in panels)
         {
+              Debug.Log("Adicionando: " + panel.panelType);
             panelDict.Add(panel.panelType, panel);
             panel.Hide();
         }
     }
 
-    void Start()
+
+    public void OpenPanel(ComputerPanel panel)
     {
-        OpenPanel(ComputerPanel.Desktop);
+        var selectedPanel = panelDict[panel];
+
+        if (history.Contains(panel))
+        {
+            Stack<ComputerPanel> temp = new Stack<ComputerPanel>();
+
+            while (history.Count > 0)
+            {
+                var top = history.Pop();
+
+                if (top == panel)
+                    break;
+
+                temp.Push(top);
+            }
+
+            while (temp.Count > 0)
+            {
+                history.Push(temp.Pop());
+            }
+
+            history.Push(panel);
+
+            selectedPanel.transform.SetAsLastSibling();
+            currentPanel = panel;
+            return;
+        }
+        // 🔥 Abre normalmente
+        selectedPanel.Show();
+        selectedPanel.transform.SetAsLastSibling();
+
+        history.Push(panel);
+        currentPanel = panel;
     }
-
-   public void OpenPanel(ComputerPanel panel)
-{
-    if (panel != currentPanel)
-    {
-        history.Push(currentPanel);
-    }
-
-    foreach (var p in panelDict.Values)
-    {
-        p.Hide();
-    }
-
-    var selectedPanel = panelDict[panel];
-
-    selectedPanel.Show();
-
-    selectedPanel.transform.SetAsLastSibling();
-
-    currentPanel = panel;
-}
 
     public void GoBack()
     {
         if (history.Count == 0)
             return;
 
-        ComputerPanel previous = history.Pop();
+        ClosePanel(history.Peek());
+    }
 
-        foreach (var p in panelDict.Values)
+    public void OpenDesktop()
+    {
+        OpenPanel(ComputerPanel.Desktop);
+    }
+
+    public void ClosePanel(ComputerPanel panel)
+    {
+        if (!history.Contains(panel))
+            return;
+
+        Stack<ComputerPanel> temp = new Stack<ComputerPanel>();
+
+        while (history.Count > 0)
         {
-            p.Hide();
+            var top = history.Pop();
+
+            if (top == panel)
+                break;
+
+            temp.Push(top);
         }
 
-        panelDict[previous].Show();
+        while (temp.Count > 0)
+        {
+            history.Push(temp.Pop());
+        }
 
-        currentPanel = previous;
+        // ❌ Esconde o painel fechado
+        panelDict[panel].Hide();
+
+        // 🔝 Define o novo painel ativo
+        if (history.Count > 0)
+        {
+            var topPanel = history.Peek();
+            panelDict[topPanel].transform.SetAsLastSibling();
+            currentPanel = topPanel;
+        }
+        else
+        {
+            // 🔥 CORREÇÃO IMPORTANTE
+            currentPanel = ComputerPanel.Desktop;
+            panelDict[ComputerPanel.Desktop].Show();
+        }
     }
-    public void OpenDesktop()
-{
-    OpenPanel(ComputerPanel.Desktop);
-}
-
+    
 }

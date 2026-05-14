@@ -64,4 +64,9 @@ public class ComputerPanelUI : MonoBehaviour
         if (end == 0)
             tutorialGroup.blocksRaycasts = false;
     }
+    public void OnClick()
+{
+    transform.SetAsLastSibling();
+}
+
 }

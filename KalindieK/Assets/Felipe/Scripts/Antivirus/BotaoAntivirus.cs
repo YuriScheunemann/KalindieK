@@ -26,10 +26,10 @@ public class BotaoAntivirus : MonoBehaviour
         tutorialPanel.SetActive(true);
 
         tutorialText.text =
-        "ENCONTRE O NÚMERO CORRETO\n\n" +
-        "USE AS SETAS PARA NAVEGAR\n\n" +
-        "PRESSIONE ENTER PARA CONFIRMAR\n\n" +
-        "PRESSIONE E PARA PULAR";
+        @"<line-height=400%><b>ENCONTRE O NÚMERO CORRETO\n" +
+        "USE AS SETAS PARA NAVEGAR\n" +
+        "PRESSIONE ENTER PARA CONFIRMAR\n" +
+        "PRESSIONE E PARA PULAR</b></line-height>" ;
 
         tutorialActive = true;
         StartCoroutine(TutorialTimer());
