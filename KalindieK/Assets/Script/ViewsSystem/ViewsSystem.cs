@@ -17,7 +17,7 @@ public class ViewsSystem : MonoBehaviour
     public void ResetAndStartViews(float novoCap)
     {
         GameObject txtObject = GameObject.FindGameObjectWithTag("ViewsTxt");
-
+        print("Procurando objeto com tag 'ViewsTxt': " + (txtObject != null ? "Encontrado" : "Não encontrado"));
         if (txtObject != null)
         {
             viewsText = txtObject.GetComponent<TextMeshProUGUI>();
