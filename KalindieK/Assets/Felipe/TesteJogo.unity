@@ -13257,7 +13257,6 @@ MonoBehaviour:
   Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   views: 0
   viewsCap: 0
-  initialViewsCap: 273
   viewPertick: 1
   viewPerSecond: 0.02
 --- !u!1 &1238711678
