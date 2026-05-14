@@ -5,7 +5,7 @@ public class NewViewSystem
 {
     /*public int ViewsPerSecond { get; internal set; }
     public int ViewsMax { get; internal set; }
-    public int ViewsActually { get; internal set; }*/
+    public int ViewsActually { get; internal set; }
 }
 [System.Serializable]
 public class ViewNumberConfig : NewViewSystem
@@ -44,10 +44,10 @@ public class ViewNumberConfig : NewViewSystem
          Debug.Log("ViewTxt component found: " + (viewScript != null));
          //* this.viewPrefab = viewPrefab;
           viewScript = viewPrefab.GetComponent<ViewTxt>();
-     }*/
+     }
     public int ViewsMax { get => _viewsNumberMax; }
     public int ViewsPerSecond { get => _viewsNumberPerSecond; }
     public int ViewsActually { get => _viewsNumberActually; set => _viewsNumberActually = value; }
     public GameObject ViewPrefab { get => _viewPrefab; }
-     public ViewTxt ViewScript { get => _viewScript; }    
+     public ViewTxt ViewScript { get => _viewScript; }   */ 
 }

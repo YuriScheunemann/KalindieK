@@ -7,9 +7,9 @@ public class PostButton : MonoBehaviour
     public bool viewsPerButton = false;
     public bool avaliationPerButton = false;
     private ViewsSystem viewsSystem;
-    public float viewsCap;
+    public float viewsCap = 50f;
 
-    private void Awake()
+    private void Start()
     {
         viewsSystem = FindFirstObjectByType<ViewsSystem>();
 
