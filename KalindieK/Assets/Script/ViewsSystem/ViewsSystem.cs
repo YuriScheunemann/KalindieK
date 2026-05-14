@@ -36,10 +36,10 @@ public class ViewsSystem : MonoBehaviour
         views = 0;
         UpdateUi();
         
-        if (isCoroutineRunning)
+        /*if (isCoroutineRunning)
         {
             StopAllCoroutines();
-        }
+        }*/
 
         StartCoroutine(ViewsPerSecondRoutine());
         initialViewsCap = 0;
@@ -47,8 +47,7 @@ public class ViewsSystem : MonoBehaviour
 
     IEnumerator ViewsPerSecondRoutine()
     {
-        isCoroutineRunning = true;
-
+        //isCoroutineRunning = true;
         while (views < viewsCap)
         {
             views += viewPertick;
@@ -59,8 +58,7 @@ public class ViewsSystem : MonoBehaviour
 
             yield return new WaitForSeconds(viewPerSecond);
         }
-
-        isCoroutineRunning = false;
+       //isCoroutineRunning = false;
     }
 
     void UpdateUi()
