@@ -13256,8 +13256,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ViewsSystem
   Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   views: 0
-  viewsCapinicial: 237
   viewsCap: 0
+  initialViewsCap: 273
   viewPertick: 1
   viewPerSecond: 0.02
 --- !u!1 &1238711678
@@ -22053,10 +22053,6 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgument
       value: 
       objectReference: {fileID: 5516279385335935518}
-    - target: {fileID: 4805788224508739066, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: viewsCap
-      value: 50
-      objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
