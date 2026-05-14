@@ -4,38 +4,47 @@ using UnityEngine.SceneManagement;
 public class CamRay : MonoBehaviour
 {
     public float distance = 5f;
-    public TriggerPC currentInteract;
+
+    public TriggerPC currentTrigger;
+    public TriggerDialogo currentDialogue;
+
     public GameObject reticula;
 
     private Outline currentOutline;
+
     public LayerMask InteractableLayer;
 
     void Update()
     {
-        Ray ray = Camera.main.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
+        Ray ray = Camera.main.ViewportPointToRay(
+            new Vector3(0.5f, 0.5f, 0));
+
         RaycastHit hit;
 
         if (Physics.Raycast(ray, out hit, distance, InteractableLayer))
         {
-            Debug.Log("ACERTOU: " + hit.collider.name);
+            var outline = hit.collider.GetComponentInParent<Outline>();
 
-         var outline = hit.collider.GetComponentInParent<Outline>();
-            var interact = hit.collider.GetComponentInParent<TriggerPC>();
+            var trigger = hit.collider.GetComponentInParent<TriggerPC>();
+
+            var dialogue = hit.collider.GetComponentInParent<TriggerDialogo>();
 
 
             if (outline != null)
             {
-                // Ativa outline
                 if (currentOutline != outline)
                 {
                     if (currentOutline != null)
                         currentOutline.enabled = false;
 
                     outline.enabled = true;
+
                     currentOutline = outline;
-                    currentInteract = interact;
                 }
-                
+
+                currentTrigger = trigger;
+                currentDialogue = dialogue;
+
                 if (!reticula.activeSelf)
                     reticula.SetActive(true);
             }
@@ -45,22 +54,31 @@ public class CamRay : MonoBehaviour
             if (currentOutline != null)
             {
                 currentOutline.enabled = false;
+
                 currentOutline = null;
-                currentInteract = null;
             }
 
-              if (reticula.activeSelf)
+            currentTrigger = null;
+            currentDialogue = null;
+
+            if (reticula.activeSelf)
                 reticula.SetActive(false);
         }
 
+        // CLICK
         if (Input.GetMouseButtonDown(0))
         {
-            if (currentOutline != null && currentOutline.enabled)
+            // DIALOGO
+            if (currentDialogue != null)
             {
-                if (currentInteract != null)
-                {
-                     SceneManager.LoadScene(currentInteract.nomeCena);
-                }
+                currentDialogue.AbrirDialogo();
+                return;
+            }
+
+            // TROCAR CENA
+            if (currentTrigger != null)
+            {
+                SceneManager.LoadScene(currentTrigger.nomeCena);
             }
         }
     }
