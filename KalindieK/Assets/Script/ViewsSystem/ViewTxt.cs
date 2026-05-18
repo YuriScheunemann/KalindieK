@@ -3,21 +3,14 @@ using UnityEngine;
 
 public class ViewTxt : MonoBehaviour
 {
-    private ViewsSystem viewsSystem;
-    void Start()
+    [SerializeField] private int _viewsNumberMax;
+    [SerializeField] private int _viewsNumberPerSecond;
+    [SerializeField] private int _viewsNumberPerTick;
+    public ViewTxt(int viewsNumberMax, int viewsNumberPerSecond, int viewsNumberPerTick)
     {
-        viewsSystem = FindFirstObjectByType<ViewsSystem>();
-        if (viewsSystem == null)
-        {
-            Debug.LogError("Nenhum objeto com ViewsSystem foi encontrado na cena!");
-        }
+        _viewsNumberMax = viewsNumberMax;
+        _viewsNumberPerSecond = viewsNumberPerSecond;
+        _viewsNumberPerTick = viewsNumberPerTick;
     }
-    void Update()
-    {
-        if (viewsSystem.views >= viewsSystem.viewsCap)
-        {
-            GetComponent<TMPro.TextMeshProUGUI>().text = $"Views: {viewsSystem.views:0}";
-            gameObject.tag = "Untagged";
-        }
-    }
+
 }

@@ -16,8 +16,7 @@ public class GameController : MonoBehaviour
     private bool isUpdating = false;
     public bool MaxMoneyMaxNew = false;    
     public float moneyWinPerButton;
-    public float moneyWinPerButtonMax;
-    public float moneyWinPerButtonCap;
+    public float moneyWinPerButtonMax;  
     public float moneySpendPerButton;
     public float maxMoneyWin;    
 
@@ -53,16 +52,30 @@ public class GameController : MonoBehaviour
     {
         if (!isUpdating || activeConfig == null) return;
 
-        if (moneyWinPerButtonCap < moneyWinPerButtonMax)
-        {            
-            float frameGain = Time.deltaTime * activeConfig.moneyWinPerSecond;
-            
-            activeConfig.moneyAtualizated += frameGain;
-            moneyWinPerButtonCap += frameGain;
+        float timeToMax = 10f;
 
-            activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
+        if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
+        {
+            // Calcula quanta grana ainda falta para chegar ao máximo
+            float faultMoney = moneyWinPerButtonMax - activeConfig.moneyAtualizated;
+
+            // A velocidade por segundo necessária para cobrir essa distância em X segundos
+            // Nota: Se você quer que mude em 10 segundos a partir do ZERO, o cálculo seria: moneyWinPerButtonMax / 10f
+            float velocityInThisFrame = faultMoney / timeToMax;
+            // Move o valor atual em direção ao máximo de forma suave e controlada pelo deltaTime
+            activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
+
             UpdateUI();
         }
+        /* if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
+         {            
+             float frameGain = Time.deltaTime * activeConfig.moneyWinPerSecond;
+
+             activeConfig.moneyAtualizated += frameGain;
+
+             activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
+             UpdateUI();
+         }*/
         else
         {
             isUpdating = false;

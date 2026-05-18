@@ -14,7 +14,7 @@ public class ViewsSystem : MonoBehaviour
     public float viewPertick = 1;
     public float viewPerSecond = 0.02f;
     private bool isCoroutineRunning = false;
-      
+   //   public GameObject player { get; private set; }
     public void ResetAndStartViews(float novoCap)
     {
         GameObject txtObject = GameObject.FindGameObjectWithTag("ViewsTxt");        
@@ -35,13 +35,14 @@ public class ViewsSystem : MonoBehaviour
         viewsCap += novoCap + initialViewsCap;
         views = 0;
         UpdateUi();
-        
+
         /*if (isCoroutineRunning)
         {
             StopAllCoroutines();
         }*/
 
         StartCoroutine(ViewsPerSecondRoutine());
+        print("Views resetados e coroutine iniciada!");
         initialViewsCap = 0;
     }
 
@@ -55,7 +56,7 @@ public class ViewsSystem : MonoBehaviour
             if (views > viewsCap) views = viewsCap;
 
             UpdateUi();
-
+            
             yield return new WaitForSeconds(viewPerSecond);
         }
        //isCoroutineRunning = false;
