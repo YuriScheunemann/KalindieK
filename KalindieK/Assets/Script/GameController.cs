@@ -14,11 +14,12 @@ public class GameController : MonoBehaviour
 
     [Header("Money Config")]
     private bool isUpdating = false;
-    public bool MaxMoneyMaxNew = false;    
-    public float moneyWinPerButton;
-    public float moneyWinPerButtonMax;  
+    [SerializeField] private bool MaxMoneyMaxNew = false;
+    [SerializeField] private float moneyWinPerButton;
+    [SerializeField] private float moneyWinPerButtonMax;
     public float moneySpendPerButton;
-    public float maxMoneyWin;    
+    [SerializeField] private float maxMoneyWin;
+    [SerializeField] private float timeToMax = 10f;
 
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
@@ -50,19 +51,15 @@ public class GameController : MonoBehaviour
 
     void Update()
     {
-        if (!isUpdating || activeConfig == null) return;
+        if (!isUpdating || activeConfig == null)
+            return;
 
-        float timeToMax = 10f;
+       
 
         if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
         {
-            // Calcula quanta grana ainda falta para chegar ao máximo
-            float faultMoney = moneyWinPerButtonMax - activeConfig.moneyAtualizated;
-
-            // A velocidade por segundo necessária para cobrir essa distância em X segundos
-            // Nota: Se você quer que mude em 10 segundos a partir do ZERO, o cálculo seria: moneyWinPerButtonMax / 10f
-            float velocityInThisFrame = faultMoney / timeToMax;
-            // Move o valor atual em direção ao máximo de forma suave e controlada pelo deltaTime
+            float velocityInThisFrame = moneyWinPerButtonMax / 10f;
+            
             activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
 
             UpdateUI();
