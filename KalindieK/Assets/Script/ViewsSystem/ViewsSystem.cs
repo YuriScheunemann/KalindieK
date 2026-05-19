@@ -10,7 +10,7 @@ public class ViewsSystem : MonoBehaviour
     [Header("Values")]
     public float views;
     public float viewsCap;
-    float initialViewsCap = 237f;
+    float initialViewsCap = 200f;
     public float viewPertick = 1;
     private bool isCoroutineRunning = false;
     public void ResetAndStartViews(float novoCap)

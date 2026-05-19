@@ -14,7 +14,6 @@ public class GameController : MonoBehaviour
 
     [Header("Money Config")]
     private bool isUpdating = false;
-    [SerializeField] private bool MaxMoneyMaxNew = false;
     [SerializeField] private float moneyWinPerButton;
     [SerializeField] private float moneyWinPerButtonMax;
     public float moneySpendPerButton;
@@ -52,9 +51,7 @@ public class GameController : MonoBehaviour
     void Update()
     {
         if (!isUpdating || activeConfig == null)
-            return;
-
-       
+            return;               
 
         if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
         {
@@ -63,16 +60,7 @@ public class GameController : MonoBehaviour
             activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
 
             UpdateUI();
-        }
-        /* if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
-         {            
-             float frameGain = Time.deltaTime * activeConfig.moneyWinPerSecond;
-
-             activeConfig.moneyAtualizated += frameGain;
-
-             activeConfig.moneyAtualizated = Mathf.Min(activeConfig.moneyAtualizated, maxMoneyWin);
-             UpdateUI();
-         }*/
+        }       
         else
         {
             isUpdating = false;
