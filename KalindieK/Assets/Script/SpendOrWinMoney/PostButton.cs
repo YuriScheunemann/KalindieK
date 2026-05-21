@@ -21,10 +21,12 @@ public class PostButton : MonoBehaviour
 
     public void OnButtonDown()
     {
+        moneyWinPerButton += 12.5f;
         GameController.Instance.StartUpdating(Configuration, moneyWinPerButton);
+       
+
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
-        moneyWinPerButton += 12.5f;
         avaliationPerButton = true;
        
         gameObject.SetActive(false);

@@ -56,15 +56,20 @@ public class GameController : MonoBehaviour
         if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
         {
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
-            
-            activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
+            float previousValue = activeConfig.moneyAtualizated;
 
+            activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
+            float delta = activeConfig.moneyAtualizated - previousValue;
+
+            activeConfig.moneyInBank += delta; 
+            print("Money Atualizated: " + activeConfig.moneyAtualizated);
+            print("Money In Bank: " + activeConfig.moneyInBank);
             UpdateUI();
         }       
         else
         {
             isUpdating = false;
-
+            activeConfig.moneyAtualizated = 0;
             PostAddictionInScroller.Instance.AddPostInScroller();
             if (eventInvoked)
             {
@@ -78,16 +83,16 @@ public class GameController : MonoBehaviour
     {
         if (moneyValuetxt != null && activeConfig != null)
         {
-            moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
-            moneyShoptxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
+            moneyValuetxt.text = activeConfig.moneyInBank.ToString("F0") + "$";
+            moneyShoptxt.text = activeConfig.moneyInBank.ToString("F0") + "$";
         }
     }
 
     public void SpendMoney()
     {
-        if(activeConfig.moneyAtualizated < moneySpendPerButton)
+        if(activeConfig.moneyInBank < moneySpendPerButton)
             return;
-        activeConfig.moneyAtualizated -= moneySpendPerButton;       
+        activeConfig.moneyInBank -= moneySpendPerButton;       
         UpdateUI();
     }
 }
