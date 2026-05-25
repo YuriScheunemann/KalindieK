@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.UIElements;
 public class GameController : MonoBehaviour
 {
     public static GameController Instance;
@@ -38,7 +39,7 @@ public class GameController : MonoBehaviour
         if (config == null) return;
 
         activeConfig = config;
-
+        
         moneyWinPerButtonMax += moneyWinPerButton;
 
         maxMoneyWin += moneyWinPerButton;
@@ -56,12 +57,13 @@ public class GameController : MonoBehaviour
         if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
         {
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
-            float previousValue = activeConfig.moneyAtualizated;
+           // float previousValue = activeConfig.moneyAtualizated;
 
             activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
-            float delta = activeConfig.moneyAtualizated - previousValue;
+           //float delta = activeConfig.moneyAtualizated - previousValue;
 
-            activeConfig.moneyInBank += delta; 
+            activeConfig.moneyInBank = Mathf.MoveTowards(activeConfig.moneyInBank, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
+            
             print("Money Atualizated: " + activeConfig.moneyAtualizated);
             print("Money In Bank: " + activeConfig.moneyInBank);
             UpdateUI();
@@ -70,6 +72,7 @@ public class GameController : MonoBehaviour
         {
             isUpdating = false;
             activeConfig.moneyAtualizated = 0;
+            timeToMax = 10f;            
             PostAddictionInScroller.Instance.AddPostInScroller();
             if (eventInvoked)
             {
@@ -77,14 +80,15 @@ public class GameController : MonoBehaviour
                 eventInvoked = false;
             }
         }
+        print(timeToMax);
     }
    
     public void UpdateUI()
     {
         if (moneyValuetxt != null && activeConfig != null)
         {
-            moneyValuetxt.text = activeConfig.moneyInBank.ToString("F0") + "$";
-            moneyShoptxt.text = activeConfig.moneyInBank.ToString("F0") + "$";
+            moneyValuetxt.text = activeConfig.moneyInBank.ToString("F2") + "$";
+            moneyShoptxt.text = activeConfig.moneyInBank.ToString("F2") + "$";
         }
     }
 
