@@ -1819,7 +1819,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Money
   Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
-  moneyWinPerButton: 10
+  moneyWinPerButton: 0
   viewsPerButton: 0
   avaliationPerButton: 0
   viewsCap: 50
@@ -2184,3 +2184,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c7d76d638468ed4e8d25cc736e20956, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ViewTxt
+  _viewsNumberMax: 0
+  _viewsNumberPerSecond: 0
+  _viewsNumberPerTick: 0

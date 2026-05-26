@@ -4976,8 +4976,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d52131c4dfc4924b8a35653b69ea171, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerButton
-  manager: {fileID: 1834962771}
   panel: 5
+  manager: {fileID: 1834962771}
 --- !u!114 &324259837
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11217,8 +11217,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d52131c4dfc4924b8a35653b69ea171, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerButton
-  manager: {fileID: 1834962771}
   panel: 4
+  manager: {fileID: 1834962771}
 --- !u!114 &965743213
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13257,8 +13257,6 @@ MonoBehaviour:
   Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   views: 0
   viewsCap: 0
-  viewPertick: 1
-  viewPerSecond: 0.02
 --- !u!1 &1238711678
 GameObject:
   m_ObjectHideFlags: 0
@@ -14305,8 +14303,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d52131c4dfc4924b8a35653b69ea171, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerButton
-  manager: {fileID: 1834962771}
   panel: 6
+  manager: {fileID: 1834962771}
 --- !u!114 &1330335789
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
@@ -14,12 +15,13 @@ public class GameController : MonoBehaviour
     private PostsMoneyScriptableObjects activeConfig;
 
     [Header("Money Config")]
-    private bool isUpdating = false;
+    public bool isUpdating = false;
     [SerializeField] private float moneyWinPerButton;
     [SerializeField] private float moneyWinPerButtonMax;
+    private float lastMoneyAtualizated;
     public float moneySpendPerButton;
     [SerializeField] private float maxMoneyWin;
-    [SerializeField] private float timeToMax = 10f;
+    //[SerializeField] private float timeToMax = 10f;
 
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
@@ -40,9 +42,9 @@ public class GameController : MonoBehaviour
 
         activeConfig = config;
         
-        moneyWinPerButtonMax += moneyWinPerButton;
+        moneyWinPerButtonMax = moneyWinPerButton;
 
-        maxMoneyWin += moneyWinPerButton;
+        //maxMoneyWin += moneyWinPerButton;
 
         isUpdating = true;               
 
@@ -54,25 +56,28 @@ public class GameController : MonoBehaviour
         if (!isUpdating || activeConfig == null)
             return;               
 
-        if (activeConfig.moneyAtualizated < moneyWinPerButtonMax)
+        if (activeConfig.moneyAtualizated < moneyWinPerButtonMax && isUpdating)
         {
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
-           // float previousValue = activeConfig.moneyAtualizated;
-
+            // float previousValue = activeConfig.moneyAtualizated;
+           // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
             activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
-           //float delta = activeConfig.moneyAtualizated - previousValue;
-
-            activeConfig.moneyInBank = Mathf.MoveTowards(activeConfig.moneyInBank, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
+            
+            //lastMoneyAtualizated += activeConfig.moneyAtualizated;
+            //float delta = activeConfig.moneyAtualizated - previousValue;
+            //if(activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
+           // activeConfig.moneyInBank = Mathf.MoveTowards(lastMoneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
             
             print("Money Atualizated: " + activeConfig.moneyAtualizated);
             print("Money In Bank: " + activeConfig.moneyInBank);
-            UpdateUI();
+            StartCoroutine(MoneyInBank());           
         }       
         else
         {
             isUpdating = false;
+            lastMoneyAtualizated = activeConfig.moneyAtualizated;
             activeConfig.moneyAtualizated = 0;
-            timeToMax = 10f;            
+            //timeToMax = 10f;            
             PostAddictionInScroller.Instance.AddPostInScroller();
             if (eventInvoked)
             {
@@ -80,9 +85,21 @@ public class GameController : MonoBehaviour
                 eventInvoked = false;
             }
         }
-        print(timeToMax);
+        //print(timeToMax);
     }
-   
+
+    IEnumerator MoneyInBank()
+    { 
+        while (isUpdating)
+        {
+            activeConfig.moneyInBank += 1.25f;
+           /* if (activeConfig.moneyInBank > maxMoneyWin)
+                activeConfig.moneyInBank = maxMoneyWin;*/
+            UpdateUI();
+            yield return new WaitForSeconds(1f);
+        }
+    }
+
     public void UpdateUI()
     {
         if (moneyValuetxt != null && activeConfig != null)
