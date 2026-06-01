@@ -61,16 +61,16 @@ public class GameController : MonoBehaviour
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
             // float previousValue = activeConfig.moneyAtualizated;
            // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
-            activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated,moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
-            
+            activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
+            WaitForSeconds wait = new WaitForSeconds(1f);
             //lastMoneyAtualizated += activeConfig.moneyAtualizated;
             //float delta = activeConfig.moneyAtualizated - previousValue;
             //if(activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
-           // activeConfig.moneyInBank = Mathf.MoveTowards(lastMoneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
-            
+            // activeConfig.moneyInBank = Mathf.MoveTowards(lastMoneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
+
             print("Money Atualizated: " + activeConfig.moneyAtualizated);
             print("Money In Bank: " + activeConfig.moneyInBank);
-            StartCoroutine(MoneyInBank());           
+            StartCoroutine(MoneyInBank(wait));           
         }       
         else
         {
@@ -88,7 +88,7 @@ public class GameController : MonoBehaviour
         //print(timeToMax);
     }
 
-    IEnumerator MoneyInBank()
+    IEnumerator MoneyInBank(WaitForSeconds wait)
     { 
         while (isUpdating)
         {
