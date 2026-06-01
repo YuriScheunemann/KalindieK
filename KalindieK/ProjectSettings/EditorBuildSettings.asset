@@ -12,7 +12,7 @@ EditorBuildSettings:
     path: Assets/Scenes/Game.unity
     guid: 46206a55c52b6cb4888941d801693bde
   - enabled: 1
-    path: Assets/Felipe/TesteJogo.unity
+    path: Assets/Scenes/TesteJogo.unity
     guid: 3e7a90cc30d62c640b82837e17cf5b17
   - enabled: 1
     path: Assets/Darcy_Studios/Kaleidoscope_Effect_Package/Example_Scene/GameOver.unity

@@ -18,7 +18,7 @@ public class GameController : MonoBehaviour
     public bool isUpdating = false;
     [SerializeField] private float moneyWinPerButton;
     [SerializeField] private float moneyWinPerButtonMax;
-    private float lastMoneyAtualizated;
+    private float lastMoneyAtualizated = 1;
     public float moneySpendPerButton;
     [SerializeField] private float maxMoneyWin;
     //[SerializeField] private float timeToMax = 10f;
@@ -60,22 +60,23 @@ public class GameController : MonoBehaviour
         {
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
             // float previousValue = activeConfig.moneyAtualizated;
-           // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
+            // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
             activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
-            WaitForSeconds wait = new WaitForSeconds(1f);
-            //lastMoneyAtualizated += activeConfig.moneyAtualizated;
+            if (activeConfig.moneyAtualizated == moneyWinPerButtonMax)
+            StartCoroutine(MoneyInBank());
+
+            activeConfig.moneyAtualizated = 0;
             //float delta = activeConfig.moneyAtualizated - previousValue;
             //if(activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
             // activeConfig.moneyInBank = Mathf.MoveTowards(lastMoneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
 
             print("Money Atualizated: " + activeConfig.moneyAtualizated);
             print("Money In Bank: " + activeConfig.moneyInBank);
-            StartCoroutine(MoneyInBank(wait));           
+                      
         }       
         else
         {
-            isUpdating = false;
-            lastMoneyAtualizated = activeConfig.moneyAtualizated;
+            isUpdating = false;            
             activeConfig.moneyAtualizated = 0;
             //timeToMax = 10f;            
             PostAddictionInScroller.Instance.AddPostInScroller();
@@ -88,7 +89,7 @@ public class GameController : MonoBehaviour
         //print(timeToMax);
     }
 
-    IEnumerator MoneyInBank(WaitForSeconds wait)
+    IEnumerator MoneyInBank()
     { 
         while (isUpdating)
         {
@@ -96,7 +97,7 @@ public class GameController : MonoBehaviour
            /* if (activeConfig.moneyInBank > maxMoneyWin)
                 activeConfig.moneyInBank = maxMoneyWin;*/
             UpdateUI();
-            yield return new WaitForSeconds(1f);
+            yield return null;
         }
     }
 
