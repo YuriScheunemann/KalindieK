@@ -26,6 +26,10 @@ public class GameController : MonoBehaviour
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
     bool eventInvoked = true;
+
+    [Header("Cronometro")]
+    private float cronometro = 0f;
+
     void Awake()
     {
         if (Instance == null) Instance = this;
@@ -56,14 +60,20 @@ public class GameController : MonoBehaviour
         if (!isUpdating || activeConfig == null)
             return;               
 
-        if (activeConfig.moneyAtualizated < moneyWinPerButtonMax && isUpdating)
+        if (activeConfig.moneyInBank < moneyWinPerButtonMax && isUpdating)
         {
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
             // float previousValue = activeConfig.moneyAtualizated;
             // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
-            activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
-            if (activeConfig.moneyAtualizated == moneyWinPerButtonMax)
-            StartCoroutine(MoneyInBank());
+            cronometro +=  Time.deltaTime/100000000000000000000f;
+
+            //activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
+            activeConfig.moneyAtualizated += cronometro;
+            if (activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
+            {
+                StartCoroutine(MoneyInBank());
+                cronometro = 0f;
+            }
 
             activeConfig.moneyAtualizated = 0;
             //float delta = activeConfig.moneyAtualizated - previousValue;
