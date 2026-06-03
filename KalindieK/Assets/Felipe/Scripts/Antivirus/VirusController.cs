@@ -10,10 +10,12 @@ public class VirusController : MonoBehaviour
     void Start()
     {
         virusMat = new Material(virusMat);
+        virusMat.SetFloat("_Intensity", 1f);
     }
 
     void Update()
     {
+         virusMat.SetFloat("_Intensity", 1f);
         if (GameState.Instance == null || virusMat == null) return;
 
         float infection = GameState.Instance.infectionLevel;

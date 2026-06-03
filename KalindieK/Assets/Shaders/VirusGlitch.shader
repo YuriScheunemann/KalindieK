@@ -2,32 +2,37 @@ Shader "Custom/VirusGlitch"
 {
     Properties
     {
-        _MainTex ("Texture", 2D) = "white" {}
         _Intensity ("Intensity", Range(0,1)) = 0
-        _EdgeStrength ("Edge Strength", Range(0,5)) = 2
-        _ScanlineSpeed ("Scan Speed", Float) = 5
-        _ScanlineDensity ("Scan Density", Float) = 200
-        _Color ("Tint", Color) = (0,1,0,1)
+        _Color ("Virus Color", Color) = (0,1,0,1)
+        _ScanlineSpeed ("Scan Speed", Float) = 10
+        _ScanlineDensity ("Scan Density", Float) = 300
     }
 
     SubShader
     {
-        Tags { "RenderType"="Transparent" "Queue"="Transparent" }
+        Tags
+        {
+            "Queue"="Transparent"
+            "RenderType"="Transparent"
+        }
+
         Blend SrcAlpha OneMinusSrcAlpha
+        Cull Off
+        ZWrite Off
 
         Pass
         {
             CGPROGRAM
+
             #pragma vertex vert
             #pragma fragment frag
+
             #include "UnityCG.cginc"
 
-            sampler2D _MainTex;
             float _Intensity;
-            float _EdgeStrength;
+            float4 _Color;
             float _ScanlineSpeed;
             float _ScanlineDensity;
-            float4 _Color;
 
             struct appdata
             {
@@ -37,16 +42,16 @@ Shader "Custom/VirusGlitch"
 
             struct v2f
             {
-                float2 uv : TEXCOORD0;
                 float4 vertex : SV_POSITION;
+                float2 uv : TEXCOORD0;
             };
 
-            float rand(float2 co)
+            float rand(float2 p)
             {
-                return frac(sin(dot(co.xy, float2(12.9898,78.233))) * 43758.5453);
+                return frac(sin(dot(p,float2(12.9898,78.233))) * 43758.5453);
             }
 
-            v2f vert (appdata v)
+            v2f vert(appdata v)
             {
                 v2f o;
                 o.vertex = UnityObjectToClipPos(v.vertex);
@@ -54,35 +59,34 @@ Shader "Custom/VirusGlitch"
                 return o;
             }
 
-            fixed4 frag (v2f i) : SV_Target
+            fixed4 frag(v2f i) : SV_Target
             {
                 float2 uv = i.uv;
 
-                // DISTÂNCIA DAS BORDAS
-                float edge = distance(uv, float2(0.5, 0.5)) * 2;
-                edge = pow(edge, _EdgeStrength);
+                // glitch horizontal
+                float glitch = rand(float2(_Time.y, floor(uv.y * 40)));
+                uv.x += (glitch - 0.5) * 0.08 * _Intensity;
 
-                // INTENSIDADE FINAL (começa pelas bordas)
-                float finalIntensity = _Intensity * edge;
+                // scanlines
+                float scan =
+                    sin(uv.y * _ScanlineDensity +
+                        _Time.y * _ScanlineSpeed);
 
-                // GLITCH
-                float glitch = rand(float2(_Time.y, uv.y)) * finalIntensity;
-                uv.x += glitch;
+                scan = (scan * 0.5 + 0.5);
 
-                fixed4 col = tex2D(_MainTex, uv);
+                fixed4 col;
 
-                // SCANLINES
-                float scan = sin(uv.y * _ScanlineDensity + _Time.y * _ScanlineSpeed);
-                scan = step(0.5, scan) * finalIntensity * 0.2;
-                col.rgb -= scan;
+                col.rgb = _Color.rgb;
 
-                // TINT
-                col.rgb *= lerp(1, _Color.rgb, finalIntensity);
+                // brilho variável
+                col.rgb *= lerp(0.7, 1.3, scan);
 
-                col.a *= finalIntensity;
+                // alpha baseado na infecção
+                col.a = _Intensity * 0.7;
 
                 return col;
             }
+
             ENDCG
         }
     }

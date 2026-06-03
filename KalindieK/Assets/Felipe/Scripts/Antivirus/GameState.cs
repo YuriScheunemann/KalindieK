@@ -28,9 +28,10 @@ public class GameState : MonoBehaviour
 
     void Update()
     {
-        if (!virusSystemUnlocked || virusPaused || isGameOver) return;
+          if (!virusSystemUnlocked)
+        return;
 
-        IncreaseInfection(infectionRate * Time.deltaTime);
+    IncreaseInfection(infectionRate * Time.deltaTime);
     }
 
     public void UnlockVirusSystem()
