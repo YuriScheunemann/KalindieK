@@ -28,7 +28,7 @@ public class GameController : MonoBehaviour
     bool eventInvoked = true;
 
     [Header("Cronometro")]
-    private float cronometro = 0f;
+    private float cronometro;
 
     void Awake()
     {
@@ -46,7 +46,7 @@ public class GameController : MonoBehaviour
 
         activeConfig = config;
         
-        moneyWinPerButtonMax = moneyWinPerButton;
+        moneyWinPerButtonMax += moneyWinPerButton;
 
         //maxMoneyWin += moneyWinPerButton;
 
@@ -60,34 +60,35 @@ public class GameController : MonoBehaviour
         if (!isUpdating || activeConfig == null)
             return;               
 
-        if (activeConfig.moneyInBank < moneyWinPerButtonMax && isUpdating)
+        if (activeConfig.moneyAtualizated < moneyWinPerButtonMax) //&& isUpdating)
         {
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
             // float previousValue = activeConfig.moneyAtualizated;
             // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
-            cronometro +=  Time.deltaTime/100000000000000000000f;
-
+            activeConfig.moneyAtualizated += 1.25f * Time.deltaTime ;
+            print(activeConfig.moneyAtualizated);
+            UpdateUI();
             //activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
-            activeConfig.moneyAtualizated += cronometro;
-            if (activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
+            //activeConfig.moneyAtualizated += cronometro;
+            /*if (activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
             {
-                StartCoroutine(MoneyInBank());
-                cronometro = 0f;
-            }
+                //StartCoroutine(MoneyInBank());
+                //cronometro = 0f;
+            }*/
 
-            activeConfig.moneyAtualizated = 0;
+            // activeConfig.moneyAtualizated = 0;
             //float delta = activeConfig.moneyAtualizated - previousValue;
             //if(activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
             // activeConfig.moneyInBank = Mathf.MoveTowards(lastMoneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
 
-            print("Money Atualizated: " + activeConfig.moneyAtualizated);
-            print("Money In Bank: " + activeConfig.moneyInBank);
+           /* print("Money Atualizated: " + activeConfig.moneyAtualizated);
+            print("Money In Bank: " + activeConfig.moneyInBank);*/
                       
         }       
         else
         {
             isUpdating = false;            
-            activeConfig.moneyAtualizated = 0;
+            //activeConfig.moneyAtualizated = 0;
             //timeToMax = 10f;            
             PostAddictionInScroller.Instance.AddPostInScroller();
             if (eventInvoked)
@@ -99,32 +100,36 @@ public class GameController : MonoBehaviour
         //print(timeToMax);
     }
 
-    IEnumerator MoneyInBank()
+   /* IEnumerator MoneyInBank()
     { 
         while (isUpdating)
         {
+            yield return new WaitForSeconds(1f);
             activeConfig.moneyInBank += 1.25f;
+            print(activeConfig.moneyInBank);
            /* if (activeConfig.moneyInBank > maxMoneyWin)
-                activeConfig.moneyInBank = maxMoneyWin;*/
+                activeConfig.moneyInBank = maxMoneyWin;/
             UpdateUI();
-            yield return null;
+            //yield return null;
         }
-    }
+    }*/
 
     public void UpdateUI()
     {
         if (moneyValuetxt != null && activeConfig != null)
         {
-            moneyValuetxt.text = activeConfig.moneyInBank.ToString("F2") + "$";
-            moneyShoptxt.text = activeConfig.moneyInBank.ToString("F2") + "$";
+            moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
+            moneyShoptxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
+           /* moneyValuetxt.text = cronometro.ToString("F2") + "$";
+            moneyShoptxt.text = cronometro.ToString("F2") + "$";*/
         }
     }
 
     public void SpendMoney()
     {
-        if(activeConfig.moneyInBank < moneySpendPerButton)
+        if(activeConfig.moneyAtualizated < moneySpendPerButton)
             return;
-        activeConfig.moneyInBank -= moneySpendPerButton;       
+        activeConfig.moneyAtualizated -= moneySpendPerButton;       
         UpdateUI();
     }
 }
