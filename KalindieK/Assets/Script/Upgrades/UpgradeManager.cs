@@ -3,14 +3,13 @@ using UnityEngine.Events;
 
 public class UpgradeManager : MonoBehaviour
 {
-    [SerializeField] public PostsMoneyScriptableObjects Configuration;
+    [SerializeField] private PostsMoneyScriptableObjects Configuration;
     public static UpgradeManager Instance;
-    [Header("Upgrade AbaComentários")]
-    public UnityEvent onUpgradeAbaComentarios;
+    [SerializeField] private GameObject postsPrefab;
+    [Header("Upgrade AbaComentários")]   
     public float upgradeCostAbaComentarios;
 
-    [Header("Upgrade Avaliation")]
-    public UnityEvent onUpgradeAvaliation;
+    [Header("Upgrade Avaliation")]    
     public float upgradeCostAvaliation;
 
     [Header("Upgrade AbaPatrocínios")]
@@ -36,10 +35,17 @@ public class UpgradeManager : MonoBehaviour
         if (Configuration.moneyAtualizated < upgradeCostAbaComentarios)
             return;
         if (spendBtn.CanSpend())
-        {            
+        {
             spendBtn.ConfirmSpend();
-            onUpgradeAbaComentarios.Invoke();
-            AbaComentariosOn = true;
+            Transform[] children = postsPrefab.GetComponentsInChildren<Transform>(true);
+
+            foreach (Transform child in children)
+            {
+                GameObject commentsInstance = Instantiate(postsPrefab);
+                Transform avaliations = commentsInstance.transform.Find("Avaliations");
+                avaliations.gameObject.SetActive(true);
+                AbaComentariosOn = true;
+            }
         }
     }
 
@@ -50,10 +56,13 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();
-            onUpgradeAvaliation.Invoke();
+            GameObject postInstance = Instantiate(postsPrefab);
+            Transform avaliations = postInstance.transform.Find("Avaliations");
+            avaliations.gameObject.SetActive(true);
             AvaliationOn = true;
+            }
         }
-    }
+    
 
     public void UpgradeAbaPatrocinios(SpendMoneyButton spendBtn)
     {

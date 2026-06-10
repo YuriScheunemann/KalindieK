@@ -65,8 +65,7 @@ public class GameController : MonoBehaviour
             float velocityInThisFrame = moneyWinPerButtonMax / 10f;
             // float previousValue = activeConfig.moneyAtualizated;
             // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
-            activeConfig.moneyAtualizated += 1.25f * Time.deltaTime ;
-            print(activeConfig.moneyAtualizated);
+            activeConfig.moneyAtualizated += 1.25f * Time.deltaTime ;           
             UpdateUI();
             //activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
             //activeConfig.moneyAtualizated += cronometro;

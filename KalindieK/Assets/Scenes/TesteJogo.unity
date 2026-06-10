@@ -1045,19 +1045,7 @@ MonoBehaviour:
   upgradeManager: {fileID: 557947927}
   onButtonDown:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 8475096020573989029, guid: 69e545b90ab1d5948acbac2c3cd92611, type: 3}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+      m_Calls: []
   moneySpendPerButton: 15
   timesPlayerPressedButton: 0
   howManyTimesPlayerCanPressButton: 1
@@ -7333,6 +7321,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
+      propertyPath: postsPrefab
+      value: 
+      objectReference: {fileID: 2560552905097375886, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+    - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: upgradeCostAvaliation
       value: 15
       objectReference: {fileID: 0}
@@ -7342,11 +7334,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAvaliation.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAvaliation.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -7365,6 +7357,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
+      propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 6
       objectReference: {fileID: 0}
@@ -7379,7 +7375,7 @@ PrefabInstance:
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 2560552905097375886, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
@@ -7393,8 +7389,16 @@ PrefabInstance:
       value: SetActive
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
+      propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
+      propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: set_tag
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
@@ -7417,8 +7421,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
+      propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
+      propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
@@ -7430,6 +7442,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
       propertyPath: onUpgradeAvaliation.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
+      propertyPath: onUpgradeAbaComentarios.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8750060802423007632, guid: 5fc88f41e4392c145942ad2fcb09be1c, type: 3}
@@ -9512,7 +9528,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &751715695
 RectTransform:
   m_ObjectHideFlags: 0

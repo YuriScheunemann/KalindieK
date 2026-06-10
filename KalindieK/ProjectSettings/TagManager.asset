@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 3
   tags:
   - ViewsTxt
+  - Avaliations
+  - ComentsBnt
   layers:
   - Default
   - TransparentFX
