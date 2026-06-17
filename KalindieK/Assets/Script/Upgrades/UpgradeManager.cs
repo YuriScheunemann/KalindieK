@@ -1,9 +1,11 @@
 using UnityEngine;
 using UnityEngine.Events;
+using System;
 
 public class UpgradeManager : MonoBehaviour
 {
     [SerializeField] private PostsMoneyScriptableObjects Configuration;
+    Comments comments;
     public static UpgradeManager Instance;
     [SerializeField] private GameObject postsPrefab;
     [Header("Upgrade AbaComentários")]   
@@ -21,31 +23,35 @@ public class UpgradeManager : MonoBehaviour
     public float upgradeCostBlur;
 
     [Header("Booleanas")]
-    public bool AbaComentariosOn = false;
+    public bool AbaComentsOn = false;
     public bool AbaPatrociniosOn = false;
-    public bool AvaliationOn = false;
+    public bool AvaliationsOn = false;
 
-    void Start()
+    void Awake()
     {
         Instance = this;
     }
 
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
-        if (Configuration.moneyAtualizated < upgradeCostAbaComentarios)
-            return;
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();
-            Transform[] children = postsPrefab.GetComponentsInChildren<Transform>(true);
 
-            foreach (Transform child in children)
+            comments.Show.Invoke();
+            /*GameObject commentsInstance = Instantiate(postsPrefab);
+
+            // Procura o componente no prefab inteiro
+            Comments comments = commentsInstance.GetComponentInChildren<Comments>(true);
+
+            if (comments != null)
             {
-                GameObject commentsInstance = Instantiate(postsPrefab);
-                Transform avaliations = commentsInstance.transform.Find("Avaliations");
-                avaliations.gameObject.SetActive(true);
-                AbaComentariosOn = true;
-            }
+                comments.gameObject.SetActive(true);
+
+                AbaComentsOn = true;
+
+                Debug.Log("Painel encontrado!");
+            }*/
         }
     }
 
@@ -59,10 +65,9 @@ public class UpgradeManager : MonoBehaviour
             GameObject postInstance = Instantiate(postsPrefab);
             Transform avaliations = postInstance.transform.Find("Avaliations");
             avaliations.gameObject.SetActive(true);
-            AvaliationOn = true;
-            }
+            AvaliationsOn = true;
         }
-    
+    }
 
     public void UpgradeAbaPatrocinios(SpendMoneyButton spendBtn)
     {

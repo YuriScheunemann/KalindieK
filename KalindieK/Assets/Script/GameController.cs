@@ -128,7 +128,8 @@ public class GameController : MonoBehaviour
     {
         if(activeConfig.moneyAtualizated < moneySpendPerButton)
             return;
-        activeConfig.moneyAtualizated -= moneySpendPerButton;       
+        activeConfig.moneyAtualizated -= moneySpendPerButton;
+        moneyWinPerButtonMax -= moneySpendPerButton;
         UpdateUI();
     }
 }
