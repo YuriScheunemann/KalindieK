@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class UpgradeCheckerBools : MonoBehaviour
 {
-    public GameObject abaComentarios;
+    /*public GameObject abaComentarios;
     public GameObject abaAvaliation;
     public GameObject abaPatrocinio;
     public void BoolCheck()
@@ -13,5 +13,5 @@ public class UpgradeCheckerBools : MonoBehaviour
             abaAvaliation.SetActive(true);
         if(UpgradeManager.Instance.AbaPatrociniosOn)
             abaPatrocinio.SetActive(true);
-    }
+    }*/
 }

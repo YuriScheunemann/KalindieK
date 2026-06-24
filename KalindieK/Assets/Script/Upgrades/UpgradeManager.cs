@@ -38,7 +38,7 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend();
 
-            comments.Show.Invoke();
+            comments.Show();
             /*GameObject commentsInstance = Instantiate(postsPrefab);
 
             // Procura o componente no prefab inteiro
@@ -62,10 +62,11 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();
-            GameObject postInstance = Instantiate(postsPrefab);
+            AvaliationsOn = true;
+            /*GameObject postInstance = Instantiate(postsPrefab);
             Transform avaliations = postInstance.transform.Find("Avaliations");
             avaliations.gameObject.SetActive(true);
-            AvaliationsOn = true;
+            AvaliationsOn = true;*/
         }
     }
 
@@ -76,8 +77,8 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();
-            onUpgradeAbaPatrocinios.Invoke();
-            AbaPatrociniosOn = true;
+           /* onUpgradeAbaPatrocinios.Invoke();
+            AbaPatrociniosOn = true;*/
         }
     }
 

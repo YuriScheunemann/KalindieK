@@ -2,11 +2,8 @@ using UnityEngine;
 
 public class Patrocinios : MonoBehaviour
 {
-   /* public void Show()
+    public void Show()
     {
-        if (UpgradeManager.Instance.AbaPatrociniosOn)
-        {
-            gameObject.SetActive(true);
-        }
-    }*/
+       gameObject.SetActive(true);       
+    }
 }
