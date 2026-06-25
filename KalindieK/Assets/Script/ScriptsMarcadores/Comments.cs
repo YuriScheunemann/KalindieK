@@ -2,9 +2,13 @@ using UnityEngine;
 
 public class Comments : MonoBehaviour
 {
-    [SerializeField] private GameObject comment;
+    private GameObject comment;
+    void Start()
+    {
+        comment = GameObject.Find("ComentariosBnt");       
+    }
     public void Show()
     {
-        comment.SetActive(true);       
+        comment.SetActive(true);
     }
 }

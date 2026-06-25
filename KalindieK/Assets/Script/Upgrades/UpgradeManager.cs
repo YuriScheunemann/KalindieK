@@ -1,11 +1,13 @@
+using System;
+using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Events;
-using System;
 
 public class UpgradeManager : MonoBehaviour
 {
     [SerializeField] private PostsMoneyScriptableObjects Configuration;
-    Comments comments;
+    [SerializeField] private Avaliations avaliations;
+    [SerializeField] private Comments comments;
     public static UpgradeManager Instance;
     [SerializeField] private GameObject postsPrefab;
     [Header("Upgrade AbaComentários")]   
@@ -38,7 +40,8 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend();
 
-            comments.Show();
+            //UpgradesOfPrefab.upgrades
+            AbaComentsOn = true;
             /*GameObject commentsInstance = Instantiate(postsPrefab);
 
             // Procura o componente no prefab inteiro
@@ -61,7 +64,7 @@ public class UpgradeManager : MonoBehaviour
             return;
         if (spendBtn.CanSpend())
         {
-            spendBtn.ConfirmSpend();
+            spendBtn.ConfirmSpend();            
             AvaliationsOn = true;
             /*GameObject postInstance = Instantiate(postsPrefab);
             Transform avaliations = postInstance.transform.Find("Avaliations");

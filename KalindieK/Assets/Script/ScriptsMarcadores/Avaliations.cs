@@ -3,9 +3,9 @@ using UnityEngine;
 
 public class Avaliations : MonoBehaviour
 {
-   public void Show()
+   void Update()
    {
-        if(UpgradeManager.Instance.AvaliationsOn)
+        if(UpgradeManager.Instance.AvaliationsOn == true)
         {
             gameObject.SetActive(true);
             print("Aba Avaliações ativada");
