@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 6194689958583169666}
   - component: {fileID: 6370139812331258857}
   - component: {fileID: 4693922118856331400}
-  - component: {fileID: 5981337555017211922}
   m_Layer: 5
   m_Name: Disliketxt
   m_TagString: Untagged
@@ -139,24 +138,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5981337555017211922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2265750736694556765}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
-  dislikesText: {fileID: 4693922118856331400}
-  DislikesAndLikes: 0
-  DislikesAndLikesCap: 20
-  dislikeAndLikePerMoney: 0.065
-  dislikeAndLikePerSecond: 1
-  postButton: {fileID: 4805788224508739066}
 --- !u!1 &2560552905097375886
 GameObject:
   m_ObjectHideFlags: 0
@@ -806,7 +787,6 @@ GameObject:
   - component: {fileID: 9005949032206715484}
   - component: {fileID: 3492213655801107734}
   - component: {fileID: 7018709541361711102}
-  - component: {fileID: 2656268509312853002}
   m_Layer: 5
   m_Name: Liketxt
   m_TagString: Untagged
@@ -932,24 +912,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &2656268509312853002
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6273734611161453251}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
-  dislikesText: {fileID: 7018709541361711102}
-  DislikesAndLikes: 0
-  DislikesAndLikesCap: 125
-  dislikeAndLikePerMoney: 0.4
-  dislikeAndLikePerSecond: 1
-  postButton: {fileID: 4805788224508739066}
 --- !u!1 &7239358437294181070
 GameObject:
   m_ObjectHideFlags: 0
@@ -1561,7 +1523,6 @@ GameObject:
   - component: {fileID: 9191498957288831038}
   - component: {fileID: 4908942516409669003}
   - component: {fileID: 5256417848609787399}
-  - component: {fileID: 5533399555476749130}
   m_Layer: 5
   m_Name: Views
   m_TagString: ViewsTxt
@@ -1687,18 +1648,3 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &5533399555476749130
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8952261691820413178}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7c7d76d638468ed4e8d25cc736e20956, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ViewTxt
-  _viewsNumberMax: 0
-  _viewsNumberPerSecond: 0
-  _viewsNumberPerTick: 0

@@ -6839,39 +6839,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 484006151}
   m_CullTransparentMesh: 1
---- !u!1 &490364927
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 490364928}
-  m_Layer: 0
-  m_Name: Likes&DislikesSystem
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &490364928
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 490364927}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1065876710}
-  - {fileID: 1924699601}
-  m_Father: {fileID: 587271059}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &495845584
 GameObject:
   m_ObjectHideFlags: 0
@@ -7927,7 +7894,7 @@ PrefabInstance:
       addedObject: {fileID: 1221544540}
     - targetCorrespondingSourceObject: {fileID: 7986338006953521811, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 490364928}
+      addedObject: {fileID: 1870331051}
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 3482022892952239212, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
       insertIndex: -1
@@ -11831,75 +11798,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1036152552}
   m_CullTransparentMesh: 1
---- !u!1 &1065876709
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1065876710}
-  - component: {fileID: 1065876712}
-  - component: {fileID: 1065876711}
-  m_Layer: 0
-  m_Name: Like&DislikeSystem
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1065876710
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1065876709}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 490364928}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1065876711
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1065876709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
-  dislikesText: {fileID: 0}
-  DislikesAndLikes: 0
-  DislikesAndLikesCap: 125
-  dislikeAndLikePerMoney: 0.4
-  dislikeAndLikePerSecond: 1
-  postButton: {fileID: 215305146783560642}
---- !u!114 &1065876712
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1065876709}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
-  dislikesText: {fileID: 0}
-  DislikesAndLikes: 0
-  DislikesAndLikesCap: 20
-  dislikeAndLikePerMoney: 0.065
-  dislikeAndLikePerSecond: 1
-  postButton: {fileID: 215305146783560642}
 --- !u!1 &1086835652
 GameObject:
   m_ObjectHideFlags: 0
@@ -18280,6 +18178,57 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1870331050
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1870331051}
+  - component: {fileID: 1870331052}
+  m_Layer: 0
+  m_Name: AvaliationsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1870331051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870331050}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -31.73819, y: -167.71436, z: 113.57288}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 587271059}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1870331052
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1870331050}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
+  dislikesText: {fileID: 0}
+  likesText: {fileID: 0}
+  Likes: 0
+  LikesCap: 0
+  Dislikes: 0
+  DislikesCap: 0
+  postButton: {fileID: 0}
 --- !u!1 &1888316831
 GameObject:
   m_ObjectHideFlags: 0
@@ -18876,75 +18825,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1900825661}
   m_CullTransparentMesh: 1
---- !u!1 &1924699600
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1924699601}
-  - component: {fileID: 1924699603}
-  - component: {fileID: 1924699602}
-  m_Layer: 0
-  m_Name: Like&DislikeSystem2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1924699601
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1924699600}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 490364928}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1924699602
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1924699600}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
-  dislikesText: {fileID: 0}
-  DislikesAndLikes: 0
-  DislikesAndLikesCap: 29
-  dislikeAndLikePerMoney: 0.065
-  dislikeAndLikePerSecond: 1
-  postButton: {fileID: 0}
---- !u!114 &1924699603
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1924699600}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
-  dislikesText: {fileID: 0}
-  DislikesAndLikes: 0
-  DislikesAndLikesCap: 158
-  dislikeAndLikePerMoney: 0.4
-  dislikeAndLikePerSecond: 1
-  postButton: {fileID: 0}
 --- !u!1 &1926543373
 GameObject:
   m_ObjectHideFlags: 0
@@ -22525,7 +22405,9 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 5981337555017211922, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+    - {fileID: 2656268509312853002, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
