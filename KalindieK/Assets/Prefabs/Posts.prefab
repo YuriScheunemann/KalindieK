@@ -382,7 +382,6 @@ GameObject:
   - component: {fileID: 8892336279375310903}
   - component: {fileID: 4724684015956312366}
   - component: {fileID: 4309091901130825030}
-  - component: {fileID: 7784940525438498836}
   m_Layer: 5
   m_Name: ComentariosBnt
   m_TagString: ComentsBnt
@@ -516,19 +515,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec69ef0864b204d44b55dfdee6a7bebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActiveAndDesactivePanels
---- !u!114 &7784940525438498836
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4075507007267002382}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 137f944fb420d574a9fec731404f469a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Comments
-  comment: {fileID: 4075507007267002382}
 --- !u!1 &4219901145855128605
 GameObject:
   m_ObjectHideFlags: 0
@@ -616,6 +602,9 @@ GameObject:
   - component: {fileID: 1154646169517415523}
   - component: {fileID: 4342130573385117254}
   - component: {fileID: 1970354779389130487}
+  - component: {fileID: 8049160093201611118}
+  - component: {fileID: 1119737696716394398}
+  - component: {fileID: 39361521430875139}
   m_Layer: 5
   m_Name: PanelPostagem
   m_TagString: Untagged
@@ -683,6 +672,46 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8049160093201611118
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5009654968501231312}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec24d8d9ecaebf047a7dd316227de9b0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Avaliations
+  avaliations: {fileID: 5902602845014406250}
+--- !u!114 &1119737696716394398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5009654968501231312}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 137f944fb420d574a9fec731404f469a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Comments
+  comment: {fileID: 4075507007267002382}
+--- !u!114 &39361521430875139
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5009654968501231312}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22bbe31e4dff5c440a6a4341cd887360, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradesActivation
+  comment: {fileID: 4075507007267002382}
+  avaliations: {fileID: 5902602845014406250}
 --- !u!1 &5902602845014406250
 GameObject:
   m_ObjectHideFlags: 0
@@ -692,7 +721,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2039489859495784031}
-  - component: {fileID: 1559774082750623731}
   m_Layer: 5
   m_Name: Avaliations
   m_TagString: Avaliations
@@ -720,18 +748,6 @@ RectTransform:
   m_AnchoredPosition: {x: 95.5, y: 18}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1559774082750623731
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5902602845014406250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec24d8d9ecaebf047a7dd316227de9b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Avaliations
 --- !u!1 &6161653919293687236
 GameObject:
   m_ObjectHideFlags: 0

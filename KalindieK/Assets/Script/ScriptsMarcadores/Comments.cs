@@ -2,13 +2,15 @@ using UnityEngine;
 
 public class Comments : MonoBehaviour
 {
-    private GameObject comment;
-    void Start()
+    [SerializeField] private GameObject comment;
+   
+    private void Update()
     {
-        comment = GameObject.Find("ComentariosBnt");       
-    }
-    public void Show()
-    {
-        comment.SetActive(true);
-    }
+        print(UpgradeManager.Instance.name + "AAAAAAAAAAAAAAAAAAAA");
+        if (UpgradeManager.Instance.AbaComentsOn == true)
+        {
+            comment.SetActive(true);
+            print("Aba Comentários ativada");
+        }
+    }       
 }

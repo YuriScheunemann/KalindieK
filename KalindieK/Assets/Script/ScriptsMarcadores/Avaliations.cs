@@ -3,11 +3,13 @@ using UnityEngine;
 
 public class Avaliations : MonoBehaviour
 {
-   void Update()
+    [SerializeField] private GameObject avaliations;
+    void Update()
    {
+        print (UpgradeManager.Instance.name);
         if(UpgradeManager.Instance.AvaliationsOn == true)
         {
-            gameObject.SetActive(true);
+            avaliations.SetActive(true);
             print("Aba Avaliações ativada");
         }       
    }
