@@ -3,17 +3,22 @@ using UnityEngine;
 using System.Collections;
 public class LikeAndDislike : MonoBehaviour
 {
-    public TextMeshProUGUI dislikesText;
-    public float DislikesAndLikes;
-    public float DislikesAndLikesCap;
-    public float dislikeAndLikePerMoney = 1;
-    public float dislikeAndLikePerSecond = 1f;
+    [SerializeField] private TextMeshProUGUI dislikesText;
+    [SerializeField] private TextMeshProUGUI likesText;
+    public float Likes;
+    public float LikesCap;
+    public float Dislikes;
+    public float DislikesCap;
+    private float dislikePerSecond = 1;
+    private float likePerSecond = 1;
     public PostButton postButton;
 
     void Start()
     {
-        DislikesAndLikes = 0;
-        dislikesText.text = $"{DislikesAndLikes.ToString("F0")}";
+        Dislikes = 0;
+        Likes = 0;
+        dislikesText.text = $"{Dislikes.ToString("F0")}";
+        likesText.text = $"{Likes.ToString("F0")}";
     }
 
     void Update()
@@ -24,13 +29,13 @@ public class LikeAndDislike : MonoBehaviour
     }
     IEnumerator DislikePerSecond()
     {
-        float dislikeMax = DislikesAndLikesCap;
-        if (DislikesAndLikes < dislikeMax && postButton.avaliationPerButton)
+        float dislikeMax = DislikesCap;
+        if (Dislikes < dislikeMax && postButton.avaliationPerButton)
         {
-            DislikesAndLikes += Time.deltaTime * dislikeAndLikePerMoney;
-            DislikesAndLikes += Mathf.Min(dislikeAndLikePerMoney);
-            dislikesText.text = $"{DislikesAndLikes.ToString("F0")}";
-            yield return new WaitForSeconds(dislikeAndLikePerSecond);
+            Dislikes += Time.deltaTime * dislikePerSecond;
+            Dislikes += Mathf.Min(dislikePerSecond);
+            dislikesText.text = $"{Dislikes.ToString("F0")}";
+            yield return new WaitForSeconds(dislikePerSecond);
         }
     }
 }

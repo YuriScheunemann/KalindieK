@@ -1,13 +1,9 @@
-using System;
-using System.Xml.Linq;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class UpgradeManager : MonoBehaviour
 {
-    [SerializeField] private PostsMoneyScriptableObjects Configuration;
-    [SerializeField] private Avaliations avaliations;
-    [SerializeField] private Comments comments;
+    [SerializeField] private PostsMoneyScriptableObjects Configuration;   
     public static UpgradeManager Instance;
     [SerializeField] private GameObject postsPrefab;
     [Header("Upgrade AbaComentários")]   

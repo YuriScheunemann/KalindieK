@@ -602,8 +602,6 @@ GameObject:
   - component: {fileID: 1154646169517415523}
   - component: {fileID: 4342130573385117254}
   - component: {fileID: 1970354779389130487}
-  - component: {fileID: 8049160093201611118}
-  - component: {fileID: 1119737696716394398}
   - component: {fileID: 39361521430875139}
   m_Layer: 5
   m_Name: PanelPostagem
@@ -672,32 +670,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &8049160093201611118
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5009654968501231312}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ec24d8d9ecaebf047a7dd316227de9b0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Avaliations
-  avaliations: {fileID: 5902602845014406250}
---- !u!114 &1119737696716394398
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5009654968501231312}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 137f944fb420d574a9fec731404f469a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Comments
-  comment: {fileID: 4075507007267002382}
 --- !u!114 &39361521430875139
 MonoBehaviour:
   m_ObjectHideFlags: 0
