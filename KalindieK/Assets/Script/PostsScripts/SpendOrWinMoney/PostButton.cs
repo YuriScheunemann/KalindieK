@@ -19,6 +19,12 @@ public class PostButton : MonoBehaviour
     [SerializeField] private float viewsCap = 50f;
     [SerializeField] private float avaliationCap = 20f;
 
+    [Header("IndexBeforeAvaliationUpgrade")]
+    private float[] LikesValues;
+    [SerializeField] private int indexLike;
+    private float[] DislikesValues;
+    [SerializeField] private int indexDislike;
+
     /*[Header("GameObjects")]
     [SerializeField] private GameObject likeAndDislikeObject;*/
 
@@ -27,19 +33,15 @@ public class PostButton : MonoBehaviour
     {       
         viewsSystem = FindFirstObjectByType<ViewsSystem>();
         if (viewsSystem == null)
-        {
-            Debug.LogError("Nenhum objeto com ViewsSystem foi encontrado na cena!");
-        }
+             return;
+        
         likeAndDislike = FindFirstObjectByType<LikeAndDislike>();
         if (likeAndDislike == null)
-        {
-            Debug.LogError("Nenhum objeto com LikeAndDislike foi encontrado na cena!");
-        }
+             return;
+
         upgradeManager = FindFirstObjectByType<UpgradeManager>();
         if (upgradeManager == null)
-        {
-            Debug.LogError("Nenhum objeto com UpgradeManager foi encontrado na cena!");
-        }
+            return;
     }
 
     public void OnButtonDown()
@@ -51,11 +53,17 @@ public class PostButton : MonoBehaviour
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
        // avaliationPerButton = true;
-        if(likeAndDislike != null && upgradeManager.AvaliationsOn == true)
+       if(upgradeManager.AvaliationsOn == false)
+       {
+            indexDislike++;
+            indexLike++;
+       }
+        if (likeAndDislike != null && upgradeManager.AvaliationsOn == true)
             likeAndDislike.ResetAndStartAvaliation(avaliationCap);
-
-       //if(upgradeManager.AvaliationsOn == true)
-           // likeAndDislikeObject.SetActive(true);
+        
+       
+        //if(upgradeManager.AvaliationsOn == true)
+        // likeAndDislikeObject.SetActive(true);
 
         gameObject.SetActive(false);
     }

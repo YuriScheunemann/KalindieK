@@ -50,12 +50,13 @@ public class LikeAndDislike : MonoBehaviour
         likes = 0;
         UpdateUi();       
 
-        StartCoroutine(AvaliationNumbersPerSecondRoutine());
+        StartCoroutine(LikePerSecond());
+        StartCoroutine(DislikePerSecond());
         print("Dislikes resetados e coroutine iniciada!");
         initialDislikesCap = 0;
     }
 
-    IEnumerator AvaliationNumbersPerSecondRoutine()
+   /* IEnumerator AvaliationNumbersPerSecondRoutine()
     {
         while (dislikes < dislikesCap)
         {           
@@ -74,6 +75,29 @@ public class LikeAndDislike : MonoBehaviour
             likePertick = likesCap / 10f;
             likes = Mathf.MoveTowards(likes, likesCap, likePertick * Time.deltaTime);
             if (likes > likesCap) likes = likesCap;
+            UpdateUi(); 
+            yield return null;           
+        }
+    }*/
+
+    IEnumerator LikePerSecond()
+    {
+        while (likes < likesCap)
+        {          
+            likePertick = likesCap / 10f;
+            likes = Mathf.MoveTowards(likes, likesCap, likePertick * Time.deltaTime);
+            if (likes > likesCap) likes = likesCap;
+            UpdateUi(); 
+            yield return null;           
+        }
+    }
+    IEnumerator DislikePerSecond()
+    {
+        while (dislikes < dislikesCap)
+        {           
+            dislikePertick = dislikesCap / 10f;
+            dislikes = Mathf.MoveTowards(dislikes, dislikesCap, dislikePertick * Time.deltaTime);
+            if (dislikes > dislikesCap) dislikes = dislikesCap;
             UpdateUi(); 
             yield return null;           
         }
