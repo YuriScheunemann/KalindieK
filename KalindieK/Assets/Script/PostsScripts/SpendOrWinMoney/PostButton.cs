@@ -1,3 +1,5 @@
+using Unity.VisualScripting;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public class PostButton : MonoBehaviour
@@ -19,14 +21,17 @@ public class PostButton : MonoBehaviour
     [SerializeField] private float viewsCap = 50f;
     [SerializeField] private float avaliationCap = 20f;
 
-    [Header("IndexBeforeAvaliationUpgrade")]
+    private GameObject[] Likes;
+    private GameObject[] Dislikes;
+    /*[Header("IndexBeforeAvaliationUpgrade")]
     private float[] LikesValues;
     [SerializeField] private int indexLike;
     private float[] DislikesValues;
-    [SerializeField] private int indexDislike;
+    [SerializeField] private int indexDislike;*/
 
-    /*[Header("GameObjects")]
-    [SerializeField] private GameObject likeAndDislikeObject;*/
+    [Header("GameObjects")]
+    [SerializeField] private GameObject Like;
+    [SerializeField] private GameObject Dislike;
 
 
     private void Start()
@@ -46,6 +51,8 @@ public class PostButton : MonoBehaviour
 
     public void OnButtonDown()
     {
+        /*Likes.AddRange(Like);
+        Dislikes.AddRange(Dislike);*/
         moneyWinPerButton = 12.5f;
         print("Money win per button: " + moneyWinPerButton);
         GameController.Instance.StartUpdating(Configuration, moneyWinPerButton);       
@@ -53,11 +60,11 @@ public class PostButton : MonoBehaviour
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
        // avaliationPerButton = true;
-       if(upgradeManager.AvaliationsOn == false)
+       /*if(upgradeManager.AvaliationsOn == false)
        {
             indexDislike++;
             indexLike++;
-       }
+       }*/
         if (likeAndDislike != null && upgradeManager.AvaliationsOn == true)
             likeAndDislike.ResetAndStartAvaliation(avaliationCap);
         

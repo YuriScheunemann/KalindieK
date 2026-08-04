@@ -4,8 +4,12 @@ public class UpgradesActivation : MonoBehaviour
 {
     [SerializeField] private GameObject comment;
     [SerializeField] private GameObject avaliations;
-   
+
     // Update is called once per frame
+    private void Start()
+    {
+        
+    }
     void Update()
     {
         if (UpgradeManager.Instance.AbaComentsOn == true)
