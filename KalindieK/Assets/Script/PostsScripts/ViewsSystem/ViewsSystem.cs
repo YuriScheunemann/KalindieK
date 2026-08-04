@@ -12,6 +12,7 @@ public class ViewsSystem : MonoBehaviour
     public float viewsCap;
     float initialViewsCap = 40f;
     private float viewPertick;
+
     private bool isCoroutineRunning = false;
     public void ResetAndStartViews(float novoCap)
     {
@@ -33,12 +34,7 @@ public class ViewsSystem : MonoBehaviour
         viewsCap += novoCap + initialViewsCap;
         views = 0;
         UpdateUi();
-
-        /*if (isCoroutineRunning)
-        {
-            StopAllCoroutines();
-        }*/
-
+      
         StartCoroutine(ViewsPerSecondRoutine());
         print("Views resetados e coroutine iniciada!");
         initialViewsCap = 0;
@@ -48,8 +44,7 @@ public class ViewsSystem : MonoBehaviour
     {
         isCoroutineRunning = true;
         while (views < viewsCap)
-        {
-            //views += viewPertick;
+        {             
             viewPertick = viewsCap / 10f;
 
             views = Mathf.MoveTowards(views, viewsCap, viewPertick * Time.deltaTime);
@@ -57,8 +52,7 @@ public class ViewsSystem : MonoBehaviour
             if (views > viewsCap) views = viewsCap;
 
             UpdateUi();
-            yield return null;
-            // yield return new WaitForSeconds(viewPerSecond);
+            yield return null;           
         }
        isCoroutineRunning = false;
     }

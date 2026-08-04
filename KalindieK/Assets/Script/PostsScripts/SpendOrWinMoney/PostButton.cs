@@ -2,20 +2,43 @@ using UnityEngine;
 
 public class PostButton : MonoBehaviour
 {
-    [SerializeField] public PostsMoneyScriptableObjects Configuration;
-    public float moneyWinPerButton;
-    public bool viewsPerButton = false;
-    public bool avaliationPerButton = false;
+    [Header("ScriptableObjects")]
+    [SerializeField] private PostsMoneyScriptableObjects Configuration;
+
+    [Header("OtherCodes")]    
+    private UpgradeManager upgradeManager;
     private ViewsSystem viewsSystem;
-    public float viewsCap = 50f;
+    private LikeAndDislike likeAndDislike;
+
+    [Header("Booleans")]
+    public bool viewsPerButton = false;
+    //public bool avaliationPerButton = false;
+
+    [Header("Values")]
+    [SerializeField] private float moneyWinPerButton;
+    [SerializeField] private float viewsCap = 50f;
+    [SerializeField] private float avaliationCap = 20f;
+
+    /*[Header("GameObjects")]
+    [SerializeField] private GameObject likeAndDislikeObject;*/
+
 
     private void Start()
     {       
         viewsSystem = FindFirstObjectByType<ViewsSystem>();
-
         if (viewsSystem == null)
         {
             Debug.LogError("Nenhum objeto com ViewsSystem foi encontrado na cena!");
+        }
+        likeAndDislike = FindFirstObjectByType<LikeAndDislike>();
+        if (likeAndDislike == null)
+        {
+            Debug.LogError("Nenhum objeto com LikeAndDislike foi encontrado na cena!");
+        }
+        upgradeManager = FindFirstObjectByType<UpgradeManager>();
+        if (upgradeManager == null)
+        {
+            Debug.LogError("Nenhum objeto com UpgradeManager foi encontrado na cena!");
         }
     }
 
@@ -27,8 +50,13 @@ public class PostButton : MonoBehaviour
 
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
-        avaliationPerButton = true;
-       
+       // avaliationPerButton = true;
+        if(likeAndDislike != null && upgradeManager.AvaliationsOn == true)
+            likeAndDislike.ResetAndStartAvaliation(avaliationCap);
+
+       //if(upgradeManager.AvaliationsOn == true)
+           // likeAndDislikeObject.SetActive(true);
+
         gameObject.SetActive(false);
     }
 }

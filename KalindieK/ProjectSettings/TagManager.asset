@@ -7,6 +7,8 @@ TagManager:
   - ViewsTxt
   - Avaliations
   - ComentsBnt
+  - DislikeTxt
+  - LikeTxt
   layers:
   - Default
   - TransparentFX

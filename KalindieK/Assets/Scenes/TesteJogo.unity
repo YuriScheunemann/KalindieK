@@ -11327,7 +11327,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &970968590
 RectTransform:
   m_ObjectHideFlags: 0
@@ -18222,13 +18222,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
-  dislikesText: {fileID: 0}
-  likesText: {fileID: 0}
-  Likes: 0
-  LikesCap: 0
-  Dislikes: 0
-  DislikesCap: 0
-  postButton: {fileID: 0}
+  likes: 0
+  likesCap: 0
+  dislikes: 0
+  dislikesCap: 0
+  initialDislikesCap: 40
+  postButton: {fileID: 215305146783560642}
 --- !u!1 &1888316831
 GameObject:
   m_ObjectHideFlags: 0
@@ -19838,7 +19837,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2090075439
 RectTransform:
   m_ObjectHideFlags: 0

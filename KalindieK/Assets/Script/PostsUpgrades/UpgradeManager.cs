@@ -5,6 +5,7 @@ public class UpgradeManager : MonoBehaviour
 {
     [SerializeField] private PostsMoneyScriptableObjects Configuration;   
     public static UpgradeManager Instance;
+    //private UpgradesActivation upgradesActivation;
     [SerializeField] private GameObject postsPrefab;
     [Header("Upgrade AbaComentários")]   
     public float upgradeCostAbaComentarios;
@@ -62,6 +63,7 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend();            
             AvaliationsOn = true;
+            //upgradesActivation.AvaliationActivation();  
             /*GameObject postInstance = Instantiate(postsPrefab);
             Transform avaliations = postInstance.transform.Find("Avaliations");
             avaliations.gameObject.SetActive(true);

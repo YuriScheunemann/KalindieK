@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 4693922118856331400}
   m_Layer: 5
   m_Name: Disliketxt
-  m_TagString: Untagged
+  m_TagString: DislikeTxt
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -789,7 +789,7 @@ GameObject:
   - component: {fileID: 7018709541361711102}
   m_Layer: 5
   m_Name: Liketxt
-  m_TagString: Untagged
+  m_TagString: LikeTxt
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1062,7 +1062,7 @@ GameObject:
   - component: {fileID: 6673600056264821741}
   m_Layer: 5
   m_Name: Dislike
-  m_TagString: Untagged
+  m_TagString: DislikeTxt
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -1296,10 +1296,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Money
   Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
-  moneyWinPerButton: 0
   viewsPerButton: 0
-  avaliationPerButton: 0
+  moneyWinPerButton: 0
   viewsCap: 50
+  avaliationCap: 20
 --- !u!1 &8132465590426963787
 GameObject:
   m_ObjectHideFlags: 0
@@ -1313,7 +1313,7 @@ GameObject:
   - component: {fileID: 2458961487899521511}
   m_Layer: 5
   m_Name: Like
-  m_TagString: Untagged
+  m_TagString: LikeTxt
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

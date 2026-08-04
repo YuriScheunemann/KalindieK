@@ -3,18 +3,20 @@ using UnityEngine;
 using System.Collections;
 public class LikeAndDislike : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI dislikesTxt;
-    [SerializeField] private TextMeshProUGUI likesTxt;
+    [Header("Like")]
+    private TextMeshProUGUI likesTxt;
     public float likes;
     public float likesCap;
+    private float likePertick = 1;
+
+    [Header("Dislike")]
+    private TextMeshProUGUI dislikesTxt;   
     public float dislikes;
     public float dislikesCap;
-    private float dislikePertick = 1;
-    private float likePertick = 1;
-    public PostButton postButton;
-
+    private float dislikePertick = 1;   
     public float initialDislikesCap = 40f;
 
+    public PostButton postButton;
     public void ResetAndStartAvaliation(float novoCap)
     {
         GameObject dislikeTxtObject = GameObject.FindGameObjectWithTag("DislikeTxt");
@@ -56,17 +58,24 @@ public class LikeAndDislike : MonoBehaviour
     IEnumerator AvaliationNumbersPerSecondRoutine()
     {
         while (dislikes < dislikesCap)
-        {
-            //dislikes += dislikePertick;
+        {           
             dislikePertick = dislikesCap / 10f;
 
             dislikes = Mathf.MoveTowards(dislikes, dislikesCap, dislikePertick * Time.deltaTime);
 
             if (dislikes > dislikesCap) dislikes = dislikesCap;
 
-            UpdateUi();
-            yield return null;
-            // yield return new WaitForSeconds(viewPerSecond);
+            UpdateUi(); 
+            yield return null;           
+        }
+
+        while (likes < likesCap)
+        {          
+            likePertick = likesCap / 10f;
+            likes = Mathf.MoveTowards(likes, likesCap, likePertick * Time.deltaTime);
+            if (likes > likesCap) likes = likesCap;
+            UpdateUi(); 
+            yield return null;           
         }
     }
 
