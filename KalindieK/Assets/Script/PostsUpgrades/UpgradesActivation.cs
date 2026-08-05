@@ -3,13 +3,8 @@ using UnityEngine;
 public class UpgradesActivation : MonoBehaviour
 {
     [SerializeField] private GameObject comment;
-    [SerializeField] private GameObject avaliations;
-
-    // Update is called once per frame
-    private void Start()
-    {
-        
-    }
+    [SerializeField] private GameObject avaliations;   
+  
     void Update()
     {
         if (UpgradeManager.Instance.AbaComentsOn == true)

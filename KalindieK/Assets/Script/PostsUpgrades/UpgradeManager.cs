@@ -1,14 +1,19 @@
+using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
 
+[System.Serializable]
 public class Bought
 {
-    private bool _AbaComentsOn;
-    public Bought(bool AbaComentsOn)
+    private bool _abaComentsOn;
+    private bool _avaliationsOn;
+    public Bought(bool AbaComentsOn, bool AvaliationsOn)
     {
-        _AbaComentsOn = AbaComentsOn;
+        _abaComentsOn = AbaComentsOn;
+        _avaliationsOn = AvaliationsOn;
     }
-    public bool AbaComentsOn { get => _AbaComentsOn; }
+    public bool AbaComentsOn { get => _abaComentsOn; }
+    public bool AvaliationsOn { get => _avaliationsOn; }
 }
 public class UpgradeManager : MonoBehaviour
 {
@@ -34,11 +39,19 @@ public class UpgradeManager : MonoBehaviour
     public bool AbaPatrociniosOn = false;
     public bool AvaliationsOn = false;
 
+    [Header("SaveEvents")]
+    public UnityEvent OnSaveGame;
+    public UnityEvent OnLoadGame;
+
     void Awake()
     {
         Instance = this;
     }
-
+    void Start()
+    {
+        GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
+        GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
+    }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
         if (spendBtn.CanSpend())
@@ -77,5 +90,21 @@ public class UpgradeManager : MonoBehaviour
         Configuration.moneyAtualizated -= upgradeCostBlur;
         upgradeLevelBlur++;
         print($"Upgrade de Blur aumentado para o nível {upgradeLevelBlur}");
+    }
+
+    private void SaveGameUpgrades()
+    {
+        Bought bought = new Bought(AbaComentsOn, AvaliationsOn);
+        string json = JsonUtility.ToJson(bought);
+        string path = Application.persistentDataPath + "/upgrades.json";
+        File.WriteAllText(path, json);
+    }
+
+    private void LoadGameUpgrades()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        Bought bought = JsonUtility.FromJson<Bought>(json);
+        AbaComentsOn = bought.AbaComentsOn;
+        AvaliationsOn = bought.AvaliationsOn;
     }
 }

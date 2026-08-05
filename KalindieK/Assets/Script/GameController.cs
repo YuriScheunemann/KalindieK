@@ -39,8 +39,9 @@ public class GameController : MonoBehaviour
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
     public UnityEvent OnSaveGame;
-    public UnityEvent OnLoadGame;
+    public UnityEvent OnLoadGame;  
 
+    [Header("Booleans")]
     bool eventInvoked = true;
 
     void Awake()
@@ -52,6 +53,8 @@ public class GameController : MonoBehaviour
     private void Start()
     {
         UpdateUI();
+        OnSaveGame.AddListener(SaveMoney);
+        OnLoadGame.AddListener(LoadMoney);
     }
     public void StartUpdating(PostsMoneyScriptableObjects config, float moneyWinPerButton)
     {
