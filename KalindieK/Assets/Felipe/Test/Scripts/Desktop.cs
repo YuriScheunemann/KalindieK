@@ -4,39 +4,47 @@ using System.Collections;
 public class Desktop : MonoBehaviour, IFlicked
 {
     [Header("Desktop")]
-    public GameObject DesktopObject;
+    [SerializeField] private GameObject desktopObject;
 
     [Header("Light Flicker")]
-    public Light targetLight;
-    public float minIntensity = 0.2f;
-    public float maxIntensity = 1.5f;
-    public float flickSpeed = 0.05f;
+    [SerializeField] private Light targetLight;
+    [SerializeField] private float minIntensity = 0.2f;
+    [SerializeField] private float maxIntensity = 1.5f;
+    [SerializeField] private float flickSpeed = 0.05f;
 
-    public InteractPC interactPC;
+    [Header("Camera")]
+    [SerializeField] private Camera cameraPC;
+    [SerializeField] private Camera cinemachine2;
 
-    private bool isActive = false;
+    private bool isActive;
     private Coroutine flickCoroutine;
 
-
-    private Camera cam;
-    void Start()
+    private void Start()
     {
-        DesktopObject.SetActive(false);
+        desktopObject.SetActive(false);
     }
-   
 
     public void ToggleComputador()
     {
         isActive = !isActive;
-        DesktopObject.SetActive(isActive);
+
+        desktopObject.SetActive(isActive);
 
         if (isActive)
-            Flicked();
-        
-        else
-          UnFlicked();
-    }
+        {
+            cinemachine2.gameObject.SetActive(false);
+            cameraPC.gameObject.SetActive(true);
 
+            Flicked();
+        }
+        else
+        {
+            cameraPC.gameObject.SetActive(false);
+            cinemachine2.gameObject.SetActive(true);
+
+            UnFlicked();
+        }
+    }
     public void Flicked()
     {
         if (flickCoroutine == null)
@@ -49,8 +57,9 @@ public class Desktop : MonoBehaviour, IFlicked
         {
             StopCoroutine(flickCoroutine);
             flickCoroutine = null;
-            targetLight.intensity = maxIntensity;
         }
+
+        targetLight.intensity = maxIntensity;
     }
 
     IEnumerator FlickRoutine()

@@ -1,38 +1,41 @@
 using UnityEngine;
 using Unity.Cinemachine;
-using UnityEngine.EventSystems;
 
 public class AlternarCamera : MonoBehaviour
 {
-    public CinemachineCamera camera1;
-    public CinemachineCamera camera2;
+    [Header("Câmeras")]
+    [SerializeField] private CinemachineCamera cameraMenu;
+    [SerializeField] private CinemachineCamera cameraPC;
 
     [Header("Desktop")]
-    public Desktop desktop;  
+    [SerializeField] private Desktop desktop;
 
-    private bool jaFoi = false;
+    private bool noPC = false;
 
     void Update()
     {
         if (Input.GetMouseButtonDown(0))
         {
-
-            if (!jaFoi)
-            {
-                AtivarTudo();
-            }
+            Alternar();
         }
     }
 
-    void AtivarTudo()
+    public void Alternar()
     {
-        camera1.Priority = 5;
-        camera2.Priority = 10;
+        noPC = !noPC;
 
-        if (desktop != null)
+        if (noPC)
         {
-            desktop.ToggleComputador();
+            cameraMenu.Priority = 5;
+            cameraPC.Priority = 10;
+        }
+        else
+        {
+            cameraMenu.Priority = 10;
+            cameraPC.Priority = 5;
         }
 
+        if (desktop != null)
+            desktop.ToggleComputador();
     }
 }

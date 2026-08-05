@@ -2,21 +2,21 @@ using UnityEngine;
 
 public class InteractPC : MonoBehaviour
 {
-        void Update()
+    [SerializeField] private Camera interactCamera;
+    [SerializeField] private float rayDistance = 100f;
+
+    private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (!Input.GetMouseButtonDown(0))
+            return;
+
+        Ray ray = interactCamera.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit, rayDistance))
         {
-            Ray ray = Camera.main.ScreenPointToRay(Input.mousePosition);
-            RaycastHit hit;
-
-            if (Physics.Raycast(ray, out hit))
+            if (hit.collider.TryGetComponent(out Desktop desktop))
             {
-                Desktop desktop = hit.transform.GetComponent<Desktop>();
-
-                if (desktop != null)
-                {
-                    desktop.ToggleComputador();
-                }
+                desktop.ToggleComputador();
             }
         }
     }
