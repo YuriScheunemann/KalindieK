@@ -7899,6 +7899,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3482022892952239212, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
       insertIndex: -1
       addedObject: {fileID: 587271056}
+    - targetCorrespondingSourceObject: {fileID: 3482022892952239212, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 587271060}
   m_SourcePrefab: {fileID: 100100000, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
 --- !u!1 &587271055 stripped
 GameObject:
@@ -7922,6 +7925,19 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7986338006953521811, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
   m_PrefabInstance: {fileID: 587271054}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &587271060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 587271055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9647ec2f1db4a404bab6fb3bdc66f55b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveSystem
+  _canSaving: 1
 --- !u!1 &592533278
 GameObject:
   m_ObjectHideFlags: 0

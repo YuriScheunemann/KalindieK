@@ -1,11 +1,19 @@
 using UnityEngine;
 using UnityEngine.Events;
 
+public class Bought
+{
+    private bool _AbaComentsOn;
+    public Bought(bool AbaComentsOn)
+    {
+        _AbaComentsOn = AbaComentsOn;
+    }
+    public bool AbaComentsOn { get => _AbaComentsOn; }
+}
 public class UpgradeManager : MonoBehaviour
 {
     [SerializeField] private PostsMoneyScriptableObjects Configuration;   
-    public static UpgradeManager Instance;
-    //private UpgradesActivation upgradesActivation;
+    public static UpgradeManager Instance;  
     [SerializeField] private GameObject postsPrefab;
     [Header("Upgrade AbaComentários")]   
     public float upgradeCostAbaComentarios;
@@ -37,21 +45,7 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend();
 
-            //UpgradesOfPrefab.upgrades
-            AbaComentsOn = true;
-            /*GameObject commentsInstance = Instantiate(postsPrefab);
-
-            // Procura o componente no prefab inteiro
-            Comments comments = commentsInstance.GetComponentInChildren<Comments>(true);
-
-            if (comments != null)
-            {
-                comments.gameObject.SetActive(true);
-
-                AbaComentsOn = true;
-
-                Debug.Log("Painel encontrado!");
-            }*/
+            AbaComentsOn = true;            
         }
     }
 
@@ -62,12 +56,7 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();            
-            AvaliationsOn = true;
-            //upgradesActivation.AvaliationActivation();  
-            /*GameObject postInstance = Instantiate(postsPrefab);
-            Transform avaliations = postInstance.transform.Find("Avaliations");
-            avaliations.gameObject.SetActive(true);
-            AvaliationsOn = true;*/
+            AvaliationsOn = true;         
         }
     }
 
@@ -77,9 +66,7 @@ public class UpgradeManager : MonoBehaviour
             return;
         if (spendBtn.CanSpend())
         {
-            spendBtn.ConfirmSpend();
-           /* onUpgradeAbaPatrocinios.Invoke();
-            AbaPatrociniosOn = true;*/
+            spendBtn.ConfirmSpend();          
         }
     }
 
