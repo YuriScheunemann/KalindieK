@@ -1,8 +1,24 @@
-using System.Collections;
+using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Events;
-using UnityEngine.UIElements;
+
+[System.Serializable]
+public class Money
+{
+    private float _moneyAtualizated;
+    private float _moneyInBank;
+    private float _moneyWinPerButtonMax;
+    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax)
+    {
+        _moneyAtualizated = moneyAtualizated;
+        _moneyInBank = moneyInBank;
+        _moneyWinPerButtonMax = moneyWinPerButtonMax;
+    }
+    public float MoneyAtualizated { get => _moneyAtualizated; }
+    public float MoneyInBank { get => _moneyInBank; }
+    public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
+}
 public class GameController : MonoBehaviour
 {
     public static GameController Instance;
@@ -16,19 +32,16 @@ public class GameController : MonoBehaviour
 
     [Header("Money Config")]
     public bool isUpdating = false;
-    [SerializeField] private float moneyWinPerButton;
-    [SerializeField] private float moneyWinPerButtonMax;
-    private float lastMoneyAtualizated = 1;
+
+    [SerializeField] private float _moneyWinPerButtonMax;
     public float moneySpendPerButton;
-    [SerializeField] private float maxMoneyWin;
-    //[SerializeField] private float timeToMax = 10f;
 
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
-    bool eventInvoked = true;
+    public UnityEvent OnSaveGame;
+    public UnityEvent OnLoadGame;
 
-    [Header("Cronometro")]
-    private float cronometro;
+    bool eventInvoked = true;
 
     void Awake()
     {
@@ -37,7 +50,7 @@ public class GameController : MonoBehaviour
     }
 
     private void Start()
-    { 
+    {
         UpdateUI();
     }
     public void StartUpdating(PostsMoneyScriptableObjects config, float moneyWinPerButton)
@@ -45,12 +58,10 @@ public class GameController : MonoBehaviour
         if (config == null) return;
 
         activeConfig = config;
-        
-        moneyWinPerButtonMax += moneyWinPerButton;
 
-        //maxMoneyWin += moneyWinPerButton;
+        _moneyWinPerButtonMax += moneyWinPerButton;
 
-        isUpdating = true;               
+        isUpdating = true;
 
         UpdateUI();
     }
@@ -58,37 +69,17 @@ public class GameController : MonoBehaviour
     void Update()
     {
         if (!isUpdating || activeConfig == null)
-            return;               
+            return;
 
-        if (activeConfig.moneyAtualizated < moneyWinPerButtonMax) //&& isUpdating)
+        if (activeConfig.moneyAtualizated < _moneyWinPerButtonMax)
         {
-            float velocityInThisFrame = moneyWinPerButtonMax / 10f;
-            // float previousValue = activeConfig.moneyAtualizated;
-            // activeConfig.moneyAtualizated = activeConfig.moneyInBank;
-            activeConfig.moneyAtualizated += 1.25f * Time.deltaTime ;           
+            float velocityInThisFrame = _moneyWinPerButtonMax / 10f;
+            activeConfig.moneyAtualizated += 1.25f * Time.deltaTime;
             UpdateUI();
-            //activeConfig.moneyAtualizated = Mathf.MoveTowards(activeConfig.moneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);
-            //activeConfig.moneyAtualizated += cronometro;
-            /*if (activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
-            {
-                //StartCoroutine(MoneyInBank());
-                //cronometro = 0f;
-            }*/
-
-            // activeConfig.moneyAtualizated = 0;
-            //float delta = activeConfig.moneyAtualizated - previousValue;
-            //if(activeConfig.moneyAtualizated <= moneyWinPerButtonMax)
-            // activeConfig.moneyInBank = Mathf.MoveTowards(lastMoneyAtualizated, moneyWinPerButtonMax, velocityInThisFrame * Time.deltaTime);//+= delta; 
-
-           /* print("Money Atualizated: " + activeConfig.moneyAtualizated);
-            print("Money In Bank: " + activeConfig.moneyInBank);*/
-                      
-        }       
+        }
         else
         {
-            isUpdating = false;            
-            //activeConfig.moneyAtualizated = 0;
-            //timeToMax = 10f;            
+            isUpdating = false;
             PostAddictionInScroller.Instance.AddPostInScroller();
             if (eventInvoked)
             {
@@ -96,22 +87,8 @@ public class GameController : MonoBehaviour
                 eventInvoked = false;
             }
         }
-        //print(timeToMax);
     }
 
-   /* IEnumerator MoneyInBank()
-    { 
-        while (isUpdating)
-        {
-            yield return new WaitForSeconds(1f);
-            activeConfig.moneyInBank += 1.25f;
-            print(activeConfig.moneyInBank);
-           /* if (activeConfig.moneyInBank > maxMoneyWin)
-                activeConfig.moneyInBank = maxMoneyWin;/
-            UpdateUI();
-            //yield return null;
-        }
-    }*/
 
     public void UpdateUI()
     {
@@ -119,18 +96,38 @@ public class GameController : MonoBehaviour
         {
             moneyValuetxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
             moneyShoptxt.text = activeConfig.moneyAtualizated.ToString("F2") + "$";
-           /* moneyValuetxt.text = cronometro.ToString("F2") + "$";
-            moneyShoptxt.text = cronometro.ToString("F2") + "$";*/
         }
     }
 
     public void SpendMoney()
     {
-        if(activeConfig.moneyAtualizated < moneySpendPerButton)
+        if (activeConfig.moneyAtualizated < moneySpendPerButton)
             return;
         activeConfig.moneyAtualizated -= moneySpendPerButton;
-        moneyWinPerButtonMax -= moneySpendPerButton;
+        _moneyWinPerButtonMax -= moneySpendPerButton;
+        UpdateUI();
+    }
+
+    private void SaveMoney()
+    {
+        if (activeConfig == null)
+            return;
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax);
+        string json = JsonUtility.ToJson(money);
+        string path = Application.persistentDataPath + "/money.json";
+        File.WriteAllText(path, json);
+    }
+
+    private void LoadMoney()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/money.json");
+        Money money = JsonUtility.FromJson<Money>(json);
+        if (activeConfig != null)
+        {
+            activeConfig.moneyAtualizated = money.MoneyAtualizated;
+            activeConfig.moneyInBank = money.MoneyInBank;
+            _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
+        }
         UpdateUI();
     }
 }
-

@@ -1,5 +1,3 @@
-using Unity.VisualScripting;
-using UnityEditor.SceneManagement;
 using UnityEngine;
 
 public class PostButton : MonoBehaviour
@@ -13,8 +11,7 @@ public class PostButton : MonoBehaviour
     private LikeAndDislike likeAndDislike;
 
     [Header("Booleans")]
-    public bool viewsPerButton = false;
-    //public bool avaliationPerButton = false;
+    public bool viewsPerButton = false;   
 
     [Header("Values")]
     [SerializeField] private float moneyWinPerButton;
@@ -51,27 +48,16 @@ public class PostButton : MonoBehaviour
 
     public void OnButtonDown()
     {
-        /*Likes.AddRange(Like);
-        Dislikes.AddRange(Dislike);*/
         moneyWinPerButton = 12.5f;
         print("Money win per button: " + moneyWinPerButton);
         GameController.Instance.StartUpdating(Configuration, moneyWinPerButton);       
 
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
-       // avaliationPerButton = true;
-       /*if(upgradeManager.AvaliationsOn == false)
-       {
-            indexDislike++;
-            indexLike++;
-       }*/
+       
         if (likeAndDislike != null && upgradeManager.AvaliationsOn == true)
             likeAndDislike.ResetAndStartAvaliation(avaliationCap);
         
-       
-        //if(upgradeManager.AvaliationsOn == true)
-        // likeAndDislikeObject.SetActive(true);
-
         gameObject.SetActive(false);
     }
 }
