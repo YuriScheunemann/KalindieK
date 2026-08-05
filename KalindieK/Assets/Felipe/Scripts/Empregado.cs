@@ -1,13 +1,15 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using System.Xml.Schema;
 
 public class Empregado : MonoBehaviour
 {
+
     bool virusTrigged = false;
      [Header("Empregados")]
     public int totalEmployees = 0;
-    public int busyEmployees = 0;
+    public  int busyEmployees = 0;
 
     [Header("Preço")]
     public float employeePrice = 100;
@@ -21,8 +23,7 @@ public class Empregado : MonoBehaviour
     [Header("Feedback")]
     public TextMeshProUGUI feedbackText;
     public float feedbackDuration = 2f;
-
-    void Start()
+        void Start()
     {
         UpdateUI();
 
