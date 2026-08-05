@@ -24,8 +24,8 @@ public class LikeAndDislike : MonoBehaviour
     public PostButton postButton;
     public void ResetAndStartAvaliation(float novoCap)
     {
-        //GameObject dislikeTxtObject = GameObject.FindGameObjectWithTag("DislikeTxt");
-        GameObject dislikeTxtObject = GameObjectWithTag("DislikeTxt");
+        GameObject dislikeTxtObject = GameObject.FindGameObjectWithTag("DislikeTxt");
+        
         if (dislikeTxtObject != null)
         {
             dislikesTxt = dislikeTxtObject.GetComponent<TextMeshProUGUI>();
@@ -61,12 +61,7 @@ public class LikeAndDislike : MonoBehaviour
         print("Dislikes resetados e coroutine iniciada!");
         initialDislikesCap = 0;
     }
-
-    private GameObject GameObjectWithTag(string v)
-    {
-        throw new NotImplementedException();
-    }
-
+       
     /* IEnumerator AvaliationNumbersPerSecondRoutine()
      {
          while (dislikes < dislikesCap)

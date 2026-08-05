@@ -18,10 +18,10 @@ public class Save
 
 public class SaveSystem : MonoBehaviour
 {
-    [SerializeField] private bool _canSaving = true;
+    [SerializeField] private bool _canSave = true;
     void Update()
     {
-        if (_canSaving)
+        if (_canSave)
         {
             StartCoroutine(SaveGameRoutine());
         }
@@ -49,9 +49,9 @@ public class SaveSystem : MonoBehaviour
 
     IEnumerator SaveGameRoutine()
     {
-        _canSaving = false;
+        _canSave = false;
         SaveGame();
         yield return new WaitForSeconds (10f);
-        _canSaving = true;
+        _canSave = true;
     }
 }
