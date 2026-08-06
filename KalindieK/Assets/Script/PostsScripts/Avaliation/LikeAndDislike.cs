@@ -2,6 +2,23 @@ using TMPro;
 using UnityEngine;
 using System.Collections;
 using System;
+using UnityEngine.Events;
+using JetBrains.Annotations;
+using System.Collections.Generic;
+using Unity.VisualScripting.Dependencies.Sqlite;
+
+/*public class Publish
+{
+    private TMP_Text _likes;
+    private TMP_Text _dislikes;
+    public Publish(TMP_Text likes, TMP_Text dislikes)
+    {
+        _likes = likes;
+        _dislikes = dislikes;
+    }
+    public TMP_Text Likes { get => _likes; }
+    public TMP_Text Dislikes { get => _dislikes; }
+}*/
 public class LikeAndDislike : MonoBehaviour
 {
     [Header("Like")]
@@ -10,7 +27,7 @@ public class LikeAndDislike : MonoBehaviour
     public float likesCap;
     private float likePertick = 1;
     [Header("LikeIndex")]
-    private GameObject[] likesIndex;
+    public List<TMP_Text> likesIndexList = new List<TMP_Text>();
 
     [Header("Dislike")]
     private TextMeshProUGUI dislikesTxt;   
@@ -18,38 +35,57 @@ public class LikeAndDislike : MonoBehaviour
     public float dislikesCap;
     private float dislikePertick = 1;   
     public float initialDislikesCap = 40f;
-    [Header("DislikeIndex")]
-    private GameObject[] dislikesIndex;
+    [Header("DislikeIndex")]    
+    public List<TMP_Text> dislikesIndexList = new List<TMP_Text>();
 
+    [Header("UnityEvents")]
+    
     public PostButton postButton;
+    //public UnityEvent<Publish>OnPublish;
+    //public UnityEvent<Classe pura> Evento;
     public void ResetAndStartAvaliation(float novoCap)
     {
-        GameObject dislikeTxtObject = GameObject.FindGameObjectWithTag("DislikeTxt");
-        
-        if (dislikeTxtObject != null)
+        if (likesIndexList.Count == 0)
+            return;
+        if (likesIndexList.Count > 0 )
         {
-            dislikesTxt = dislikeTxtObject.GetComponent<TextMeshProUGUI>();
-            dislikeTxtObject.tag = "Untagged";
+            for (int i = 0; i < likesIndexList.Count; i++)
+            {
+                TMP_Text likeText = likesIndexList[i];
+                if (likeText != null && i != likesIndexList.Count)
+                {
+                    likeText.text = $"Likes: {likes.ToString("F0" + ((20 * i) - 5))}";
+                }
+            }
         }
-        else        
-            dislikesTxt = GetComponentInChildren<TextMeshProUGUI>();
-        
-        if (dislikesTxt == null)        
-            Debug.LogError("TextMeshProUGUI dislike não encontrado!");
-        
+        /* Publish publish = new Publish(likesTxt, dislikesTxt);
+         OnPublish.Invoke(publish);*/
+        //GameObject dislikeTxtObject = GameObject.FindGameObjectWithTag("DislikeTxt");
 
-        GameObject likeTxtObject = GameObject.FindGameObjectWithTag("LikeTxt"); 
-        if (likeTxtObject != null) 
-        {
-            likesTxt = likeTxtObject.GetComponent<TextMeshProUGUI>();
-            likeTxtObject.tag = "Untagged";
-        }
-        else        
-            likesTxt = GetComponentInChildren<TextMeshProUGUI>();
-        
-        if (likeTxtObject == null)        
-            Debug.LogError("TextMeshProUGUI like não encontrado!");
-        
+        /* if (dislikeTxtObject != null)
+         {
+             dislikesTxt = dislikeTxtObject.GetComponent<TextMeshProUGUI>();
+             dislikeTxtObject.tag = "Untagged";
+         }
+         else        
+             dislikesTxt = GetComponentInChildren<TextMeshProUGUI>();
+
+         if (dislikesTxt == null)        
+             Debug.LogError("TextMeshProUGUI dislike não encontrado!");
+
+
+         //GameObject likeTxtObject = GameObject.FindGameObjectWithTag("LikeTxt"); 
+         if (likeTxtObject != null) 
+         {
+             likesTxt = likeTxtObject.GetComponent<TextMeshProUGUI>();
+             likeTxtObject.tag = "Untagged";
+         }
+         else        
+             likesTxt = GetComponentInChildren<TextMeshProUGUI>();
+
+         if (likeTxtObject == null)        
+             Debug.LogError("TextMeshProUGUI like não encontrado!");*/
+
         dislikesCap += novoCap + initialDislikesCap;
         dislikes = 0;
         likesCap += novoCap + initialDislikesCap;

@@ -18,14 +18,7 @@ public class PostButton : MonoBehaviour
     [SerializeField] private float viewsCap = 50f;
     [SerializeField] private float avaliationCap = 20f;
 
-    private GameObject[] Likes;
-    private GameObject[] Dislikes;
-    /*[Header("IndexBeforeAvaliationUpgrade")]
-    private float[] LikesValues;
-    [SerializeField] private int indexLike;
-    private float[] DislikesValues;
-    [SerializeField] private int indexDislike;*/
-
+  
     [Header("GameObjects")]
     [SerializeField] private GameObject Like;
     [SerializeField] private GameObject Dislike;

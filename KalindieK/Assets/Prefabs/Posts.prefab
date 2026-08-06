@@ -1300,6 +1300,8 @@ MonoBehaviour:
   moneyWinPerButton: 0
   viewsCap: 50
   avaliationCap: 20
+  Like: {fileID: 0}
+  Dislike: {fileID: 0}
 --- !u!1 &8132465590426963787
 GameObject:
   m_ObjectHideFlags: 0
