@@ -160,4 +160,28 @@ public class GameController : MonoBehaviour
     {
         return locationName;
     }
+    /* private bool _newGame = true;
+    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame)
+    {
+        _moneyAtualizated = moneyAtualizated;
+        _moneyInBank = moneyInBank;
+        _moneyWinPerButtonMax = moneyWinPerButtonMax;
+        _newGame = newGame;
+    }
+    public float MoneyAtualizated { get => _moneyAtualizated; }
+    public float MoneyInBank { get => _moneyInBank; }
+    public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
+    public bool NewGame { get => _newGame; }
+}
+public class GameController : MonoBehaviour
+{
+
+
+@@ -115,7 +118,7 @@ public class GameController : MonoBehaviour
+    {
+        if (activeConfig == null)
+            return;
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame);
+    */
 }
