@@ -14,6 +14,14 @@ public class CamRay : MonoBehaviour
 
     public LayerMask InteractableLayer;
 
+    [SerializeField] private AudioSource audioSource;
+    [SerializeField] private AudioClip interactClip;
+
+
+    void Start()
+    {
+        audioSource = GetComponent<AudioSource>();
+    }
     void Update()
     {
         Ray ray = Camera.main.ViewportPointToRay(
@@ -68,16 +76,16 @@ public class CamRay : MonoBehaviour
         // CLICK
         if (Input.GetMouseButtonDown(0))
         {
-            // DIALOGO
             if (currentDialogue != null)
             {
+                audioSource.PlayOneShot(interactClip);
                 currentDialogue.AbrirDialogo();
                 return;
             }
 
-            // TROCAR CENA
             if (currentTrigger != null)
             {
+                audioSource.PlayOneShot(interactClip);
                 SceneManager.LoadScene(currentTrigger.nomeCena);
             }
         }

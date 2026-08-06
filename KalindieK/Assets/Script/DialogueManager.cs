@@ -68,19 +68,28 @@ public class DialogueManager : MonoBehaviour
 
         textoDialogo.text = "";
 
+        int contador = 0;
+
         foreach (char letra in falas[index])
         {
             textoDialogo.text += letra;
 
-            if (somLetra != null)
-                audioSource.PlayOneShot(somLetra);
+            if (char.IsLetterOrDigit(letra))
+            {
+                contador++;
+
+                if (contador == 1 || contador % 3 == 0)
+                {
+                    if (somLetra != null)
+                        audioSource.PlayOneShot(somLetra);
+                }
+            }
 
             yield return new WaitForSeconds(velocidadeTexto);
         }
 
         escrevendo = false;
     }
-
     void ProximaFala()
     {
         index++;
@@ -94,23 +103,25 @@ public class DialogueManager : MonoBehaviour
         MostrarFala();
     }
 
-     void FecharDialogo()
-{
-    painel.SetActive(false);
-
-    if (npcAtual != null)
+    void FecharDialogo()
     {
-        npcAtual.FinalizarDialogo();
+        StopAllCoroutines();
 
-        foreach (GameObject porta in portas)
-        {
-            porta.SetActive(false);
-        }
+        audioSource.Stop();
 
-        foreach(GameObject triggers in TeleportTrigger)
+        escrevendo = false;
+
+        painel.SetActive(false);
+
+        if (npcAtual != null)
         {
-            triggers.SetActive(true);
+            npcAtual.FinalizarDialogo();
+
+            foreach (GameObject porta in portas)
+                porta.SetActive(false);
+
+            foreach (GameObject trigger in TeleportTrigger)
+                trigger.SetActive(true);
         }
     }
-}
 }

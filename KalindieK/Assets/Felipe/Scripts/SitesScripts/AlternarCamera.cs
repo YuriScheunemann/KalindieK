@@ -26,13 +26,13 @@ public class AlternarCamera : MonoBehaviour
 
         if (noPC)
         {
-            cameraMenu.Priority = 5;
-            cameraPC.Priority = 10;
+            cameraMenu.Priority = 50    ;
+            cameraPC.Priority = 100;
         }
         else
         {
-            cameraMenu.Priority = 10;
-            cameraPC.Priority = 5;
+            cameraMenu.Priority = 100;
+            cameraPC.Priority = 50;
         }
 
         if (desktop != null)

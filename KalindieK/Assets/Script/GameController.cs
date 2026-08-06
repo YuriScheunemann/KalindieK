@@ -23,6 +23,19 @@ public class GameController : MonoBehaviour
 {
     public static GameController Instance;
 
+    [Header("  DAY SYSTEM  ")]
+
+    [Range(1, 999)]
+    public int day = 1;
+
+    [Range(0, 23)]
+    public int hour = 8;
+
+    [Range(0, 59)]
+    public int minute = 0;
+
+    public string locationName = "Escritório";
+
     [Header("HUD")]
     [SerializeField] private TMP_Text moneyValuetxt;
     [SerializeField] private TMP_Text moneyShoptxt;
@@ -132,5 +145,19 @@ public class GameController : MonoBehaviour
             _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
         }
         UpdateUI();
+    }
+    public string GetDay()
+    {
+        return $"DIA {day}";
+    }
+
+    public string GetTime()
+    {
+        return $"{hour:00}:{minute:00}";
+    }
+
+    public string GetLocation()
+    {
+        return locationName;
     }
 }

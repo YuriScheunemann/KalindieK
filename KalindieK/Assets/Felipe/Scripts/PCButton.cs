@@ -3,7 +3,6 @@ using UnityEngine;
 public class PCButton : MonoBehaviour
 {
     public Camera cam;
-    public MenuManager menuManager;
 
     [Header("Colliders dos botões")]
     public Collider startCollider;
@@ -28,7 +27,6 @@ public class PCButton : MonoBehaviour
                     Debug.Log("Start clicado");
 
                     podeClicar = false;
-                    menuManager.StartGame();
                 }
 
                 else if (hit.collider == creditsCollider)
@@ -36,7 +34,6 @@ public class PCButton : MonoBehaviour
                     Debug.Log("Credits clicado");
 
                     podeClicar = false;
-                    menuManager.OpenCredits();
                 }
 
                 else if (hit.collider == quitCollider)
@@ -44,7 +41,6 @@ public class PCButton : MonoBehaviour
                     Debug.Log("Quit clicado");
 
                     podeClicar = false;
-                    menuManager.QuitGame();
                 }
             }
         }
