@@ -1,5 +1,6 @@
 using System.IO;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -9,16 +10,20 @@ public class Money
     private float _moneyAtualizated;
     private float _moneyInBank;
     private float _moneyWinPerButtonMax;
-    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax)
+    private bool _newGame = true;
+    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame)
     {
         _moneyAtualizated = moneyAtualizated;
         _moneyInBank = moneyInBank;
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
+        _newGame = newGame;
     }
     public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyInBank { get => _moneyInBank; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
+    public bool NewGame { get => _newGame; }
 }
+
 public class GameController : MonoBehaviour
 {
     public static GameController Instance;
@@ -128,7 +133,7 @@ public class GameController : MonoBehaviour
     {
         if (activeConfig == null)
             return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
@@ -142,7 +147,7 @@ public class GameController : MonoBehaviour
         {
             activeConfig.moneyAtualizated = money.MoneyAtualizated;
             activeConfig.moneyInBank = money.MoneyInBank;
-            _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
+            _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;            
         }
         UpdateUI();
     }
@@ -155,33 +160,10 @@ public class GameController : MonoBehaviour
     {
         return $"{hour:00}:{minute:00}";
     }
-
+    
     public string GetLocation()
     {
         return locationName;
     }
-    /* private bool _newGame = true;
-    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame)
-    {
-        _moneyAtualizated = moneyAtualizated;
-        _moneyInBank = moneyInBank;
-        _moneyWinPerButtonMax = moneyWinPerButtonMax;
-        _newGame = newGame;
-    }
-    public float MoneyAtualizated { get => _moneyAtualizated; }
-    public float MoneyInBank { get => _moneyInBank; }
-    public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
-    public bool NewGame { get => _newGame; }
-}
-public class GameController : MonoBehaviour
-{
-
-
-@@ -115,7 +118,7 @@ public class GameController : MonoBehaviour
-    {
-        if (activeConfig == null)
-            return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax);
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame);
-    */
+   
 }
