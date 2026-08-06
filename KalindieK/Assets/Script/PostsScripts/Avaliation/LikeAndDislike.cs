@@ -24,22 +24,22 @@ public class LikeAndDislike : MonoBehaviour
     [Header("Like")]
     private TextMeshProUGUI likesTxt;
     public float likes;
-    public float likesCap;
+    public float likesCap = 1;
     private float likePertick = 1;
     [Header("LikeIndex")]
-    public List<TMP_Text> likesIndexList = new List<TMP_Text>();
+    public List<TextMeshProUGUI> likesIndexList = new List<TextMeshProUGUI>();
 
     [Header("Dislike")]
-    private TextMeshProUGUI dislikesTxt;   
+    private TextMeshProUGUI dislikesTxt;
     public float dislikes;
     public float dislikesCap;
-    private float dislikePertick = 1;   
-    public float initialDislikesCap = 40f;
-    [Header("DislikeIndex")]    
-    public List<TMP_Text> dislikesIndexList = new List<TMP_Text>();
+    private float dislikePertick = 1;
+    public float initialDislikesCap = -2f;
+    [Header("DislikeIndex")]
+    public List<TextMeshProUGUI> dislikesIndexList = new List<TextMeshProUGUI>();
 
     [Header("UnityEvents")]
-    
+
     public PostButton postButton;
     //public UnityEvent<Publish>OnPublish;
     //public UnityEvent<Classe pura> Evento;
@@ -47,17 +47,27 @@ public class LikeAndDislike : MonoBehaviour
     {
         if (likesIndexList.Count == 0)
             return;
-        if (likesIndexList.Count > 0 )
+
+        for (int i = 0; i < likesIndexList.Count; i++)
         {
-            for (int i = 0; i < likesIndexList.Count; i++)
+            TextMeshProUGUI likeText = likesIndexList[i];
+            if (likeText != null && i != likesIndexList.Count)
             {
-                TMP_Text likeText = likesIndexList[i];
-                if (likeText != null && i != likesIndexList.Count)
-                {
-                    likeText.text = $"Likes: {likes.ToString("F0" + ((20 * i) - 5))}";
-                }
+                likeText.text = $"Likes: {likes.ToString("N0" + ((5 * i)))}";
             }
         }
+        if (likesIndexList.Count == 0)
+            return;
+
+        for (int i = 0; i < dislikesIndexList.Count; i++)
+        {
+            TextMeshProUGUI dislikeText = dislikesIndexList[i];
+            if (dislikeText != null && i != dislikesIndexList.Count)
+            {
+                dislikeText.text = $"Dislikes: {dislikes.ToString("N0" + ((1.5 * i)))}";
+            }
+        }
+
         /* Publish publish = new Publish(likesTxt, dislikesTxt);
          OnPublish.Invoke(publish);*/
         //GameObject dislikeTxtObject = GameObject.FindGameObjectWithTag("DislikeTxt");
@@ -90,14 +100,14 @@ public class LikeAndDislike : MonoBehaviour
         dislikes = 0;
         likesCap += novoCap + initialDislikesCap;
         likes = 0;
-        UpdateUi();       
+        UpdateUi();
 
         StartCoroutine(LikePerSecond());
         StartCoroutine(DislikePerSecond());
         print("Dislikes resetados e coroutine iniciada!");
         initialDislikesCap = 0;
     }
-       
+
     /* IEnumerator AvaliationNumbersPerSecondRoutine()
      {
          while (dislikes < dislikesCap)
@@ -125,23 +135,23 @@ public class LikeAndDislike : MonoBehaviour
     IEnumerator LikePerSecond()
     {
         while (likes < likesCap)
-        {          
+        {
             likePertick = likesCap / 10f;
             likes = Mathf.MoveTowards(likes, likesCap, likePertick * Time.deltaTime);
             if (likes > likesCap) likes = likesCap;
-            UpdateUi(); 
-            yield return null;           
+            UpdateUi();
+            yield return null;
         }
     }
     IEnumerator DislikePerSecond()
     {
         while (dislikes < dislikesCap)
-        {           
+        {
             dislikePertick = dislikesCap / 10f;
             dislikes = Mathf.MoveTowards(dislikes, dislikesCap, dislikePertick * Time.deltaTime);
             if (dislikes > dislikesCap) dislikes = dislikesCap;
-            UpdateUi(); 
-            yield return null;           
+            UpdateUi();
+            yield return null;
         }
     }
 

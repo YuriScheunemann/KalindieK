@@ -3,11 +3,11 @@ using TMPro;
 
 public class LikeIdentification : MonoBehaviour
 {
-    [SerializeField] private TMP_Text likeText;    
+    [SerializeField] private TextMeshProUGUI likeText;    
 
     void Start()
     {
-        LikeAndDislike likeAndDislike = GetComponent<LikeAndDislike>();
+        LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
        
         likeAndDislike.likesIndexList.Add(likeText);
     }

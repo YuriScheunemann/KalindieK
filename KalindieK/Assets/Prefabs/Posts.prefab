@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 6194689958583169666}
   - component: {fileID: 6370139812331258857}
   - component: {fileID: 4693922118856331400}
+  - component: {fileID: 3749738920709350625}
   m_Layer: 5
   m_Name: Disliketxt
   m_TagString: DislikeTxt
@@ -138,6 +139,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &3749738920709350625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2265750736694556765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 265bdcae8aa997d44bc53d272acb0a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DislikeIdentification
+  dislikeText: {fileID: 4693922118856331400}
 --- !u!1 &2560552905097375886
 GameObject:
   m_ObjectHideFlags: 0
@@ -787,6 +801,7 @@ GameObject:
   - component: {fileID: 9005949032206715484}
   - component: {fileID: 3492213655801107734}
   - component: {fileID: 7018709541361711102}
+  - component: {fileID: 6967493891960030992}
   m_Layer: 5
   m_Name: Liketxt
   m_TagString: LikeTxt
@@ -912,6 +927,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &6967493891960030992
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6273734611161453251}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f457447f98d163f45884ab93d4439d0d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LikeIdentification
+  likeText: {fileID: 7018709541361711102}
 --- !u!1 &7239358437294181070
 GameObject:
   m_ObjectHideFlags: 0

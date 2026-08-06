@@ -16,7 +16,7 @@ public class PostButton : MonoBehaviour
     [Header("Values")]
     [SerializeField] private float moneyWinPerButton;
     [SerializeField] private float viewsCap = 50f;
-    [SerializeField] private float avaliationCap = 20f;
+    [SerializeField] private float avaliationCap = 4f;
 
   
     [Header("GameObjects")]
