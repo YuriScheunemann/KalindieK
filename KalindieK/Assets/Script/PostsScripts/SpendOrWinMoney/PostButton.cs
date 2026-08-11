@@ -26,15 +26,15 @@ public class PostButton : MonoBehaviour
 
     private void Start()
     {       
-        viewsSystem = FindFirstObjectByType<ViewsSystem>();
+        viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         if (viewsSystem == null)
              return;
         
-        likeAndDislike = FindFirstObjectByType<LikeAndDislike>();
+        likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
         if (likeAndDislike == null)
              return;
 
-        upgradeManager = FindFirstObjectByType<UpgradeManager>();
+        upgradeManager = GameController.Instance.GetComponent<UpgradeManager>();
         if (upgradeManager == null)
             return;
     }

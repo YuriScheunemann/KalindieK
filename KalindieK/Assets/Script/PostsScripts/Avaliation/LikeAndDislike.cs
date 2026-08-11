@@ -1,24 +1,22 @@
+using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using System.Collections;
-using System;
-using UnityEngine.Events;
-using JetBrains.Annotations;
-using System.Collections.Generic;
-using Unity.VisualScripting.Dependencies.Sqlite;
 
-/*public class Publish
+public class AvaliationValues
 {
-    private TMP_Text _likes;
-    private TMP_Text _dislikes;
-    public Publish(TMP_Text likes, TMP_Text dislikes)
+    private List<TextMeshProUGUI> _likesIndexList = new List<TextMeshProUGUI>();
+    private List<TextMeshProUGUI> _dislikesIndexList = new List<TextMeshProUGUI>();
+    private float _likesCap;
+    private float _dislikesCap;
+    public AvaliationValues(List<TextMeshProUGUI> likesIndexList, List<TextMeshProUGUI> dislikesIndexList)
     {
-        _likes = likes;
-        _dislikes = dislikes;
+        _likesIndexList = likesIndexList;
+        _dislikesIndexList = dislikesIndexList;
     }
-    public TMP_Text Likes { get => _likes; }
-    public TMP_Text Dislikes { get => _dislikes; }
-}*/
+    public List<TextMeshProUGUI> likesList { get => _likesIndexList; }
+    public List<TextMeshProUGUI> dislikesList { get => _dislikesIndexList; }
+}
 public class LikeAndDislike : MonoBehaviour
 {
     [Header("Like")]
@@ -45,7 +43,7 @@ public class LikeAndDislike : MonoBehaviour
     //public UnityEvent<Classe pura> Evento;
     public void ResetAndStartAvaliation(float novoCap)
     {
-        if (likesIndexList.Count == 0)
+       /* if (likesIndexList.Count == 0)
             return;
 
         for (int i = 0; i < likesIndexList.Count; i++)
@@ -67,7 +65,8 @@ public class LikeAndDislike : MonoBehaviour
                 dislikeText.text = $"Dislikes: {dislikes.ToString("N0" + ((1.5 * i)))}";
             }
         }
-
+        */
+       
         /* Publish publish = new Publish(likesTxt, dislikesTxt);
          OnPublish.Invoke(publish);*/
         //GameObject dislikeTxtObject = GameObject.FindGameObjectWithTag("DislikeTxt");
@@ -100,6 +99,8 @@ public class LikeAndDislike : MonoBehaviour
         dislikes = 0;
         likesCap += novoCap + initialDislikesCap;
         likes = 0;
+        likesTxt = likesIndexList[likesIndexList.Count];
+        dislikesTxt = dislikesIndexList[dislikesIndexList.Count];
         UpdateUi();
 
         StartCoroutine(LikePerSecond());
@@ -161,5 +162,15 @@ public class LikeAndDislike : MonoBehaviour
             dislikesTxt.text = $"Dislikes: {dislikes.ToString("F0")}";
         if (likesTxt != null)
             likesTxt.text = $"Likes: {likes.ToString("F0")}";
+    }
+
+    void SaveGameAvaliations()
+    {
+
+    }
+
+    void LoadGameAvaliations()
+    {
+
     }
 }
