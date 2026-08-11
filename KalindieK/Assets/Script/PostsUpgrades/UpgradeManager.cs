@@ -63,20 +63,17 @@ public class UpgradeManager : MonoBehaviour
     }
 
     public void UpgradeAvaliation(SpendMoneyButton spendBtn)
-    {
-        if (Configuration.moneyAtualizated < upgradeCostAvaliation)
-            return;
+    {       
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();            
-            AvaliationsOn = true;         
+            AvaliationsOn = true;  
+            print("Upgrade de Avaliação comprado com sucesso!");
         }
     }
 
     public void UpgradeAbaPatrocinios(SpendMoneyButton spendBtn)
     {
-        if (Configuration.moneyAtualizated < upgradeCostAbaPatrocinios)
-            return;
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();          

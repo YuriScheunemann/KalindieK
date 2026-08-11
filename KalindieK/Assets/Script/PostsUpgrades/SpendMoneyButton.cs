@@ -4,11 +4,8 @@ public class SpendMoneyButton : MonoBehaviour
 {
     [Header("Instances")]    
     [SerializeField] public PostsMoneyScriptableObjects Configuration;
-    public UpgradeManager upgradeManager;
-
-    [Header("Event")]
-    public UnityEvent onButtonDown;
-
+    [SerializeField] private UpgradeManager upgradeManager;
+  
     [Header("Values")]
     public float moneySpendPerButton;       
     public int timesPlayerPressedButton;
@@ -39,9 +36,9 @@ public class SpendMoneyButton : MonoBehaviour
             GameController.Instance.moneySpendPerButton = moneySpendPerButton;
             GameController.Instance.SpendMoney();
             timesPlayerPressedButton += 1;
-
+            print("Times player pressed button: " + timesPlayerPressedButton);
             if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton)
-                gameObject.SetActive(false);
+                gameObject.SetActive(false);            
         }
     }
 }
