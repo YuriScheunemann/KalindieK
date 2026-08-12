@@ -38,6 +38,8 @@ public class UpgradeManager : MonoBehaviour
     public bool AbaComentsOn = false;
     public bool AbaPatrociniosOn = false;
     public bool AvaliationsOn = false;
+    public bool commentsOnGet;
+    public bool avaliationsOnGet;
 
     [Header("SaveEvents")]
     public UnityEvent OnSaveGame;
@@ -58,7 +60,8 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend();
 
-            AbaComentsOn = true;            
+            AbaComentsOn = true;
+            commentsOnGet = AbaComentsOn;
         }
     }
 
@@ -67,7 +70,8 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();            
-            AvaliationsOn = true;  
+            AvaliationsOn = true;
+            avaliationsOnGet = AvaliationsOn;
             print("Upgrade de Avaliação comprado com sucesso!");
         }
     }

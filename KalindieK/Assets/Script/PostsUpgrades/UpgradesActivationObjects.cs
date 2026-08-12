@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class UpgradesActivationObjects : MonoBehaviour
@@ -6,18 +7,18 @@ public class UpgradesActivationObjects : MonoBehaviour
     [SerializeField] private GameObject comment;
     [SerializeField] private GameObject avaliationsObject;
     //[SerializeField] private LikeAndDislike avaliationsList;
-    private LikeAndDislike avaliationsList;
-    private bool commentsOn;
-    private bool avaliationsOn;
+    private bool UpgradeBools;
+    bool commentsOn;
+    public bool commentsOnGet;
+    public bool avaliationsOnGet;
     void Start()
     {
-        avaliationsList = GameController.Instance.GetComponent<LikeAndDislike>();
-        commentsOn = GameController.Instance.GetComponent<UpgradeManager>().AbaComentsOn;
-        avaliationsOn = GameController.Instance.GetComponent<UpgradeManager>().AvaliationsOn;
+        UpgradeBools = GetGameController.InstanceGet;
     }
+
     private void OnEnable()
     {        
-        if (commentsOn)
+        if (UpgradeBools)
         {
             comment.SetActive(true);
             print("Aba Comentários ativada");

@@ -61,7 +61,10 @@ public class GameController : MonoBehaviour
 
     [Header("Booleans")]
     bool eventInvoked = true;
-
+    [Header("GetComponents")]
+    public LikeAndDislike avaliationsList;
+    public bool commentsOn;
+    public bool avaliationsOn;
     void Awake()
     {
         if (Instance == null) Instance = this;

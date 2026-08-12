@@ -151,7 +151,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 265bdcae8aa997d44bc53d272acb0a50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DislikeIdentification
-  _dislikeText: {fileID: 0}
+  _dislikeText: {fileID: 4693922118856331400}
 --- !u!1 &2560552905097375886
 GameObject:
   m_ObjectHideFlags: 0
@@ -206,7 +206,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradesActivation
   comment: {fileID: 4075507007267002382}
   avaliationsObject: {fileID: 5902602845014406250}
-  avaliationsList: {fileID: 0}
 --- !u!1 &3290331891005336646
 GameObject:
   m_ObjectHideFlags: 0
@@ -695,7 +694,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UpgradesActivation
   comment: {fileID: 4075507007267002382}
   avaliationsObject: {fileID: 0}
-  avaliationsList: {fileID: 0}
 --- !u!1 &5902602845014406250
 GameObject:
   m_ObjectHideFlags: 0
@@ -956,7 +954,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f457447f98d163f45884ab93d4439d0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LikeIdentification
-  _likeText: {fileID: 0}
+  _likeText: {fileID: 7018709541361711102}
 --- !u!1 &7239358437294181070
 GameObject:
   m_ObjectHideFlags: 0
