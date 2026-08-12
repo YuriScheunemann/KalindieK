@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using Unity.VisualScripting;
@@ -61,14 +62,23 @@ public class GameController : MonoBehaviour
 
     [Header("Booleans")]
     bool eventInvoked = true;
-    [Header("GetComponents")]
-    public LikeAndDislike avaliationsList;
-    public bool commentsOn;
-    public bool avaliationsOn;
+
+    [Header("Scripts")]
+    private LikeAndDislike _likeAndDislike;
+    private UpgradeManager _upgradeManager;
+
+    [Header("GetComponents")]   
+    public LikeAndDislike LikeAndDislike { get => _likeAndDislike;}
+    public UpgradeManager UpgradeManager { get => _upgradeManager;}   
+    
+
     void Awake()
     {
         if (Instance == null) Instance = this;
         else Destroy(gameObject);
+
+        _likeAndDislike = GetComponent<LikeAndDislike>();
+        _upgradeManager = GetComponent<UpgradeManager>();
     }
 
     private void Start()

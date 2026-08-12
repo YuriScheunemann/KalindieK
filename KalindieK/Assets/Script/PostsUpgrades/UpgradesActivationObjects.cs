@@ -9,11 +9,11 @@ public class UpgradesActivationObjects : MonoBehaviour
     //[SerializeField] private LikeAndDislike avaliationsList;
     private bool UpgradeBools;
     bool commentsOn;
-    public bool commentsOnGet;
-    public bool avaliationsOnGet;
+   
     void Start()
     {
-        UpgradeBools = GetGameController.InstanceGet;
+        
+         
     }
 
     private void OnEnable()
@@ -23,31 +23,31 @@ public class UpgradesActivationObjects : MonoBehaviour
             comment.SetActive(true);
             print("Aba Comentários ativada");
         }
-        if (avaliationsOn)
+        if (GameController.Instance.UpgradeManager)
         {
             avaliationsObject.SetActive(true);
             print("Aba Avaliações ativada");
 
-            if (avaliationsList.likesIndexList.Count == 0)
+            if (GameController.Instance.LikeAndDislike.likesIndexList.Count == 0)
                 return;
 
-            for (int i = 0; i < avaliationsList.likesIndexList.Count; i++)
+            for (int i = 0; i < GameController.Instance.LikeAndDislike.likesIndexList.Count; i++)
             {
-                TextMeshProUGUI likeText = avaliationsList.likesIndexList[i];
-                if (likeText != null && i != avaliationsList.likesIndexList.Count)
+                TextMeshProUGUI likeText = GameController.Instance.LikeAndDislike.likesIndexList[i];
+                if (likeText != null && i != GameController.Instance.LikeAndDislike.likesIndexList.Count)
                 {
-                    likeText.text = $"Likes: {avaliationsList.likes.ToString("N0" + ((5 * i)))}";
+                    likeText.text = $"Likes: {GameController.Instance.LikeAndDislike.likes.ToString("N0" + ((5 * i)))}";
                 }
             }
-            if (avaliationsList.dislikesIndexList.Count == 0)
+            if (GameController.Instance.LikeAndDislike.dislikesIndexList.Count == 0)
                 return;
 
-            for (int i = 0; i < avaliationsList.dislikesIndexList.Count; i++)
+            for (int i = 0; i < GameController.Instance.LikeAndDislike.dislikesIndexList.Count; i++)
             {
-                TextMeshProUGUI dislikeText = avaliationsList.dislikesIndexList[i];
-                if (dislikeText != null && i != avaliationsList.dislikesIndexList.Count)
+                TextMeshProUGUI dislikeText = GameController.Instance.LikeAndDislike.dislikesIndexList[i];
+                if (dislikeText != null && i != GameController.Instance.LikeAndDislike.dislikesIndexList.Count)
                 {
-                    dislikeText.text = $"Dislikes: {avaliationsList.dislikes.ToString("N0" + ((1.5 * i)))}";
+                    dislikeText.text = $"Dislikes: {GameController.Instance.LikeAndDislike.dislikes.ToString("N0" + ((1.5 * i)))}";
                 }
             }
         }
