@@ -19386,6 +19386,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2035956862}
   m_CullTransparentMesh: 1
+--- !u!1 &2057646576 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3870941522848039543, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+  m_PrefabInstance: {fileID: 8964227601394585409}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2073269156
 GameObject:
   m_ObjectHideFlags: 0
@@ -21867,6 +21872,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -46.9
       objectReference: {fileID: 0}
+    - target: {fileID: 4693922118856331400, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -21993,10 +22002,26 @@ PrefabInstance:
         fato est\xE1 \xE9 provavelmente a pintura mais bonita que eu j\xE1 vi na
         vida."
       objectReference: {fileID: 0}
+    - target: {fileID: 7018709541361711102, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8952261691820413178, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: avaliationsObject
+      value: 
+      objectReference: {fileID: 2057646576}
+    - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: OnBuyAvaliationArea.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2057646576}
     - target: {fileID: 9191498957288831038, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: -15.7
@@ -22006,8 +22031,8 @@ PrefabInstance:
       value: 15.8
       objectReference: {fileID: 0}
     m_RemovedComponents:
-    - {fileID: 5981337555017211922, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-    - {fileID: 2656268509312853002, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+    - {fileID: 0}
+    - {fileID: 0}
     - {fileID: 39361521430875139, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

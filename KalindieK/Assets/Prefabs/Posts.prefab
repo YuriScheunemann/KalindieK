@@ -71,7 +71,7 @@ MonoBehaviour:
 '
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: -4406428672775297824, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -136,7 +136,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &3749738920709350625
@@ -205,37 +205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradesActivation
   comment: {fileID: 4075507007267002382}
-  avaliationsObject: {fileID: 5902602845014406250}
-  OnBuyCommentArea:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 4075507007267002382}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-  OnBuyAvaliationArea:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5902602845014406250}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
+  avaliationsObject: {fileID: 3870941522848039543}
 --- !u!1 &3290331891005336646
 GameObject:
   m_ObjectHideFlags: 0
@@ -382,12 +352,12 @@ GameObject:
   m_Component:
   - component: {fileID: 4494371166564455489}
   m_Layer: 5
-  m_Name: Avaliation2
+  m_Name: Avaliation
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4494371166564455489
 RectTransform:
   m_ObjectHideFlags: 0
@@ -397,16 +367,16 @@ RectTransform:
   m_GameObject: {fileID: 3870941522848039543}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.61792594, y: 0.61792594, z: 0.61792594}
+  m_LocalScale: {x: 0.26910722, y: 0.26910722, z: 0.26910722}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 3337824320751287070}
   - {fileID: 1513364854248467855}
-  m_Father: {fileID: 2039489859495784031}
+  - {fileID: 3337824320751287070}
+  m_Father: {fileID: 1154646169517415523}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 226.99995, y: 142.00002}
+  m_AnchoredPosition: {x: 194.35866, y: 79.84111}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &4075507007267002382
@@ -662,7 +632,7 @@ RectTransform:
   m_LocalScale: {x: 0.49321324, y: 0.49321324, z: 0.49321324}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 2039489859495784031}
+  - {fileID: 4494371166564455489}
   - {fileID: 7766566807319109511}
   - {fileID: 5612630418520417461}
   m_Father: {fileID: 5107643091531283342}
@@ -717,55 +687,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5009654968501231312}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 22bbe31e4dff5c440a6a4341cd887360, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UpgradesActivation
   comment: {fileID: 4075507007267002382}
   avaliationsObject: {fileID: 0}
-  OnBuyCommentArea:
-    m_PersistentCalls:
-      m_Calls: []
-  OnBuyAvaliationArea:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!1 &5902602845014406250
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2039489859495784031}
-  m_Layer: 5
-  m_Name: Avaliations
-  m_TagString: Avaliations
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &2039489859495784031
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5902602845014406250}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.4355007, y: 0.4355007, z: 0.4355007}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 4494371166564455489}
-  m_Father: {fileID: 1154646169517415523}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 95.5, y: 18}
-  m_SizeDelta: {x: 100, y: 100}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &6161653919293687236
 GameObject:
   m_ObjectHideFlags: 0
@@ -910,7 +838,7 @@ MonoBehaviour:
   m_text: 0
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_sharedMaterial: {fileID: -4406428672775297824, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -975,7 +903,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!114 &6967493891960030992
@@ -1416,7 +1344,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000030517578, y: -0.000015258789}
+  m_AnchoredPosition: {x: 0.00006866455, y: -0.000061035156}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1393529661847051310

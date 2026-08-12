@@ -36,7 +36,7 @@ public class UpgradeManager : MonoBehaviour
 
     [Header("Booleanas")]
     public bool AbaComentsOn = false;
-    public bool AbaPatrociniosOn = false;
+    //public bool AbaPatrociniosOn = false;
     public bool AvaliationsOn = false;
    
 
