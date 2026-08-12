@@ -7778,7 +7778,6 @@ MonoBehaviour:
   upgradeCostAbaPatrocinios: 150
   upgradeCostBlur: 60
   AbaComentsOn: 0
-  AbaPatrociniosOn: 0
   AvaliationsOn: 0
   OnSaveGame:
     m_PersistentCalls:
@@ -21864,6 +21863,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4271798483754602423, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4666925902829780156, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 45.3
@@ -22012,7 +22015,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_Enabled
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: avaliationsObject
@@ -22034,6 +22037,7 @@ PrefabInstance:
     - {fileID: 0}
     - {fileID: 0}
     - {fileID: 39361521430875139, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+    - {fileID: 4271798483754602423, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
