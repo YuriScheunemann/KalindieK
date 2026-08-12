@@ -981,7 +981,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 587271068}
         m_TargetAssemblyTypeName: UpgradeManager, Assembly-CSharp
-        m_MethodName: UpgradeAbaPatrocinios
+        m_MethodName: UpgradeAvaliation
         m_Mode: 2
         m_Arguments:
           m_ObjectArgument: {fileID: 129201296}

@@ -70,7 +70,6 @@ public class GameController : MonoBehaviour
     [Header("GetComponents")]   
     public LikeAndDislike LikeAndDislike { get => _likeAndDislike;}
     public UpgradeManager UpgradeManager { get => _upgradeManager;}   
-    
 
     void Awake()
     {

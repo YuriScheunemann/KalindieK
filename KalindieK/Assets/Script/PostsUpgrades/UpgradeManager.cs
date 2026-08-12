@@ -60,7 +60,7 @@ public class UpgradeManager : MonoBehaviour
             spendBtn.ConfirmSpend();
 
             AbaComentsOn = true;
-           
+            print("Upgrade de Comments comprado com sucesso!");
         }
     }
 
@@ -69,8 +69,7 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend())
         {
             spendBtn.ConfirmSpend();            
-            AvaliationsOn = true;
-           
+            AvaliationsOn = true;           
             print("Upgrade de Avaliação comprado com sucesso!");
         }
     }

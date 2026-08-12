@@ -1,35 +1,31 @@
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class UpgradesActivationObjects : MonoBehaviour
 {
     [SerializeField] private GameObject comment;
     [SerializeField] private GameObject avaliationsObject;
-    //[SerializeField] private LikeAndDislike avaliationsList;
-    private bool UpgradeBools;
-    bool commentsOn;
-   
-    void Start()
-    {
-        
-         
-    }
+    public UnityEvent OnBuyCommentArea;
+    public UnityEvent OnBuyAvaliationArea;
 
     private void OnEnable()
     {        
-        if (UpgradeBools)
+        if (GameController.Instance.UpgradeManager.AbaComentsOn)
         {
-            comment.SetActive(true);
+            OnBuyCommentArea.Invoke();
+            //comment.SetActive(true);
             print("Aba Comentários ativada");
         }
-        if (GameController.Instance.UpgradeManager)
+        if (GameController.Instance.UpgradeManager.AbaPatrociniosOn)
         {
-            avaliationsObject.SetActive(true);
-            print("Aba Avaliações ativada");
+            // avaliationsObject.SetActive(true);
+            OnBuyAvaliationArea.Invoke();
+            print("Aba Patrocínios ativada");
 
             if (GameController.Instance.LikeAndDislike.likesIndexList.Count == 0)
-                return;
+                return; 
 
             for (int i = 0; i < GameController.Instance.LikeAndDislike.likesIndexList.Count; i++)
             {
