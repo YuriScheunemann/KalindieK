@@ -1,16 +1,19 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 
 public class OldAvaliationsAtualizator : MonoBehaviour
 {
     private bool atualizateOldsAvaliations = true;
-    private void OnEnable()
+    private IEnumerator Start()
     {
-        if (atualizateOldsAvaliations == false)
-            return;
-
+        if (!atualizateOldsAvaliations)
+            yield break;
+        print("Atualizando Avaliações Antigas" + atualizateOldsAvaliations);
+        print(GameController.Instance);
+        print(GameController.Instance.LikeAndDislike);
         if (GameController.Instance.LikeAndDislike.likesIndexList.Count == 0)
-            return;       
+            yield break;       
         for (int i = 0; i <= GameController.Instance.LikeAndDislike.likesIndexList.Count; i++)
         {
             TextMeshProUGUI likeText = GameController.Instance.LikeAndDislike.likesIndexList[i];
@@ -19,8 +22,9 @@ public class OldAvaliationsAtualizator : MonoBehaviour
                 likeText.text = $"Likes: {GameController.Instance.LikeAndDislike.likes.ToString("F0" + ((5.5f * i)))}";
             }
         }
+        print("LikesDone");
         if (GameController.Instance.LikeAndDislike.dislikesIndexList.Count == 0)
-            return;
+            yield break;
 
         for (int i = 0; i <= GameController.Instance.LikeAndDislike.dislikesIndexList.Count; i++)
         {
@@ -30,6 +34,7 @@ public class OldAvaliationsAtualizator : MonoBehaviour
                 dislikeText.text = $"Dislikes: {GameController.Instance.LikeAndDislike.dislikes.ToString("F0" + ((1.5 * i)))}";
             }
         }
+        print("DislikesDone");
         atualizateOldsAvaliations = false;
-    }
+    }    
 }
