@@ -2,80 +2,100 @@ using UnityEngine;
 
 public class PCController : MonoBehaviour
 {
-    [Header("Câmeras")]
-    [SerializeField] private Camera gameplayCamera;
-    [SerializeField] private Camera cameraPC;
+    [Header("Câmera usada para clicar")]
+    [SerializeField] private Camera cameraClique;
 
-    [Header("Desktop")]
-    [SerializeField] private GameObject desktopCanvas;
+    [Header("Interface")]
+    [SerializeField] private GameObject canvasDesktop;
 
-    [Header("Luz do Monitor")]
-    [SerializeField] private Light monitorLight;
-    [SerializeField] private float minIntensity = 0.4f;
-    [SerializeField] private float maxIntensity = 1.3f;
-    [SerializeField] private float flickSpeed = 0.05f;
+    [Header("Luz")]
+    [SerializeField] private Light luzPC;
 
-    private bool ligado;
-    private Coroutine flickRoutine;
+    [Header("Distância do clique")]
+    [SerializeField] private float distancia = 100f;
 
-    void Start()
+    private bool ligado = false;
+
+    private void Start()
     {
-        gameplayCamera.enabled = true;
+        if (canvasDesktop != null)
+            canvasDesktop.SetActive(false);
 
-        cameraPC.enabled = false;
-        cameraPC.gameObject.SetActive(false);
+        if (luzPC != null)
+            luzPC.enabled = false;
 
-        desktopCanvas.SetActive(false);
-
-        monitorLight.intensity = maxIntensity;
+        Debug.Log("PCController iniciado");
     }
 
-    private void OnMouseDown()
+    private void Update()
     {
-        Debug.Log("Clique no PC");
+        if (Input.GetMouseButtonDown(0))
+        {
+            VerificarClique();
+        }
+    }
+
+    private void VerificarClique()
+    {
+        if (cameraClique == null)
+        {
+            Debug.LogError("PCController: Camera Clique não foi atribuída!");
+            return;
+        }
+
+        Ray ray = cameraClique.ScreenPointToRay(Input.mousePosition);
+
+        Debug.DrawRay(ray.origin, ray.direction * distancia, Color.red, 2f);
+
+        if (Physics.Raycast(ray, out RaycastHit hit, distancia))
+        {
+            Debug.Log("Clique acertou: " + hit.collider.name);
+
+            PCController pc = hit.collider.GetComponentInParent<PCController>();
+
+            if (pc == this)
+            {
+                LigarPC();
+            }
+        }
     }
 
     public void LigarPC()
     {
+        if (ligado)
+            return;
+
         ligado = true;
 
-        gameplayCamera.enabled = false;
 
-        cameraPC.gameObject.SetActive(true);
-        cameraPC.enabled = true;
+        if (canvasDesktop != null)
+        {
+            canvasDesktop.SetActive(true);
+            Debug.Log("Canvas ativo: " + canvasDesktop.activeSelf);
+        }
+        else
+        {
+            Debug.LogError("Canvas n");
+        }
 
-        desktopCanvas.SetActive(true);
-
-        if (flickRoutine == null)
-            flickRoutine = StartCoroutine(Flick());
+        if (luzPC != null)
+        {
+            luzPC.enabled = true;
+        }
+        else
+        {
+            Debug.LogError("Luz PC não ");
+        }
     }
 
     public void DesligarPC()
     {
         ligado = false;
 
-        gameplayCamera.enabled = true;
+        if (canvasDesktop != null)
+            canvasDesktop.SetActive(false);
 
-        cameraPC.enabled = false;
-        cameraPC.gameObject.SetActive(false);
-
-        desktopCanvas.SetActive(false);
-
-        if (flickRoutine != null)
-        {
-            StopCoroutine(flickRoutine);
-            flickRoutine = null;
-        }
-
-        monitorLight.intensity = maxIntensity;
-    }
-
-    System.Collections.IEnumerator Flick()
-    {
-        while (true)
-        {
-            monitorLight.intensity = Random.Range(minIntensity, maxIntensity);
-            yield return new WaitForSeconds(flickSpeed);
-        }
+        if (luzPC != null)
+            luzPC.enabled = false;
     }
 }

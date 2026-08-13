@@ -73,7 +73,7 @@ public class MenuNavigation : MonoBehaviour
             switch (index)
             {
                 case 0:
-                    SceneManager.LoadScene("Game");
+                    SceneManager.LoadScene("GameBedroom");
                     break;
 
                 case 1:
