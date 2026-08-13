@@ -37,7 +37,7 @@ public class PostButton : MonoBehaviour
     public void OnButtonDown()
     {
         moneyWinPerButton = 12.5f;
-        print("Money win per button: " + moneyWinPerButton);
+        //print("Money win per button: " + moneyWinPerButton);
         GameController.Instance.StartUpdating(Configuration, moneyWinPerButton);       
 
         if (viewsSystem != null)
