@@ -7807,7 +7807,6 @@ MonoBehaviour:
   likesIndexList: []
   dislikes: 0
   dislikesCap: 0
-  initialDislikesCap: 40
   dislikesIndexList: []
   postButton: {fileID: 215305146783560642}
 --- !u!114 &587271068
@@ -9296,7 +9295,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &692765367
 RectTransform:
   m_ObjectHideFlags: 0
@@ -21303,9 +21302,9 @@ RectTransform:
   m_Father: {fileID: 83904040865487113}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -17, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &3446353580792320245
 MonoBehaviour:
@@ -21710,7 +21709,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0.000026733222, y: 0}
-  m_SizeDelta: {x: 10.2475, y: 170}
+  m_SizeDelta: {x: 10.2475, y: 0}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &4808024280667752127
 GameObject:
@@ -21837,7 +21836,7 @@ RectTransform:
   m_Father: {fileID: 7427503966562232894}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -22446,13 +22445,26 @@ GameObject:
   - component: {fileID: 357626073657560615}
   - component: {fileID: 4389844267105138726}
   - component: {fileID: 8605407501844375682}
+  - component: {fileID: 8950075604578928877}
   m_Layer: 5
   m_Name: SitePanelScroller
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
+--- !u!114 &8950075604578928877
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8950075604578928876}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 96b06012c00c4b44788d7179b958acb5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OldAvaliationsAtualizator
 --- !u!1001 &8964227601394585409
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22503,7 +22515,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_AnchorMin.x
@@ -22511,7 +22523,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_SizeDelta.x
@@ -22551,11 +22563,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 184.98575
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -120
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -22618,6 +22630,10 @@ PrefabInstance:
     - target: {fileID: 7018709541361711102, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_hasFontAssetChanged
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7644131958340848712, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_Name
+      value: MoneyButton
       objectReference: {fileID: 0}
     - target: {fileID: 8952261691820413178, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_IsActive

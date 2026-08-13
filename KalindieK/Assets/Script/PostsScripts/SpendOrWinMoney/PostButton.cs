@@ -16,13 +16,8 @@ public class PostButton : MonoBehaviour
     [Header("Values")]
     [SerializeField] private float moneyWinPerButton;
     [SerializeField] private float viewsCap = 50f;
-    [SerializeField] private float avaliationCap = 4f;
-
-  
-    [Header("GameObjects")]
-    [SerializeField] private GameObject Like;
-    [SerializeField] private GameObject Dislike;
-
+    [SerializeField] private float avaliationLikeCap = 5.5f;
+    [SerializeField] private float avaliationDislikeCap = 1.5f;
 
     private void Start()
     {       
@@ -48,8 +43,8 @@ public class PostButton : MonoBehaviour
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
        
-        /*if (likeAndDislike != null && upgradeManager.AvaliationsOn == true)
-            likeAndDislike.ResetAndStartAvaliation(avaliationCap);*/
+        if (likeAndDislike != null && upgradeManager.AvaliationsOn == true)
+            likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);
         
         gameObject.SetActive(false);
     }

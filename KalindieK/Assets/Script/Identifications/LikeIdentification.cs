@@ -25,10 +25,10 @@ public class LikeIdentification : MonoBehaviour
         if (!_isAddedToList)
         {
             LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
-            likeAndDislike.likesIndexList.Add(_likeText);
-            _isAddedToList = true;
+            likeAndDislike.likesIndexList.Add(_likeText);            
             GameController.Instance.OnSaveGame.AddListener(SaveGameLikeIdentification);
             GameController.Instance.OnLoadGame.AddListener(LoadGameLikeIdentification);
+            _isAddedToList = true;
         }
     }
 
