@@ -12,12 +12,13 @@ public class ComputerDialogueManager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI textoPessoa;
     [SerializeField] private TextMeshProUGUI textoJogador;
 
-    [Header("Botões")]
+    [Header("Botão 1")]
     [SerializeField] private Button botaoOpcao1;
-    [SerializeField] private Button botaoOpcao2;
+    [SerializeField] private TextMeshProUGUI textoBotao1;
 
-    [SerializeField] private TextMeshProUGUI textoOpcao1;
-    [SerializeField] private TextMeshProUGUI textoOpcao2;
+    [Header("Botão 2")]
+    [SerializeField] private Button botaoOpcao2;
+    [SerializeField] private TextMeshProUGUI textoBotao2;
 
     [Header("Typewriter")]
     [SerializeField] private float velocidadeTexto = 0.03f;
@@ -28,22 +29,19 @@ public class ComputerDialogueManager : MonoBehaviour
 
     private ComputerDialogueSO dialogoAtual;
 
-    private bool escrevendo;
-    private Coroutine coroutineTexto;
-
     private void Start()
     {
         painelDialogo.SetActive(false);
 
-        botaoOpcao1.onClick.AddListener(() => EscolherOpcao(1));
-        botaoOpcao2.onClick.AddListener(() => EscolherOpcao(2));
+        botaoOpcao1.onClick.AddListener(ClicouOpcao1);
+        botaoOpcao2.onClick.AddListener(ClicouOpcao2);
     }
 
     public void AbrirDialogo(ComputerDialogueSO dialogo)
     {
         if (dialogo == null)
         {
-            Debug.LogWarning("Nenhum diálogo foi enviado para o computador.");
+            Debug.LogError("ComputerDialogueSO não foi definido!");
             return;
         }
 
@@ -51,13 +49,14 @@ public class ComputerDialogueManager : MonoBehaviour
 
         painelDialogo.SetActive(true);
 
-        textoPessoa.text = dialogo.nomePessoa;
-
+        // Limpa as falas anteriores
+        textoPessoa.text = "";
         textoJogador.text = "";
 
-        textoOpcao1.text = dialogo.opcao1.falaJogador;
-        textoOpcao2.text = dialogo.opcao2.falaJogador;
+        textoBotao1.text = dialogoAtual.opcao1.textoBotao;
+        textoBotao2.text = dialogoAtual.opcao2.textoBotao;
 
+        // Mostra os dois botões
         botaoOpcao1.gameObject.SetActive(true);
         botaoOpcao2.gameObject.SetActive(true);
 
@@ -65,46 +64,44 @@ public class ComputerDialogueManager : MonoBehaviour
         botaoOpcao2.interactable = true;
     }
 
-    private void EscolherOpcao(int opcao)
+    private void ClicouOpcao1()
+    {
+        EscolherOpcao(dialogoAtual.opcao1);
+    }
+
+    private void ClicouOpcao2()
+    {
+        EscolherOpcao(dialogoAtual.opcao2);
+    }
+
+    private void EscolherOpcao(ComputerDialogueSO.Opcao opcao)
     {
         if (dialogoAtual == null)
             return;
 
-        if (escrevendo)
-            return;
+        // Mostra o que o jogador escolheu
+        textoJogador.text = opcao.textoBotao;
 
-        botaoOpcao1.interactable = false;
-        botaoOpcao2.interactable = false;
+        // Faz os dois botões desaparecerem
+        botaoOpcao1.gameObject.SetActive(false);
+        botaoOpcao2.gameObject.SetActive(false);
 
-        ComputerDialogueSO.Opcao escolha;
-
-        if (opcao == 1)
-            escolha = dialogoAtual.opcao1;
-        else
-            escolha = dialogoAtual.opcao2;
-
-        textoJogador.text = escolha.falaJogador;
-
-        if (coroutineTexto != null)
-            StopCoroutine(coroutineTexto);
-
-        coroutineTexto = StartCoroutine(MostrarResposta(escolha));
+        // Mostra a resposta
+        StartCoroutine(MostrarResposta(opcao));
     }
 
-    private IEnumerator MostrarResposta(ComputerDialogueSO.Opcao escolha)
+    private IEnumerator MostrarResposta(ComputerDialogueSO.Opcao opcao)
     {
-        escrevendo = true;
-
         textoPessoa.text = "";
 
-        if (escolha.audioResposta != null && audioSource != null)
+        if (opcao.audioResposta != null && audioSource != null)
         {
-            audioSource.PlayOneShot(escolha.audioResposta);
+            audioSource.PlayOneShot(opcao.audioResposta);
         }
 
         int contador = 0;
 
-        foreach (char letra in escolha.resposta)
+        foreach (char letra in opcao.resposta)
         {
             textoPessoa.text += letra;
 
@@ -123,26 +120,14 @@ public class ComputerDialogueManager : MonoBehaviour
 
             yield return new WaitForSeconds(velocidadeTexto);
         }
-
-        escrevendo = false;
-
-        yield return new WaitForSeconds(2f);
-
-        FecharDialogo();
     }
 
-    public void FecharDialogo()
+   
+    public void ProximoDialogo(ComputerDialogueSO proximo)
     {
-        if (coroutineTexto != null)
-            StopCoroutine(coroutineTexto);
+        if (proximo == null)
+            return;
 
-        escrevendo = false;
-
-        if (audioSource != null)
-            audioSource.Stop();
-
-        painelDialogo.SetActive(false);
-
-        dialogoAtual = null;
+        AbrirDialogo(proximo);
     }
 }

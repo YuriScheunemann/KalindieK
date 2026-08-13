@@ -6,22 +6,22 @@ public class ComputerDialogueSO : ScriptableObject
     [System.Serializable]
     public class Opcao
     {
-        [Header("O que o jogador fala")]
+        [Header("Texto que aparece no botão")]
         [TextArea(2, 5)]
-        public string falaJogador;
+        public string textoBotao;
 
         [Header("Resposta do programa")]
         [TextArea(2, 5)]
         public string resposta;
 
-        [Header("Som da resposta")]
         public AudioClip audioResposta;
+
+        [Header("Próximo momento")]
+        public ComputerDialogueSO proximoDialogo;
     }
 
-    [Header("Identificação")]
     public string nomePessoa;
 
-    [Header("Opções")]
     public Opcao opcao1;
     public Opcao opcao2;
 }
