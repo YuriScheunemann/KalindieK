@@ -35,8 +35,7 @@ public class SpendMoneyButton : MonoBehaviour
         {
             GameController.Instance.moneySpendPerButton = moneySpendPerButton;
             GameController.Instance.SpendMoney();
-            timesPlayerPressedButton += 1;
-            print("Times player pressed button: " + timesPlayerPressedButton);
+            timesPlayerPressedButton += 1;          
             if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton)
                 gameObject.SetActive(false);            
         }

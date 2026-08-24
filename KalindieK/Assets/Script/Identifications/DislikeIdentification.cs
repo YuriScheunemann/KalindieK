@@ -25,7 +25,7 @@ public class DislikeIdentification : MonoBehaviour
             _isAddedToList = true;
             GameController.Instance.OnSaveGame.AddListener(SaveGameDislikeIdentification);
             GameController.Instance.OnLoadGame.AddListener(LoadGameDislikeIdentification);
-        }
+        }     
     }
 
     private void SaveGameDislikeIdentification()

@@ -84,6 +84,30 @@ public class LikeAndDislike : MonoBehaviour
         if (likesTxt != null)
             likesTxt.text = $"Likes: {likes.ToString("F0")}";
     }
+    public void OldAvaliationUis()
+    {
+        print("OldAvaliationUis");
+        for (int i = 0; i <= likesIndexList.Count-1; i++)
+        {
+            TextMeshProUGUI likeText = likesIndexList[likesIndexList.Count - 1 - i];
+            float likeValue = likesCap * (i + 1);           
+            if (likeText != null)
+            {
+                likeText.text = $"Likes: {likeValue.ToString("F0")}";
+                print(likeText.text + i + "sdfsdfsfs");
+            }
+        }
+        for (int i = 0; i <= dislikesIndexList.Count-1; i++)
+        {
+            TextMeshProUGUI dislikeText = dislikesIndexList[dislikesIndexList.Count - 1 - i];
+            float dislikeValue = dislikesCap * (i + 1);          
+            if (dislikeText != null)
+            {
+                dislikeText.text = $"Dislikes: {dislikeValue.ToString("F0")}";
+                print(dislikeText.text + i + "sdfsdfsfs");
+            }
+        }
+    }
 
     void SaveGameAvaliations()
     {
