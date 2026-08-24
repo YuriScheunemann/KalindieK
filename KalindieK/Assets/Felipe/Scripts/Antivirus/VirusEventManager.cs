@@ -11,14 +11,18 @@ public class VirusEventManager : MonoBehaviour
     public Action OnVirusStart;
     public Action OnVirusEnd;
 
-   void Awake()
-{
-    if (Instance == null)
-        Instance = this;
-    else
-        Destroy(gameObject);
-}
-
+    void Awake()
+    {
+        if (Instance == null)
+        {
+            Instance = this;
+            DontDestroyOnLoad(gameObject);
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+    }
 
     public void StartVirus()
     {

@@ -23,15 +23,22 @@ public class GameState : MonoBehaviour
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
         Instance = this;
+        DontDestroyOnLoad(gameObject);
     }
 
     void Update()
     {
-          if (!virusSystemUnlocked)
-        return;
+        if (!virusSystemUnlocked)
+            return;
 
-    IncreaseInfection(infectionRate * Time.deltaTime);
+        IncreaseInfection(infectionRate * Time.deltaTime);
     }
 
     public void UnlockVirusSystem()

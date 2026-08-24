@@ -1,81 +1,85 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class VirusController : MonoBehaviour
 {
-    public Material virusMat;
+    [Header("UI")]
+    [SerializeField] private Image virusPanel;
 
-    float glitchTimer;
-    float glitchDuration;
+    [Header("Material")]
+    [SerializeField] private Material virusMat;
+
+    private Material runtimeMaterial;
 
     void Start()
     {
-        virusMat = new Material(virusMat);
-        virusMat.SetFloat("_Intensity", 1f);
+        if (virusPanel == null)
+            virusPanel = GetComponent<Image>();
+
+        if (virusPanel == null)
+        {
+            Debug.LogError("VIRUS: Não encontrei o Image/Panel!");
+            return;
+        }
+
+        if (virusMat == null)
+        {
+            Debug.LogError("VIRUS: MaterialVirus não foi colocado!");
+            return;
+        }
+
+        runtimeMaterial = new Material(virusMat);
+
+        virusPanel.material = runtimeMaterial;
+
+        runtimeMaterial.SetFloat("_Intensity", 0f);
+        runtimeMaterial.SetFloat("_ScanlineSpeed", 0f);
+
+        Debug.Log("VIRUS: Material runtime criado!");
+        Debug.Log("VIRUS: Material usado pelo Image = " + virusPanel.material.name);
     }
 
     void Update()
     {
-         virusMat.SetFloat("_Intensity", 1f);
-        if (GameState.Instance == null || virusMat == null) return;
+        if (GameState.Instance == null)
+            return;
+
+        if (runtimeMaterial == null)
+            return;
 
         float infection = GameState.Instance.infectionLevel;
 
-        // 🔥 se não tem vírus → limpa tudo
         if (!GameState.Instance.virusActive)
         {
-            ResetVisual();
+            runtimeMaterial.SetFloat("_Intensity", 0f);
+            runtimeMaterial.SetFloat("_ScanlineSpeed", 0f);
             return;
         }
+        runtimeMaterial.SetFloat("_Intensity", 1f);
 
-        // 🔥 controla quando o glitch acontece
-        glitchTimer -= Time.deltaTime;
 
-        if (glitchTimer <= 0)
+        runtimeMaterial.SetFloat("_Intensity", infection);
+
+
+        runtimeMaterial.SetFloat(
+            "_ScanlineSpeed",
+            Mathf.Lerp(3f, 30f, infection)
+        );
+
+        // TESTE
+        Debug.Log(
+            "VIRUS | Infection: " +
+            infection +
+            " | Intensity: " +
+            runtimeMaterial.GetFloat("_Intensity")
+        );
+    }
+
+    void OnDestroy()
+    {
+        if (runtimeMaterial != null)
         {
-            TriggerGlitch(infection);
+            Destroy(runtimeMaterial);
         }
-    }
-
-    void TriggerGlitch(float intensity)
-    {
-        glitchTimer = Random.Range(0.3f, 1.5f - intensity);
-
-        // duração do glitch
-        glitchDuration = Random.Range(0.05f, 0.2f + intensity);
-
-        StartCoroutine(GlitchRoutine(intensity));
-    }
-
-    System.Collections.IEnumerator GlitchRoutine(float intensity)
-    {
-        float t = 0;
-
-        while (t < glitchDuration)
-        {
-            t += Time.deltaTime;
-
-            float power = Random.Range(0.2f, 1f) * intensity;
-
-            virusMat.SetFloat("_Intensity", power);
-            virusMat.SetFloat("_ScanlineSpeed", Random.Range(5f, 30f));
-
-            yield return null;
-        }
-
-        virusMat.SetFloat("_Intensity", intensity * 0.3f);
-        virusMat.SetFloat("_ScanlineSpeed", 3f);
-    }
-
-    public void PulseError()
-    {
-        StartCoroutine(GlitchRoutine(1f));
-    }
-
-    public void ResetVisual()
-    {
-        StopAllCoroutines();
-
-        virusMat.SetFloat("_Intensity", 0f);
-        virusMat.SetFloat("_ScanlineSpeed", 0f);
     }
 }
