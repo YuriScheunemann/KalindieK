@@ -1,73 +1,64 @@
 using UnityEngine;
-using System.Collections;
 
 public class Desktop : MonoBehaviour, IFlicked
 {
-    [Header("Desktop")]
+    [Header("Canvas / Desktop")]
     [SerializeField] private GameObject desktopObject;
 
-    [Header("Light Flicker")]
+    [Header("Luz")]
     [SerializeField] private Light targetLight;
-    [SerializeField] private float minIntensity = 0.2f;
-    [SerializeField] private float maxIntensity = 1.5f;
-    [SerializeField] private float flickSpeed = 0.05f;
 
-    [Header("Camera")]
-    [SerializeField] private Camera cameraPC;
-    [SerializeField] private Camera cinemachine2;
+    [Header("Intensidade da Luz")]
+    [SerializeField] private float lightIntensity = 1.5f;
 
     private bool isActive;
-    private Coroutine flickCoroutine;
 
     private void Start()
     {
-        desktopObject.SetActive(false);
+        isActive = false;
+
+        if (desktopObject != null)
+            desktopObject.SetActive(false);
+
+        if (targetLight != null)
+        {
+            targetLight.enabled = false;
+            targetLight.intensity = lightIntensity;
+        }
     }
 
     public void ToggleComputador()
     {
         isActive = !isActive;
 
-        desktopObject.SetActive(isActive);
+        // Canvas/Desktop
+        if (desktopObject != null)
+            desktopObject.SetActive(isActive);
 
-        if (isActive)
+        // Luz
+        if (targetLight != null)
         {
-            cinemachine2.gameObject.SetActive(false);
-            cameraPC.gameObject.SetActive(true);
+            targetLight.enabled = isActive;
 
-            Flicked();
-        }
-        else
-        {
-            cameraPC.gameObject.SetActive(false);
-            cinemachine2.gameObject.SetActive(true);
-
-            UnFlicked();
+            if (isActive)
+                targetLight.intensity = lightIntensity;
         }
     }
+
     public void Flicked()
     {
-        if (flickCoroutine == null)
-            flickCoroutine = StartCoroutine(FlickRoutine());
+        if (!isActive)
+            ToggleComputador();
     }
 
     public void UnFlicked()
     {
-        if (flickCoroutine != null)
-        {
-            StopCoroutine(flickCoroutine);
-            flickCoroutine = null;
-        }
+        isActive = false;
 
-        targetLight.intensity = maxIntensity;
-    }
+        if (desktopObject != null)
+            desktopObject.SetActive(false);
 
-    IEnumerator FlickRoutine()
-    {
-        while (true)
-        {
-            targetLight.intensity = Random.Range(minIntensity, maxIntensity);
-            yield return new WaitForSeconds(flickSpeed);
-        }
+        if (targetLight != null)
+            targetLight.enabled = false;
     }
 }

@@ -3231,7 +3231,7 @@ PrefabInstance:
     - target: {fileID: 7546039500509355132, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: virusPanel
       value: 
-      objectReference: {fileID: 1852823340}
+      objectReference: {fileID: 2079284953}
     - target: {fileID: 7546039500509355132, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: virusOverlay
       value: 
@@ -20213,6 +20213,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7112934561306044077, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
   m_PrefabInstance: {fileID: 179119882}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2079284953 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 163946094261393568, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+  m_PrefabInstance: {fileID: 179119882}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2079284950}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &2089911468
 PrefabInstance:
   m_ObjectHideFlags: 0
