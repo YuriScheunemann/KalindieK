@@ -41,7 +41,7 @@ public class GameController : MonoBehaviour
     public int minute = 0;
 
     public string locationName = "Escritório";
-
+   
     [Header("HUD")]
     [SerializeField] private TMP_Text moneyValuetxt;
     [SerializeField] private TMP_Text moneyShoptxt;
@@ -58,7 +58,7 @@ public class GameController : MonoBehaviour
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
     public UnityEvent OnSaveGame;
-    public UnityEvent OnLoadGame;  
+    public UnityEvent OnLoadGame;
 
     [Header("Booleans")]
     bool eventInvoked = true;
@@ -67,9 +67,9 @@ public class GameController : MonoBehaviour
     private LikeAndDislike _likeAndDislike;
     private UpgradeManager _upgradeManager;
 
-    [Header("GetComponents")]   
-    public LikeAndDislike LikeAndDislike { get => _likeAndDislike;}
-    public UpgradeManager UpgradeManager { get => _upgradeManager;}   
+    [Header("GetComponents")]
+    public LikeAndDislike LikeAndDislike { get => _likeAndDislike; }
+    public UpgradeManager UpgradeManager { get => _upgradeManager; }
 
     void Awake()
     {
@@ -159,7 +159,7 @@ public class GameController : MonoBehaviour
         {
             activeConfig.moneyAtualizated = money.MoneyAtualizated;
             activeConfig.moneyInBank = money.MoneyInBank;
-            _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;            
+            _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
         }
         UpdateUI();
     }
@@ -172,10 +172,10 @@ public class GameController : MonoBehaviour
     {
         return $"{hour:00}:{minute:00}";
     }
-    
+
     public string GetLocation()
     {
         return locationName;
     }
-   
+
 }

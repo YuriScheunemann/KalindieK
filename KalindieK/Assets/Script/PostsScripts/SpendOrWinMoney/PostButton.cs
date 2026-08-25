@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PostButton : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class PostButton : MonoBehaviour
     [SerializeField] private float avaliationLikeCap = 5.5f;
     [SerializeField] private float avaliationDislikeCap = 1.5f;
 
+   
     private void Start()
     {       
         viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
@@ -37,7 +39,7 @@ public class PostButton : MonoBehaviour
     public void OnButtonDown()
     {
         moneyWinPerButton = 12.5f;
-        //print("Money win per button: " + moneyWinPerButton);
+       
         GameController.Instance.StartUpdating(Configuration, moneyWinPerButton);       
 
         if (viewsSystem != null)
