@@ -2,10 +2,10 @@ Shader "Custom/VirusGlitch"
 {
     Properties
     {
-        _Intensity ("Intensity", Range(0,1)) = 0
-        _Color ("Virus Color", Color) = (0,1,0,1)
+        _Intensity ("Glitch Intensity", Range(0,1)) = 1
+        _Color ("Virus Color", Color) = (1,0.1,0,1)
         _ScanlineSpeed ("Scan Speed", Float) = 10
-        _ScanlineDensity ("Scan Density", Float) = 300
+        _ScanlineDensity ("Scan Density", Float) = 200
     }
 
     SubShader
@@ -50,32 +50,56 @@ Shader "Custom/VirusGlitch"
                 float4 color : COLOR;
             };
 
+            // ==========================================
+            // RANDOM
+            // ==========================================
+
             float rand(float2 p)
             {
                 return frac(
-                    sin(dot(p, float2(12.9898, 78.233)))
+                    sin(
+                        dot(
+                            p,
+                            float2(12.9898, 78.233)
+                        )
+                    )
                     * 43758.5453
                 );
             }
+
+            // ==========================================
+            // VERTEX
+            // ==========================================
 
             v2f vert(appdata v)
             {
                 v2f o;
 
                 o.vertex = UnityObjectToClipPos(v.vertex);
+
                 o.uv = v.uv;
+
                 o.color = v.color;
 
                 return o;
             }
 
+            // ==========================================
+            // FRAGMENT
+            // ==========================================
+
             fixed4 frag(v2f i) : SV_Target
             {
                 float2 uv = i.uv;
+
+                // ======================================
+                // GLITCH HORIZONTAL
+                // ======================================
+
                 float glitch = rand(
                     float2(
-                        floor(_Time.y * 20),
-                        floor(uv.y * 40)
+                        floor(_Time.y * 20.0),
+                        floor(uv.y * 40.0)
                     )
                 );
 
@@ -84,49 +108,66 @@ Shader "Custom/VirusGlitch"
                     * 0.12
                     * _Intensity;
 
-                float scan =
-                    sin(
-                        uv.y * _ScanlineDensity +
-                        _Time.y * _ScanlineSpeed
-                    );
+
+                // ======================================
+                // SCANLINES
+                // ======================================
+
+                float scan = sin(
+                    uv.y * _ScanlineDensity
+                    +
+                    _Time.y * _ScanlineSpeed
+                );
 
                 scan = scan * 0.5 + 0.5;
 
+
+                // ======================================
+                // BRILHO DAS SCANLINES
+                // ======================================
+
+                float brightness = lerp(
+                    0.4,
+                    1.6,
+                    scan
+                );
+
+
+                // ======================================
+                // COR DO VÍRUS
+                // ======================================
+
                 float3 virusColor = _Color.rgb;
-
-
-                float brightness =
-                    lerp(
-                        0.4,
-                        1.6,
-                        scan
-                    );
 
                 virusColor *= brightness;
 
 
-                virusColor *=
-                    lerp(
-                        0.15,
-                        1.5,
-                        _Intensity
-                    );
+                // ======================================
+                // INTENSIDADE DO EFEITO
+                // ======================================
+
+                virusColor *= _Intensity;
 
 
-                float alpha =
-                    lerp(
-                        0.0,
-                        0.85,
-                        _Intensity
-                    );
+                // ======================================
+                // ALPHA
+                //
+                // IMPORTANTE:
+                // O Alpha agora vem do Image/Overlay.
+                // O script controla VirusOverlay.color.a
+                // ======================================
 
-                alpha *= i.color.a;
+                float alpha = i.color.a;
 
 
+                // ======================================
+                // RESULTADO
+                // ======================================
 
                 fixed4 col;
 
                 col.rgb = virusColor;
+
                 col.a = alpha;
 
                 return col;

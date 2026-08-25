@@ -3,11 +3,15 @@ using UnityEngine.UI;
 
 public class VirusController : MonoBehaviour
 {
-    [Header("UI")]
+    [Header("Overlay")]
     [SerializeField] private Image virusPanel;
 
     [Header("Material")]
     [SerializeField] private Material virusMat;
+
+    [Header("Alpha")]
+    [SerializeField, Range(0f, 255f)]
+    private float maxAlpha = 255f;
 
     private Material runtimeMaterial;
 
@@ -18,7 +22,7 @@ public class VirusController : MonoBehaviour
 
         if (virusPanel == null)
         {
-            Debug.LogError("VIRUS: Não encontrei o Image/Panel!");
+            Debug.LogError("VIRUS: Image não encontrado!");
             return;
         }
 
@@ -28,15 +32,18 @@ public class VirusController : MonoBehaviour
             return;
         }
 
+        // Cria uma cópia do material
         runtimeMaterial = new Material(virusMat);
 
+        // Coloca o material no Overlay
         virusPanel.material = runtimeMaterial;
 
-        runtimeMaterial.SetFloat("_Intensity", 0f);
-        runtimeMaterial.SetFloat("_ScanlineSpeed", 0f);
+        // Começa completamente invisível
+        SetAlpha255(0f);
 
-        Debug.Log("VIRUS: Material runtime criado!");
-        Debug.Log("VIRUS: Material usado pelo Image = " + virusPanel.material.name);
+        // Shader funcionando
+        runtimeMaterial.SetFloat("_Intensity", 1f);
+        runtimeMaterial.SetFloat("_ScanlineSpeed", 3f);
     }
 
     void Update()
@@ -44,35 +51,59 @@ public class VirusController : MonoBehaviour
         if (GameState.Instance == null)
             return;
 
-        if (runtimeMaterial == null)
+        if (virusPanel == null)
             return;
 
         float infection = GameState.Instance.infectionLevel;
 
-        if (!GameState.Instance.virusActive)
+        // =========================================
+        // ALPHA 0 → 255
+        // =========================================
+
+        float alpha255 = infection * maxAlpha;
+
+        SetAlpha255(alpha255);
+
+        // =========================================
+        // GLITCH
+        // =========================================
+
+        if (runtimeMaterial != null)
         {
-            runtimeMaterial.SetFloat("_Intensity", 0f);
-            runtimeMaterial.SetFloat("_ScanlineSpeed", 0f);
-            return;
+            runtimeMaterial.SetFloat("_Intensity", 1f);
+
+            runtimeMaterial.SetFloat(
+                "_ScanlineSpeed",
+                Mathf.Lerp(3f, 30f, infection)
+            );
         }
-        runtimeMaterial.SetFloat("_Intensity", 1f);
 
-
-        runtimeMaterial.SetFloat("_Intensity", infection);
-
-
-        runtimeMaterial.SetFloat(
-            "_ScanlineSpeed",
-            Mathf.Lerp(3f, 30f, infection)
-        );
-
-        // TESTE
         Debug.Log(
-            "VIRUS | Infection: " +
+            "VIRUS | Infecção: " +
             infection +
-            " | Intensity: " +
-            runtimeMaterial.GetFloat("_Intensity")
+            " | Alpha: " +
+            alpha255 +
+            "/255"
         );
+    }
+
+    // =========================================
+    // CONVERTE 0-255 PARA 0-1
+    // =========================================
+
+    void SetAlpha255(float alpha255)
+    {
+        alpha255 = Mathf.Clamp(
+            alpha255,
+            0f,
+            255f
+        );
+
+        Color color = virusPanel.color;
+
+        color.a = alpha255 / 255f;
+
+        virusPanel.color = color;
     }
 
     void OnDestroy()

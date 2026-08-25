@@ -79,7 +79,11 @@ public class Empregado : MonoBehaviour
         {
             virusTrigged = true;
 
-            VirusEventManager.Instance.StartVirus();
+            if(VirusEventManager.Instance != null)
+               VirusEventManager.Instance.StartVirus();
+
+            if(GameState.Instance != null)
+                GameState.Instance.UnlockVirusSystem();
         }
         }
         else

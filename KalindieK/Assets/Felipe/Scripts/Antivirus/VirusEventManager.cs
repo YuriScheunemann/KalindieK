@@ -5,9 +5,13 @@ public class VirusEventManager : MonoBehaviour
 {
     public static VirusEventManager Instance;
 
+    [Header("Estado do Vírus")]
     public bool virusActive;
 
+    // =========================================================
     // EVENTOS
+    // =========================================================
+
     public Action OnVirusStart;
     public Action OnVirusEnd;
 
@@ -16,6 +20,7 @@ public class VirusEventManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
+
             DontDestroyOnLoad(gameObject);
         }
         else
@@ -23,6 +28,10 @@ public class VirusEventManager : MonoBehaviour
             Destroy(gameObject);
         }
     }
+
+    // =========================================================
+    // COMEÇAR VÍRUS
+    // =========================================================
 
     public void StartVirus()
     {
@@ -32,6 +41,10 @@ public class VirusEventManager : MonoBehaviour
 
         OnVirusStart?.Invoke();
     }
+
+    // =========================================================
+    // FINALIZAR VÍRUS
+    // =========================================================
 
     public void EndVirus()
     {
