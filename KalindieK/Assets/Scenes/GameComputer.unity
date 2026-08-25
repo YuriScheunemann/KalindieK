@@ -7809,9 +7809,11 @@ MonoBehaviour:
   likes: 0
   likesCap: 0
   likesIndexList: []
+  likeCapIndex: []
   dislikes: 0
   dislikesCap: 0
   dislikesIndexList: []
+  dislikeCapIndex: []
   postButton: {fileID: 215305146783560642}
 --- !u!114 &587271068
 MonoBehaviour:
@@ -22518,9 +22520,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8950075604578928876}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 96b06012c00c4b44788d7179b958acb5, type: 3}
+  m_Script: {fileID: 11500000, guid: f1124b52b48d134459b441d96f678bb9, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::OldAvaliationsAtualizator
+  m_EditorClassIdentifier: Assembly-CSharp::AvaliationOldUisAtualizator
 --- !u!1001 &8964227601394585409
 PrefabInstance:
   m_ObjectHideFlags: 0

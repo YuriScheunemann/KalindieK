@@ -43,7 +43,7 @@ public class PostButton : MonoBehaviour
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
        
-        if (likeAndDislike != null && upgradeManager.AvaliationsOn == true)
+        if (likeAndDislike != null)
             likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);
         
         gameObject.SetActive(false);
