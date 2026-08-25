@@ -99,54 +99,27 @@ public class LikeAndDislike : MonoBehaviour
         if (likesTxt != null)
             likesTxt.text = $"Likes: {likes.ToString("F0")}";
     }
-    public void OldAvaliationUis()
+    public IEnumerator OldLikesUis()
     {
-        print("OldAvaliationUis");
-        for (int i = 0; i > likesIndexList.Count; i++)
+        yield return new WaitForSeconds(1f);
+        for (int i = 0; i < likesIndexList.Count; i++)
         {
-            print(i + "sada");
             TextMeshProUGUI likeText = likesIndexList[i];
             float likeValueList = likeCapIndex[i];
-            print(likeText + "aaaa");
-            print(likeValueList + "aabbbaa");
             likeText.text = $"Likes: {likeValueList.ToString("F0")}";
-            /*if (likeText != null && i > 0)
-            {
-                float likeValue = likesCap / i;
-                likeText.text = $"Likes: {likeValue.ToString("F0")}";
-                print(likeText.text + i + "sdfsdfsfs");
-            }
-            if (likeText != null && i == 0)
-            {
-                float likeValue = 5.5f;
-                likeText.text = $"Likes: {likeValue.ToString("F0")}";
-                print(likeText.text + i + "sdfsdfsfs");
-            }*/
         }
-        for (int i = 0; i > dislikesIndexList.Count; i++)
-        {
 
+    }
+    public IEnumerator OldDislikesUis()
+    {
+        yield return new WaitForSeconds(1f);
+        for (int i = 0; i < dislikesIndexList.Count; i++)
+        {
             TextMeshProUGUI dislikeText = dislikesIndexList[i];
             float dislikeValueList = dislikeCapIndex[i];
-            print(dislikeText + "baaa");
-            print(dislikeValueList + "aaaabb");
             dislikeText.text = $"Likes: {dislikeValueList.ToString("F0")}";
-            /*  if (dislikeText != null && i > 0)
-              {
-                  float dislikeValue = dislikesCap / i;
-                  dislikeText.text = $"Dislikes: {dislikeValue.ToString("F0")}";
-                  print(dislikeText.text + i + "sdfsdfsfs");
-              }
-              if (dislikeText != null && i == 0)
-              {
-                  float dislikeValue = 1.5f;
-                  dislikeText.text = $"Dislikes: {dislikeValue.ToString("F0")}";
-                  print(dislikeText.text + i + "sdfsdfsfs");
-              }*/
-
         }
     }
-
     void SaveGameAvaliations()
     {
 

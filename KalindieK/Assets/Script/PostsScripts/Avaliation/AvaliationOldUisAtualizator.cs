@@ -9,7 +9,8 @@ public class AvaliationOldUisAtualizator : MonoBehaviour
         {
             print("Atualizando UIs antigas");
             LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
-            likeAndDislike.OldAvaliationUis();
+            StartCoroutine(likeAndDislike.OldLikesUis());
+            StartCoroutine(likeAndDislike.OldDislikesUis());
             atualizateOldUis = true;
         }
     }
