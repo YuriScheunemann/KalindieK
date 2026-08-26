@@ -101,7 +101,7 @@ public class LikeAndDislike : MonoBehaviour
     }
     public IEnumerator OldLikesUis()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.1f);
         for (int i = 0; i < likesIndexList.Count; i++)
         {
             TextMeshProUGUI likeText = likesIndexList[i];
@@ -112,7 +112,7 @@ public class LikeAndDislike : MonoBehaviour
     }
     public IEnumerator OldDislikesUis()
     {
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.1f);
         for (int i = 0; i < dislikesIndexList.Count; i++)
         {
             TextMeshProUGUI dislikeText = dislikesIndexList[i];
