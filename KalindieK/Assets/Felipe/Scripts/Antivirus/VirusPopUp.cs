@@ -10,64 +10,71 @@ public class VirusPopup : MonoBehaviour
     [Header("Texto")]
     [SerializeField] private TMP_Text popupText;
 
-    [Header("Configuração")]
-    [SerializeField] private float duration = 5f;
+    [Header("Canvas Group")]
+    [SerializeField] private CanvasGroup canvasGroup;
 
-    private bool subscribed = false;
+    [Header("Fade")]
+    [SerializeField] private float fadeInDuration = 1.5f;
+    [SerializeField] private float showDuration = 5f;
+    [SerializeField] private float fadeOutDuration = 1.5f;
+
+    private bool connected = false;
+
+    // =========================================================
+    // AWAKE
+    // =========================================================
+
+    void Awake()
+    {
+        if (popup != null)
+            popup.SetActive(false);
+
+        if (canvasGroup != null)
+            canvasGroup.alpha = 0f;
+    }
+
+    // =========================================================
+    // START
+    // =========================================================
 
     void Start()
     {
-        Subscribe();
-
-        // Começa escondido
-        if (popup != null)
-            popup.SetActive(false);
-    }
-
-    void Subscribe()
-    {
-        if (subscribed)
-            return;
-
-        if (VirusEventManager.Instance == null)
-        {
-            Debug.LogWarning(
-                "VIRUS POPUP: VirusEventManager ainda não existe!"
-            );
-
-            return;
-        }
-
-        VirusEventManager.Instance.OnVirusStart += ShowVirusPopup;
-
-        subscribed = true;
-
-        Debug.Log(
-            "VIRUS POPUP: inscrito no evento OnVirusStart!"
+        StartCoroutine(
+            ConnectToVirusManager()
         );
     }
 
-    void OnEnable()
-    {
-        Subscribe();
-    }
+    // =========================================================
+    // CONECTAR AO VIRUS EVENT MANAGER
+    // =========================================================
 
-    void OnDisable()
+    IEnumerator ConnectToVirusManager()
     {
-        Unsubscribe();
-    }
-
-    void Unsubscribe()
-    {
-        if (!subscribed)
-            return;
-
-        if (VirusEventManager.Instance != null)
+        while (!connected)
         {
-            VirusEventManager.Instance.OnVirusStart -= ShowVirusPopup;
-        }
+            if (VirusEventManager.Instance != null)
+            {
+                VirusEventManager.Instance.OnVirusStart += ShowVirusPopup;
+                VirusEventManager.Instance.OnVirusEnd += HideVirusPopup;
 
-        subscribed = false;
+                connected = true;
+
+                Debug.Log(
+                    "VIRUS POPUP: conectado ao VirusEventManager!"
+                );
+
+                // Caso o vírus já tenha começado
+                // antes do popup conseguir se conectar
+                if (VirusEventManager.Instance.virusActive)
+                {
+                    ShowVirusPopup();
+                }
+
+                break;
+            }
+
+            yield return null;
+        }
     }
 
     // =========================================================
@@ -77,7 +84,7 @@ public class VirusPopup : MonoBehaviour
     void ShowVirusPopup()
     {
         Debug.Log(
-            "VIRUS POPUP: vírus começou, mostrando popup!"
+            "VIRUS POPUP: mostrando popup!"
         );
 
         StopAllCoroutines();
@@ -88,7 +95,7 @@ public class VirusPopup : MonoBehaviour
     }
 
     // =========================================================
-    // POPUP
+    // ROTINA DO POPUP
     // =========================================================
 
     IEnumerator PopupRoutine()
@@ -96,24 +103,126 @@ public class VirusPopup : MonoBehaviour
         if (popup == null)
         {
             Debug.LogError(
-                "VIRUS POPUP: Popup não foi colocado!"
+                "VIRUS POPUP: Popup não foi configurado!"
             );
 
             yield break;
         }
 
+        if (canvasGroup == null)
+        {
+            Debug.LogError(
+                "VIRUS POPUP: CanvasGroup não foi configurado!"
+            );
+
+            yield break;
+        }
+
+        // Ativa o popup
         popup.SetActive(true);
 
+        // Texto
         if (popupText != null)
         {
             popupText.text =
                 "⚠ SISTEMA COMPROMETIDO ⚠";
         }
 
+        // Começa invisível
+        canvasGroup.alpha = 0f;
+
+        // =====================================================
+        // FADE IN
+        // =====================================================
+
+        float timer = 0f;
+
+        while (timer < fadeInDuration)
+        {
+            timer += Time.deltaTime;
+
+            float progress =
+                timer / fadeInDuration;
+
+            canvasGroup.alpha =
+                Mathf.Lerp(
+                    0f,
+                    1f,
+                    progress
+                );
+
+            yield return null;
+        }
+
+        // Garante 100%
+        canvasGroup.alpha = 1f;
+
+        // =====================================================
+        // FICA VISÍVEL
+        // =====================================================
+
         yield return new WaitForSeconds(
-            duration
+            showDuration
         );
 
+        // =====================================================
+        // FADE OUT
+        // =====================================================
+
+        timer = 0f;
+
+        while (timer < fadeOutDuration)
+        {
+            timer += Time.deltaTime;
+
+            float progress =
+                timer / fadeOutDuration;
+
+            canvasGroup.alpha =
+                Mathf.Lerp(
+                    1f,
+                    0f,
+                    progress
+                );
+
+            yield return null;
+        }
+
+        // Garante invisível
+        canvasGroup.alpha = 0f;
+
+        // Desativa
         popup.SetActive(false);
+    }
+
+    // =========================================================
+    // VÍRUS TERMINOU
+    // =========================================================
+
+    void HideVirusPopup()
+    {
+        StopAllCoroutines();
+
+        if (canvasGroup != null)
+            canvasGroup.alpha = 0f;
+
+        if (popup != null)
+            popup.SetActive(false);
+    }
+
+    // =========================================================
+    // DESTROY
+    // =========================================================
+
+    void OnDestroy()
+    {
+        if (
+            connected &&
+            VirusEventManager.Instance != null
+        )
+        {
+            VirusEventManager.Instance.OnVirusStart -= ShowVirusPopup;
+            VirusEventManager.Instance.OnVirusEnd -= HideVirusPopup;
+        }
     }
 }

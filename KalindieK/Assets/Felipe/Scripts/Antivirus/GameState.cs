@@ -14,12 +14,12 @@ public class GameState : MonoBehaviour
     [Header("Auto Infection")]
     [SerializeField] private float infectionRate = 0.02f;
 
-    [Header("Controle do Sistema")]
+    [Header("Controle")]
     private bool virusSystemUnlocked = false;
     private bool antivirusRunning = false;
     private bool virusDefeated = false;
-    private bool isGameOver = false;
     private bool virusEventStarted = false;
+    private bool isGameOver = false;
 
     [Header("Referências")]
     public Empregado empregado;
@@ -48,15 +48,11 @@ public class GameState : MonoBehaviour
         if (antivirusRunning)
             return;
 
-        // =====================================================
-        // SÓ AUMENTA SE UM NOVO EVENTO DE VÍRUS FOI LIBERADO
-        // =====================================================
-
         if (!virusEventStarted)
             return;
 
         // =====================================================
-        // INFECÇÃO GRADUAL
+        // A INFECÇÃO COMEÇA EM 0 E SOBE GRADUALMENTE
         // =====================================================
 
         IncreaseInfection(
@@ -89,27 +85,23 @@ public class GameState : MonoBehaviour
         if (antivirusRunning)
             return;
 
-        // =====================================================
-        // COMEÇA NOVAMENTE DO ZERO
-        // =====================================================
-
+        // Começa exatamente em ZERO
         infectionLevel = 0f;
 
         virusActive = false;
-
         virusDefeated = false;
 
+        // Libera o evento
         virusEventStarted = true;
 
         Debug.Log(
-            "NOVO EVENTO DE VÍRUS INICIADO."
+            "NOVO EVENTO DE VÍRUS!"
         );
 
         Debug.Log(
             "Infecção começou em 0."
         );
 
-        // Garante que o visual esteja desligado
         if (VirusEventManager.Instance != null)
         {
             VirusEventManager.Instance.EndVirus();
@@ -131,6 +123,10 @@ public class GameState : MonoBehaviour
         if (!virusEventStarted)
             return;
 
+        // =====================================================
+        // AUMENTA
+        // =====================================================
+
         infectionLevel += amount;
 
         infectionLevel = Mathf.Clamp01(
@@ -138,8 +134,22 @@ public class GameState : MonoBehaviour
         );
 
         Debug.Log(
-            "INFECCAO: " + infectionLevel
+            "INFECCAO: " +
+            infectionLevel
         );
+
+        // =====================================================
+        // ASSIM QUE PASSAR DE ZERO → VÍRUS ATIVO
+        // =====================================================
+
+        if (
+            infectionLevel > 0f &&
+            !virusActive &&
+            !virusDefeated
+        )
+        {
+            StartVirus();
+        }
 
         // =====================================================
         // GAME OVER
@@ -148,20 +158,8 @@ public class GameState : MonoBehaviour
         if (infectionLevel >= 1f)
         {
             TriggerGameOver();
+
             return;
-        }
-
-        // =====================================================
-        // ATIVA O VÍRUS AOS 50%
-        // =====================================================
-
-        if (
-            infectionLevel >= 0.5f &&
-            !virusActive &&
-            !virusDefeated
-        )
-        {
-            StartVirus();
         }
     }
 
@@ -174,7 +172,7 @@ public class GameState : MonoBehaviour
         virusActive = true;
 
         Debug.Log(
-            "VIRUS ATIVADO!"
+            "⚠ VIRUS ATIVADO!"
         );
 
         if (VirusEventManager.Instance != null)
@@ -211,46 +209,51 @@ public class GameState : MonoBehaviour
     public void StartAntivirusTreatment()
     {
         if (!virusActive)
+        {
+            Debug.Log(
+                "ANTIVÍRUS: nenhum vírus ativo."
+            );
+
             return;
+        }
 
         antivirusRunning = true;
 
+        // Desliga visualmente o vírus
         virusActive = false;
-
-        Debug.Log(
-            "ANTIVÍRUS INICIADO."
-        );
 
         if (VirusEventManager.Instance != null)
         {
             VirusEventManager.Instance.EndVirus();
         }
+
+        Debug.Log(
+            "ANTIVÍRUS INICIADO!"
+        );
     }
 
     // =========================================================
-    // TERMINAR ANTIVÍRUS
+    // FINALIZAR ANTIVÍRUS
     // =========================================================
 
     public void FinishAntivirusTreatment(bool success)
     {
         antivirusRunning = false;
 
+        // =====================================================
+        // ACERTO
+        // =====================================================
+
         if (success)
         {
-            // =================================================
-            // ZERA COMPLETAMENTE
-            // =================================================
-
+            // ZERA TUDO
             infectionLevel = 0f;
 
             virusActive = false;
 
             virusDefeated = true;
 
-            // =================================================
-            // PARA O EVENTO ATUAL
-            // =================================================
-
+            // Para completamente o evento atual
             virusEventStarted = false;
 
             if (VirusEventManager.Instance != null)
@@ -259,7 +262,7 @@ public class GameState : MonoBehaviour
             }
 
             Debug.Log(
-                "ANTIVÍRUS CONCLUÍDO!"
+                "✅ ANTIVÍRUS CONCLUÍDO!"
             );
 
             Debug.Log(
@@ -267,30 +270,31 @@ public class GameState : MonoBehaviour
             );
 
             Debug.Log(
-                "Nenhuma infecção acontecerá até um novo evento."
+                "Aguardando novo evento..."
             );
         }
+
+        // =====================================================
+        // ERRO
+        // =====================================================
+
         else
         {
-            // =================================================
-            // FALHOU
-            // =================================================
-
-            virusActive = false;
+            virusActive = true;
 
             virusDefeated = false;
 
+            // Continua o evento
+            virusEventStarted = true;
+
             if (VirusEventManager.Instance != null)
             {
-                VirusEventManager.Instance.EndVirus();
+                VirusEventManager.Instance.StartVirus();
             }
 
             Debug.Log(
-                "ANTIVÍRUS FALHOU."
+                "❌ ANTIVÍRUS FALHOU!"
             );
-
-            // Continua o evento
-            virusEventStarted = true;
         }
     }
 

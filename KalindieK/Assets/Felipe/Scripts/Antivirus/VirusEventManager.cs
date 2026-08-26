@@ -5,12 +5,8 @@ public class VirusEventManager : MonoBehaviour
 {
     public static VirusEventManager Instance;
 
-    [Header("Estado do Vírus")]
     public bool virusActive;
 
-    [Header("Som do Virus")]
-    [SerializeField] private AudioSource virusSound;
-    [SerializeField] private AudioClip virusClip;
     public Action OnVirusStart;
     public Action OnVirusEnd;
 
@@ -28,25 +24,17 @@ public class VirusEventManager : MonoBehaviour
     }
 
     // =========================================================
-    // COMEÇAR VÍRUS
+    // INICIAR VÍRUS
     // =========================================================
 
     public void StartVirus()
     {
-        if(virusActive)
-            return;
-
         virusActive = true;
 
-        Debug.Log("Virus INICIADO");
-
-        //Toca o som
-        if(virusSound != null && virusClip != null)
-        {
-            virusSound.clip = virusClip;
-            virusSound.loop = true;
-            virusSound.Play();
-        }
+        Debug.Log("================================");
+        Debug.Log("VIRUS INICIADO");
+        Debug.Log("CHAMANDO OnVirusStart");
+        Debug.Log("================================");
 
         OnVirusStart?.Invoke();
     }
@@ -59,12 +47,7 @@ public class VirusEventManager : MonoBehaviour
     {
         virusActive = false;
 
-        Debug.Log("Virus FINALIZADO");
-
-        if(virusSound != null)
-        {
-            virusSound.Stop();
-        }
+        Debug.Log("VIRUS FINALIZADO");
 
         OnVirusEnd?.Invoke();
     }
