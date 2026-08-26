@@ -23,144 +23,296 @@ public class AntivirusMinigame : MonoBehaviour
     public GridLayoutGroup grid;
     public Transform gridParent;
 
-    int selectedIndex = 0;
-    int columns;
+    private int selectedIndex = 0;
+    private int columns;
 
     [Header("Game")]
     public float timeLeft = 30f;
     public float updateInterval = 0.5f;
 
-    string target;
-    bool active;
+    private string target;
+    private bool active;
+
+    // =========================================================
+    // COMEÇAR
+    // =========================================================
 
     public void StartMinigame()
     {
         StopAllCoroutines();
 
         SetupGrid();
+
         StartGame();
 
-        StartCoroutine(UpdateNumbersRoutine());
+        StartCoroutine(
+            UpdateNumbersRoutine()
+        );
     }
+
+    // =========================================================
+    // GRID
+    // =========================================================
 
     void SetupGrid()
     {
-        columns = grid.constraint == GridLayoutGroup.Constraint.FixedColumnCount
-            ? grid.constraintCount
-            : 1;
+        columns =
+            grid.constraint ==
+            GridLayoutGroup.Constraint.FixedColumnCount
+            ?
+            grid.constraintCount
+            :
+            1;
 
-        if (columns <= 0) columns = 1;
+        if (columns <= 0)
+            columns = 1;
 
         cells = new List<NumberCells>(
             gridParent.GetComponentsInChildren<NumberCells>()
         );
 
-        Debug.Log("Cells: " + cells.Count);
-        Debug.Log("Columns: " + columns);
+        Debug.Log(
+            "Cells: " +
+            cells.Count
+        );
+
+        Debug.Log(
+            "Columns: " +
+            columns
+        );
     }
+
+    // =========================================================
+    // COMEÇAR JOGO
+    // =========================================================
 
     void StartGame()
     {
         timeLeft = 30f;
 
         GenerateTarget();
+
         FillGrid();
+
         SelectCell(0);
 
         active = true;
     }
 
+    // =========================================================
+    // UPDATE
+    // =========================================================
+
     void Update()
     {
-        if (!active) return;
+        if (!active)
+            return;
 
         HandleInput();
 
         timeLeft -= Time.deltaTime;
-        timerText.text = Mathf.Ceil(timeLeft).ToString();
+
+        timerText.text =
+            Mathf.Ceil(timeLeft).ToString();
+
+        // =====================================================
+        // TEMPO ACABOU
+        // =====================================================
 
         if (timeLeft <= 0)
         {
-            GameState.Instance.IncreaseInfection(0.2f);
             active = false;
+
+            Debug.Log(
+                "ANTIVIRUS: tempo acabou!"
+            );
+
+            // Tratamento falhou
+            if (GameState.Instance != null)
+            {
+                GameState.Instance
+                    .FinishAntivirusTreatment(false);
+            }
         }
     }
 
+    // =========================================================
+    // INPUT
+    // =========================================================
+
     void HandleInput()
     {
-        if (cells.Count == 0 || columns <= 0) return;
+        if (cells.Count == 0 || columns <= 0)
+            return;
 
-        int row = selectedIndex / columns;
-        int col = selectedIndex % columns;
+        int row =
+            selectedIndex / columns;
 
-        if (Input.GetKeyDown(KeyCode.RightArrow)) col++;
-        if (Input.GetKeyDown(KeyCode.LeftArrow)) col--;
-        if (Input.GetKeyDown(KeyCode.DownArrow)) row++;
-        if (Input.GetKeyDown(KeyCode.UpArrow)) row--;
+        int col =
+            selectedIndex % columns;
 
-        int maxRow = Mathf.CeilToInt((float)cells.Count / columns) - 1;
+        if (Input.GetKeyDown(KeyCode.RightArrow))
+            col++;
 
-        row = Mathf.Clamp(row, 0, maxRow);
-        col = Mathf.Clamp(col, 0, columns - 1);
+        if (Input.GetKeyDown(KeyCode.LeftArrow))
+            col--;
 
-        int newIndex = row * columns + col;
+        if (Input.GetKeyDown(KeyCode.DownArrow))
+            row++;
+
+        if (Input.GetKeyDown(KeyCode.UpArrow))
+            row--;
+
+        int maxRow =
+            Mathf.CeilToInt(
+                (float)cells.Count / columns
+            ) - 1;
+
+        row = Mathf.Clamp(
+            row,
+            0,
+            maxRow
+        );
+
+        col = Mathf.Clamp(
+            col,
+            0,
+            columns - 1
+        );
+
+        int newIndex =
+            row * columns + col;
 
         if (newIndex >= cells.Count)
             newIndex = cells.Count - 1;
 
-        if (newIndex >= 0 && newIndex < cells.Count)
+        if (
+            newIndex >= 0 &&
+            newIndex < cells.Count
+        )
+        {
             SelectCell(newIndex);
+        }
 
         if (Input.GetKeyDown(KeyCode.Return))
+        {
             Confirm();
+        }
     }
+
+    // =========================================================
+    // SELECIONAR
+    // =========================================================
 
     void SelectCell(int index)
     {
-        if (cells.Count == 0) return;
+        if (cells.Count == 0)
+            return;
 
-        cells[selectedIndex].SetSelected(false);
+        cells[selectedIndex]
+            .SetSelected(false);
 
         selectedIndex = index;
 
-        cells[selectedIndex].SetSelected(true);
+        cells[selectedIndex]
+            .SetSelected(true);
     }
+
+    // =========================================================
+    // CONFIRMAR
+    // =========================================================
 
     void Confirm()
     {
-        string value = cells[selectedIndex].txt.text;
+        string value =
+            cells[selectedIndex].txt.text;
+
+        // =====================================================
+        // ACERTO
+        // =====================================================
 
         if (value == target)
         {
-            GameState.Instance.CleanInfection(0.1f);
-
-            VirusEventManager.Instance.EndVirus();
-
             active = false;
-            StartCoroutine(SuccessFlow());
+
+            if (GameState.Instance != null)
+            {
+                // NÃO aumenta nem diminui a infecção.
+                // Apenas elimina o vírus atual.
+
+                GameState.Instance
+                    .FinishAntivirusTreatment(true);
+            }
+
+            Debug.Log(
+                "ANTIVIRUS: ACERTOU!"
+            );
+
+            StartCoroutine(
+                SuccessFlow()
+            );
         }
+
+        // =====================================================
+        // ERRO
+        // =====================================================
+
         else
         {
-            GameState.Instance.IncreaseInfection(0.05f);
+            Debug.Log(
+                "ANTIVIRUS: resposta errada!"
+            );
+
+            // Erro NÃO cria outro vírus.
+            // Apenas continua o minigame.
         }
     }
+
+    // =========================================================
+    // TARGET
+    // =========================================================
 
     void GenerateTarget()
     {
-        target = Random.Range(1000, 9999).ToString();
+        target =
+            Random.Range(
+                1000,
+                9999
+            ).ToString();
+
         targetText.text = target;
     }
+
+    // =========================================================
+    // GRID
+    // =========================================================
 
     void FillGrid()
     {
         foreach (var c in cells)
         {
-            c.SetNumber(Random.Range(1000, 9999).ToString());
+            c.SetNumber(
+                Random.Range(
+                    1000,
+                    9999
+                ).ToString()
+            );
         }
 
         if (cells.Count > 0)
-            cells[Random.Range(0, cells.Count)].SetNumber(target);
+        {
+            cells[
+                Random.Range(
+                    0,
+                    cells.Count
+                )
+            ].SetNumber(target);
+        }
     }
+
+    // =========================================================
+    // ATUALIZAR NÚMEROS
+    // =========================================================
 
     IEnumerator UpdateNumbersRoutine()
     {
@@ -169,18 +321,29 @@ public class AntivirusMinigame : MonoBehaviour
             if (active)
                 FillGrid();
 
-            yield return new WaitForSeconds(updateInterval);
+            yield return new WaitForSeconds(
+                updateInterval
+            );
         }
     }
+
+    // =========================================================
+    // SUCESSO
+    // =========================================================
 
     IEnumerator SuccessFlow()
     {
         popupAcerto.SetActive(true);
-        popupText.text = "ACESSO LIBERADO";
 
-        yield return new WaitForSeconds(2.5f);
+        popupText.text =
+            "ACESSO LIBERADO";
+
+        yield return new WaitForSeconds(
+            2.5f
+        );
 
         antivirusGroup.SetActive(false);
+
         popupAcerto.SetActive(false);
 
         sistemaSeguroPanel.SetActive(true);

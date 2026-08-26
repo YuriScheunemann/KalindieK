@@ -1,15 +1,14 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
-using System.Xml.Schema;
 
 public class Empregado : MonoBehaviour
 {
+    private bool virusTriggered = false;
 
-    bool virusTrigged = false;
-     [Header("Empregados")]
+    [Header("Empregados")]
     public int totalEmployees = 0;
-    public  int busyEmployees = 0;
+    public int busyEmployees = 0;
 
     [Header("Preço")]
     public float employeePrice = 100;
@@ -23,7 +22,8 @@ public class Empregado : MonoBehaviour
     [Header("Feedback")]
     public TextMeshProUGUI feedbackText;
     public float feedbackDuration = 2f;
-        void Start()
+
+    void Start()
     {
         UpdateUI();
 
@@ -41,11 +41,14 @@ public class Empregado : MonoBehaviour
         if (HasFreeEmployee())
         {
             busyEmployees++;
+
             UpdateUI();
+
             return true;
         }
 
         ShowFeedback("Sem empregados livres!");
+
         return false;
     }
 
@@ -61,58 +64,96 @@ public class Empregado : MonoBehaviour
 
     public void BuyEmployee()
     {
-        if (moneyManager.HasMoney(employeePrice))
-        {
-            moneyManager.SpendMoney(employeePrice);
-
-            totalEmployees++;
-
-            employeePrice *= priceMultiplier;
-
-            UpdateUI();
-
-            ShowFeedback("Você comprou um empregado! ");
-
-            Debug.Log("Comprou empregado!");
-
-            if (totalEmployees >= 5 && !virusTrigged)
-        {
-            virusTrigged = true;
-
-            if(VirusEventManager.Instance != null)
-               VirusEventManager.Instance.StartVirus();
-
-            if(GameState.Instance != null)
-                GameState.Instance.UnlockVirusSystem();
-        }
-        }
-        else
+        if (!moneyManager.HasMoney(employeePrice))
         {
             ShowFeedback("Dinheiro insuficiente!");
+
             Debug.Log("Dinheiro insuficiente!");
+
+            return;
+        }
+
+        // =====================================================
+        // COMPRA DO EMPREGADO
+        // =====================================================
+
+        moneyManager.SpendMoney(employeePrice);
+
+        totalEmployees++;
+
+        employeePrice *= priceMultiplier;
+
+        UpdateUI();
+
+        ShowFeedback(
+            "Você comprou um empregado!"
+        );
+
+        Debug.Log(
+            "Comprou empregado!"
+        );
+
+        // =====================================================
+        // PRIMEIRO EVENTO DO VÍRUS
+        // =====================================================
+
+        if (
+            totalEmployees >= 5 &&
+            !virusTriggered
+        )
+        {
+            virusTriggered = true;
+
+            Debug.Log(
+                "EVENTO DO VÍRUS DISPARADO!"
+            );
+
+            if (GameState.Instance != null)
+            {
+                // Libera o sistema
+                GameState.Instance.UnlockVirusSystem();
+
+                // =================================================
+                // COMEÇA O EVENTO COM INFECÇÃO = 0
+                // =================================================
+
+                GameState.Instance.StartNewVirusEvent();
+            }
         }
     }
 
     void UpdateUI()
     {
         if (employeeText != null)
-            employeeText.text = $"Empregados: {totalEmployees} ({busyEmployees} ocupados)";
+        {
+            employeeText.text =
+                $"Empregados: {totalEmployees} ({busyEmployees} ocupados)";
+        }
 
         if (priceText != null)
-            priceText.text = $"Comprar: ${employeePrice:F0}";
+        {
+            priceText.text =
+                $"Comprar: ${employeePrice:F0}";
+        }
     }
 
     void ShowFeedback(string msg)
     {
         if (feedbackText != null)
-            StartCoroutine(FeedbackRoutine(msg));
+        {
+            StartCoroutine(
+                FeedbackRoutine(msg)
+            );
+        }
     }
 
     IEnumerator FeedbackRoutine(string msg)
     {
         feedbackText.text = msg;
 
-        yield return new WaitForSeconds(feedbackDuration);
+        yield return new WaitForSeconds(
+            feedbackDuration
+        );
 
         feedbackText.text = "";
     }

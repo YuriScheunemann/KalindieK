@@ -12,15 +12,24 @@ public class BotaoAntivirus : MonoBehaviour
 
     public AntivirusMinigame minigame;
 
-    bool tutorialActive = false;
+    private bool tutorialActive = false;
 
     public void StartFlow()
     {
+        if (VirusEventManager.Instance == null)
+            return;
+
         if (!VirusEventManager.Instance.virusActive)
         {
             Debug.Log("Sem vírus ativo");
             return;
         }
+
+        // =====================================================
+        // DESLIGA O VÍRUS ATUAL
+        // =====================================================
+
+        GameState.Instance.StartAntivirusTreatment();
 
         botao.SetActive(false);
         tutorialPanel.SetActive(true);
@@ -29,15 +38,19 @@ public class BotaoAntivirus : MonoBehaviour
         @"<line-height=400%><b>ENCONTRE O NÚMERO CORRETO\n" +
         "USE AS SETAS PARA NAVEGAR\n" +
         "PRESSIONE ENTER PARA CONFIRMAR\n" +
-        "PRESSIONE E PARA PULAR</b></line-height>" ;
+        "PRESSIONE E PARA PULAR</b></line-height>";
 
         tutorialActive = true;
-        StartCoroutine(TutorialTimer());
+
+        StartCoroutine(
+            TutorialTimer()
+        );
     }
 
     void Update()
     {
-        if (!tutorialActive) return;
+        if (!tutorialActive)
+            return;
 
         if (Input.GetKeyDown(KeyCode.E))
         {
@@ -48,12 +61,14 @@ public class BotaoAntivirus : MonoBehaviour
     IEnumerator TutorialTimer()
     {
         yield return new WaitForSeconds(20f);
+
         StartGame();
     }
 
     void SkipTutorial()
     {
         StopAllCoroutines();
+
         StartGame();
     }
 
@@ -67,6 +82,8 @@ public class BotaoAntivirus : MonoBehaviour
 
         minigame.StartMinigame();
 
-        Debug.Log("Minigame iniciado");
+        Debug.Log(
+            "Minigame iniciado"
+        );
     }
 }

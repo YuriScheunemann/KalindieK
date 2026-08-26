@@ -2548,6 +2548,10 @@ PrefabInstance:
       propertyPath: m_RaycastTarget
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4146166357427239975, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4353540855749776802, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2570,6 +2574,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4353540855749776802, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4514819043502963079, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4560050447713992864, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
@@ -2663,6 +2671,10 @@ PrefabInstance:
     - target: {fileID: 5057002606433743909, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_RaycastTarget
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5059088101689647758, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5251323050552902499, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3227,6 +3239,10 @@ PrefabInstance:
     - target: {fileID: 7522977966703668168, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7546039500509355132, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
+      propertyPath: maxAlpha
+      value: 255
       objectReference: {fileID: 0}
     - target: {fileID: 7546039500509355132, guid: 68950b89a667ce7498e35051bb87ec97, type: 3}
       propertyPath: virusPanel
@@ -7950,6 +7966,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VirusEventManager
   virusActive: 0
+  virusSound: {fileID: 0}
+  virusClip: {fileID: 0}
 --- !u!4 &592533280
 Transform:
   m_ObjectHideFlags: 0
