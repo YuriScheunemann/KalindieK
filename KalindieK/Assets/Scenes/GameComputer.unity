@@ -20161,11 +20161,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2035956862}
   m_CullTransparentMesh: 1
---- !u!1 &2057646576 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3870941522848039543, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-  m_PrefabInstance: {fileID: 8964227601394585409}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2073269156
 GameObject:
   m_ObjectHideFlags: 0
@@ -22655,30 +22650,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Posts
       objectReference: {fileID: 0}
-    - target: {fileID: 2656268509312853002, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: postButton
-      value: 
-      objectReference: {fileID: 215305146783560642}
-    - target: {fileID: 4219901145855128605, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4271798483754602423, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 4666925902829780156, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 45.3
-      objectReference: {fileID: 0}
-    - target: {fileID: 4666925902829780156, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -46.9
-      objectReference: {fileID: 0}
-    - target: {fileID: 4693922118856331400, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_hasFontAssetChanged
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -22759,89 +22730,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5256417848609787399, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_fontSize
-      value: 15.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5256417848609787399, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_fontSizeBase
-      value: 15.4
-      objectReference: {fileID: 0}
-    - target: {fileID: 5256417848609787399, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_sharedMaterial
-      value: 
-      objectReference: {fileID: -4406428672775297824, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
-    - target: {fileID: 5256417848609787399, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_hasFontAssetChanged
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5523891872589573540, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_LocalScale.x
-      value: 0.7459468
-      objectReference: {fileID: 0}
-    - target: {fileID: 5523891872589573540, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.7459468
-      objectReference: {fileID: 0}
-    - target: {fileID: 5523891872589573540, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_LocalScale.z
-      value: 0.7459468
-      objectReference: {fileID: 0}
-    - target: {fileID: 5523891872589573540, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -5.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 5533399555476749130, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5981337555017211922, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: postButton
-      value: 
-      objectReference: {fileID: 215305146783560642}
-    - target: {fileID: 6291091421218133285, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_text
-      value: "Amante dos Deuses777\nMas como esse c\xE9u est\xE1 lindo!\n\nJ\xE3oDXbeck89741\nDe
-        fato est\xE1 \xE9 provavelmente a pintura mais bonita que eu j\xE1 vi na
-        vida."
-      objectReference: {fileID: 0}
-    - target: {fileID: 7018709541361711102, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_hasFontAssetChanged
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7644131958340848712, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_Name
-      value: MoneyButton
-      objectReference: {fileID: 0}
-    - target: {fileID: 8952261691820413178, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: avaliationsObject
-      value: 
-      objectReference: {fileID: 2057646576}
-    - target: {fileID: 8961340794635142822, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: OnBuyAvaliationArea.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 2057646576}
-    - target: {fileID: 9191498957288831038, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: -15.7
-      objectReference: {fileID: 0}
-    - target: {fileID: 9191498957288831038, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 15.8
-      objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 0}
-    - {fileID: 0}
-    - {fileID: 39361521430875139, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-    - {fileID: 4271798483754602423, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
