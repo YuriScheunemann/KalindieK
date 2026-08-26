@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e74e3545e2d4dd74aa67fbc9fb345f99, type: 3}
+  m_Name: CommentsImage
+  m_EditorClassIdentifier: Assembly-CSharp::CommentsSO
+  comments:
+  - "Amante dos Deuses777\r\nMas como esse c\xE9u est\xE1 lindo!\r\n\r\nJ\xE3oDXbeck89741\r\nDe
+    fato est\xE1 \xE9 provavelmente a pintura mais bonita que eu j\xE1 vi na vida."
+  - "Usu\xE1rio 747\r\nWow, adorei este quadro r\xFAstico .\r\n\r\nGato ladr\xE3o06\r\nDe
+    fato uma pe\xE7a \xFAnica."
