@@ -18,6 +18,11 @@ public class Save
 public class SaveSystem : MonoBehaviour
 {
     [SerializeField] private bool _canSave = true;
+
+    void Start()
+    {
+        LoadGame();
+    }
     void Update()
     {
         if (_canSave)

@@ -161,6 +161,7 @@ public class GameController : MonoBehaviour
             _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
         }
         UpdateUI();
+        print("Money loaded: " + money.MoneyAtualizated + "$");
     }
     public string GetDay()
     {

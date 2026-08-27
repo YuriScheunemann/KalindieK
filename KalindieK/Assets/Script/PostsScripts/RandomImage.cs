@@ -1,19 +1,17 @@
+using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
 public class ImagePost
 {
-    private Sprite _spriteImage;
-    private Sprite _spriteVideo;
-    private Sprite _spriteMusic;
-    public ImagePost(Sprite spriteImage, Sprite spriteVideo, Sprite spriteMusic)
+    private Image _spriteImage;
+    
+    public ImagePost(Image postImage)
     {
-        _spriteImage = spriteImage;
-        _spriteVideo = spriteVideo;
-        _spriteMusic = spriteMusic;
+        _spriteImage = postImage;
+       
     }
-    public Sprite SpriteImage { get => _spriteImage; }
-    public Sprite SpriteVideo { get => _spriteVideo; }
-    public Sprite SpriteMusic { get => _spriteMusic; }
+    public Image SpriteImage { get => _spriteImage; }
+ 
 }
 public class RandomImage : MonoBehaviour
 {
@@ -35,5 +33,22 @@ public class RandomImage : MonoBehaviour
             postImage.sprite = _spriteVideo[Random.Range(0, _spriteVideo.Length)];
         if(typeOfPost == TypeOfPost.Music)
             postImage.sprite = _spriteMusic[Random.Range(0, _spriteMusic.Length)];
+
+        GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
+        GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
+    }
+    private void SaveGameUpgrades()
+    {
+        ImagePost imagePost = new ImagePost(postImage);
+        string json = JsonUtility.ToJson(imagePost);
+        string path = Application.persistentDataPath + "/upgrades.json";
+        File.WriteAllText(path, json);
+    }
+
+    private void LoadGameUpgrades()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        ImagePost imagePost = JsonUtility.FromJson<ImagePost>(json);
+        postImage = imagePost.SpriteImage;       
     }
 }
