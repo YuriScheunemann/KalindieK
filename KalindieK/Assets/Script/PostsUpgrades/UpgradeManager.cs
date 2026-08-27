@@ -20,19 +20,20 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private PostsMoneyScriptableObjects Configuration;   
     public static UpgradeManager Instance;  
     [SerializeField] private GameObject postsPrefab;
+
     [Header("Upgrade AbaComentários")]   
     public float upgradeCostAbaComentarios;
 
-    [Header("Upgrade Avaliation")]    
-    public float upgradeCostAvaliation;
+    [Header("Upgrade Avaliation")]
+    [SerializeField] private float upgradeCostAvaliation;
 
     [Header("Upgrade AbaPatrocínios")]
-    public UnityEvent onUpgradeAbaPatrocinios;
-    public float upgradeCostAbaPatrocinios;
+    [SerializeField] private UnityEvent onUpgradeAbaPatrocinios;
+    [SerializeField] private float upgradeCostAbaPatrocinios;
 
     [Header("Upgrade Blur")]
     internal int upgradeLevelBlur = 0;
-    public float upgradeCostBlur;
+    [SerializeField] private float upgradeCostBlur;
 
     [Header("Booleanas")]
     public bool AbaComentsOn = false;
@@ -55,9 +56,9 @@ public class UpgradeManager : MonoBehaviour
     }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
-        if (spendBtn.CanSpend())
+        if (spendBtn.CanSpend(upgradeCostAbaComentarios))
         {
-            spendBtn.ConfirmSpend();
+            spendBtn.ConfirmSpend(upgradeCostAbaComentarios);
 
             AbaComentsOn = true;
         }
@@ -65,18 +66,18 @@ public class UpgradeManager : MonoBehaviour
 
     public void UpgradeAvaliation(SpendMoneyButton spendBtn)
     {       
-        if (spendBtn.CanSpend())
+        if (spendBtn.CanSpend(upgradeCostAvaliation))
         {
-            spendBtn.ConfirmSpend();            
+            spendBtn.ConfirmSpend(upgradeCostAvaliation);            
             AvaliationsOn = true;          
         }
     }
 
     public void UpgradeAbaPatrocinios(SpendMoneyButton spendBtn)
     {
-        if (spendBtn.CanSpend())
+        if (spendBtn.CanSpend(upgradeCostAbaPatrocinios))
         {
-            spendBtn.ConfirmSpend();          
+            spendBtn.ConfirmSpend(upgradeCostAbaPatrocinios);          
         }
     }
 

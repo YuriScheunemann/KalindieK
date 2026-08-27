@@ -52,8 +52,7 @@ public class GameController : MonoBehaviour
     [Header("Money Config")]
     public bool isUpdating = false;
 
-    [SerializeField] private float _moneyWinPerButtonMax;
-    public float moneySpendPerButton;
+    [SerializeField] private float _moneyWinPerButtonMax;  
 
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
@@ -132,7 +131,7 @@ public class GameController : MonoBehaviour
         }
     }
 
-    public void SpendMoney()
+    public void SpendMoney(float moneySpendPerButton)
     {
         if (activeConfig.moneyAtualizated < moneySpendPerButton)
             return;

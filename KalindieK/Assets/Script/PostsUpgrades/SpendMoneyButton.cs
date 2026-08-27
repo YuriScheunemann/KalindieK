@@ -1,5 +1,5 @@
 using UnityEngine;
-using UnityEngine.Events;
+
 public class SpendMoneyButton : MonoBehaviour
 {
     [Header("Instances")]    
@@ -7,34 +7,24 @@ public class SpendMoneyButton : MonoBehaviour
     [SerializeField] private UpgradeManager upgradeManager;
   
     [Header("Values")]
-    public float moneySpendPerButton;       
-    public int timesPlayerPressedButton;
-    public int howManyTimesPlayerCanPressButton;    
-    public int BtnIndex;
+    [SerializeField] private int timesPlayerPressedButton;
+    [SerializeField] private int howManyTimesPlayerCanPressButton;    
+  
     public bool isNoMoreMoneySpend = false;
 
-    public bool CanSpend()
+    public bool CanSpend(float moneySpendPerButton)
     {
-        DeterminarCusto();
-
         if (Configuration.moneyAtualizated < moneySpendPerButton) return false;
         if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton) return false;
         return true;
     }
+   
 
-    private void DeterminarCusto()
-    {
-        if (BtnIndex == 1) moneySpendPerButton = upgradeManager.upgradeCostAbaComentarios;
-        else if (BtnIndex == 2) moneySpendPerButton = upgradeManager.upgradeCostAvaliation;
-        else if (BtnIndex == 3) moneySpendPerButton = upgradeManager.upgradeCostAbaPatrocinios;
-    }
-
-    public void ConfirmSpend()
+    public void ConfirmSpend(float moneySpendPerButton)
     {
         if (GameController.Instance != null)
         {
-            GameController.Instance.moneySpendPerButton = moneySpendPerButton;
-            GameController.Instance.SpendMoney();
+            GameController.Instance.SpendMoney(moneySpendPerButton);
             timesPlayerPressedButton += 1;          
             if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton)
                 gameObject.SetActive(false);            

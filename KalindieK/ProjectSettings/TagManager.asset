@@ -49,6 +49,9 @@ TagManager:
   - name: NPCS
     uniqueID: 3257703923
     locked: 0
+  - name: SiteExtremity
+    uniqueID: 1369930341
+    locked: 0
   m_RenderingLayers:
   - Default
   - Light Layer 1 - Light Layer 1 - Light Layer 1
