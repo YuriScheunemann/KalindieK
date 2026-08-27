@@ -1,6 +1,20 @@
 using UnityEngine;
 using UnityEngine.UI;
-
+public class ImagePost
+{
+    private Sprite _spriteImage;
+    private Sprite _spriteVideo;
+    private Sprite _spriteMusic;
+    public ImagePost(Sprite spriteImage, Sprite spriteVideo, Sprite spriteMusic)
+    {
+        _spriteImage = spriteImage;
+        _spriteVideo = spriteVideo;
+        _spriteMusic = spriteMusic;
+    }
+    public Sprite SpriteImage { get => _spriteImage; }
+    public Sprite SpriteVideo { get => _spriteVideo; }
+    public Sprite SpriteMusic { get => _spriteMusic; }
+}
 public class RandomImage : MonoBehaviour
 {
     [SerializeField] private TypeOfPost typeOfPost;
