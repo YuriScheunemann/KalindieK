@@ -39,11 +39,15 @@ public class UpgradeManager : MonoBehaviour
     public bool AbaComentsOn = false;
     //public bool AbaPatrociniosOn = false;
     public bool AvaliationsOn = false;
-   
+
+    [Header("Sounds")]
+    [SerializeField] private AudioSource listener;
+    [SerializeField] private AudioClip clickSound;
 
     [Header("SaveEvents")]
     public UnityEvent OnSaveGame;
     public UnityEvent OnLoadGame;
+
 
     void Awake()
     {
@@ -56,6 +60,7 @@ public class UpgradeManager : MonoBehaviour
     }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
+        listener.PlayOneShot(clickSound);
         if (spendBtn.CanSpend(upgradeCostAbaComentarios))
         {
             spendBtn.ConfirmSpend(upgradeCostAbaComentarios);
@@ -65,7 +70,8 @@ public class UpgradeManager : MonoBehaviour
     }
 
     public void UpgradeAvaliation(SpendMoneyButton spendBtn)
-    {       
+    {
+        listener.PlayOneShot(clickSound);
         if (spendBtn.CanSpend(upgradeCostAvaliation))
         {
             spendBtn.ConfirmSpend(upgradeCostAvaliation);            
@@ -75,6 +81,7 @@ public class UpgradeManager : MonoBehaviour
 
     public void UpgradeAbaPatrocinios(SpendMoneyButton spendBtn)
     {
+        listener.PlayOneShot(clickSound);
         if (spendBtn.CanSpend(upgradeCostAbaPatrocinios))
         {
             spendBtn.ConfirmSpend(upgradeCostAbaPatrocinios);          
@@ -83,6 +90,7 @@ public class UpgradeManager : MonoBehaviour
 
     public void UpgradeBlur(SpendMoneyButton spendBtn)
     {
+        listener.PlayOneShot(clickSound);
         if (Configuration.moneyAtualizated < upgradeCostBlur)
             return;
         Configuration.moneyAtualizated -= upgradeCostBlur;

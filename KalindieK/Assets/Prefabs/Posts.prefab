@@ -673,6 +673,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ec69ef0864b204d44b55dfdee6a7bebc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ActiveAndDesactivePanels
+  listener: {fileID: 0}
+  clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
 --- !u!1 &4219901145855128605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1801,6 +1803,8 @@ MonoBehaviour:
   viewsCap: 50
   avaliationLikeCap: 5.5
   avaliationDislikeCap: 1.5
+  listener: {fileID: 0}
+  clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
 --- !u!1 &8132465590426963787
 GameObject:
   m_ObjectHideFlags: 0

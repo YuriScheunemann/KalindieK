@@ -2,16 +2,19 @@ using UnityEngine;
 
 public class OpenOpenClosePanels : MonoBehaviour
 {
-    public GameObject Openpanel;
-    public GameObject closePanel;
-    
+    [SerializeField] private GameObject Openpanel;
+    [SerializeField] private GameObject closePanel;
+    [SerializeField] private AudioSource listener;
+    [SerializeField] private AudioClip clickSound;
     public void BtnPressedOpen()
     {
-        Openpanel.SetActive(true);
+        listener.PlayOneShot(clickSound);
+        Openpanel.SetActive(true);      
     }
 
     public void BtnPressedClose() 
     {
+        listener.PlayOneShot(clickSound);
         closePanel.SetActive(false);    
     }
 }

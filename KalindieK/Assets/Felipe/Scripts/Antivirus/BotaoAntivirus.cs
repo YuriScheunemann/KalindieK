@@ -13,9 +13,11 @@ public class BotaoAntivirus : MonoBehaviour
     public AntivirusMinigame minigame;
 
     private bool tutorialActive = false;
-
+    [SerializeField] private AudioSource listener;
+    [SerializeField] private AudioClip clickSound;
     public void StartFlow()
     {
+        listener.PlayOneShot(clickSound);
         if (VirusEventManager.Instance == null)
             return;
 
