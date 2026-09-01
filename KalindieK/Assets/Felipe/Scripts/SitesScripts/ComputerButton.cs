@@ -7,6 +7,6 @@ public class ComputerButton : MonoBehaviour
 
     public void Open()
     {
-        manager.OpenPanel(panel);
+       // manager.OpenPanel(panel);
     }
 }

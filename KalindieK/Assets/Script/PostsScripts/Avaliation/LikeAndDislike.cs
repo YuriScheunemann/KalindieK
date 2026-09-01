@@ -6,12 +6,12 @@ using UnityEngine;
 
 public class AvaliationValues
 {
-    private List<TextMeshProUGUI> _likesIndexList = new List<TextMeshProUGUI>();
-    private List<TextMeshProUGUI> _dislikesIndexList = new List<TextMeshProUGUI>();
-    private List<float> likeCapIndex = new List<float>();
-    private List<float> dislikeCapIndex = new List<float>(); 
-    private TextMeshProUGUI likesTxt;
-    private TextMeshProUGUI dislikesTxt;
+    public List<TextMeshProUGUI> _likesIndexList = new List<TextMeshProUGUI>();
+    public List<TextMeshProUGUI> _dislikesIndexList = new List<TextMeshProUGUI>();
+    public List<float> likeCapIndex = new List<float>();
+    public List<float> dislikeCapIndex = new List<float>();
+    public TextMeshProUGUI likesTxt;
+    public TextMeshProUGUI dislikesTxt;
     public AvaliationValues(List<TextMeshProUGUI> likesIndexList, List<TextMeshProUGUI> dislikesIndexList, List<float> likeCapIndex, List<float> dislikeCapIndex)
     {
         _likesIndexList = likesIndexList;

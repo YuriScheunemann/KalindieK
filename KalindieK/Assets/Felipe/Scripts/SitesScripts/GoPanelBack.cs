@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class GoPanelBack : MonoBehaviour
 {
-    public ComputerUIManager manager;
+    /*public ComputerUIManager manager;
     public ComputerPanel targetPanel;
 
     void Awake()
@@ -14,5 +14,5 @@ public class GoPanelBack : MonoBehaviour
     void Go()
     {
         manager.OpenPanel(targetPanel);
-    }
+    }*/
 }

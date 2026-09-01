@@ -15,5 +15,5 @@ MonoBehaviour:
   moneyWinPerSecond: 2
   moneyAtualizated: 0
   maxMoneyWin: 140
-  moneyInBank: 55
-  NewGame: 0
+  moneyInBank: 0
+  NewGame: 1

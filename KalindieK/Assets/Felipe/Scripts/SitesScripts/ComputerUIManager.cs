@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 public class ComputerUIManager : MonoBehaviour
 {
-    public List<ComputerPanelUI> panels;
+  /*  public List<ComputerPanelUI> panels;
     public List<ComputerButton> buttons;
 
     private Dictionary<ComputerPanel, ComputerPanelUI> panelDict;
@@ -112,6 +112,6 @@ public class ComputerUIManager : MonoBehaviour
             currentPanel = ComputerPanel.Desktop;
             panelDict[ComputerPanel.Desktop].Show();
         }
-    }
+    }*/
     
 }

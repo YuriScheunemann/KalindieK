@@ -5,12 +5,11 @@ using UnityEngine.UI;
 [System.Serializable]
 public class ImagePost
 {
-    private Image _spriteImage;
+    public Image _spriteImage;
     
     public ImagePost(Image postImage)
     {
-        _spriteImage = postImage;
-       
+        _spriteImage = postImage;       
     }
     public Image SpriteImage { get => _spriteImage; }
  

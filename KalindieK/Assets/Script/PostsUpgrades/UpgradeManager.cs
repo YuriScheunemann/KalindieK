@@ -5,8 +5,8 @@ using UnityEngine.Events;
 [System.Serializable]
 public class Bought
 {
-    private bool _abaComentsOn;
-    private bool _avaliationsOn;
+    public bool _abaComentsOn;
+    public bool _avaliationsOn;
     public Bought(bool AbaComentsOn, bool AvaliationsOn)
     {
         _abaComentsOn = AbaComentsOn;
@@ -36,9 +36,9 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private float upgradeCostBlur;
 
     [Header("Booleanas")]
-    public bool AbaComentsOn = false;
+    public bool AbaComentsOn;
     //public bool AbaPatrociniosOn = false;
-    public bool AvaliationsOn = false;
+    public bool AvaliationsOn;
 
     [Header("Sounds")]
     [SerializeField] private AudioSource listener;

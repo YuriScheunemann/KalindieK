@@ -6,7 +6,7 @@ using static Money;
 [System.Serializable]
 public class Save
 {
-    private int _saveID;
+    public int _saveID;
 
     public Save(int saveID)
     {
@@ -22,6 +22,7 @@ public class SaveSystem : MonoBehaviour
     void Start()
     {
         LoadGame();
+       
     }
     void Update()
     {
@@ -38,6 +39,7 @@ public class SaveSystem : MonoBehaviour
 
         string json = File.ReadAllText(Application.persistentDataPath + "/save.json");
         Save save = JsonUtility.FromJson<Save>(json);
+        print(save._saveID);
         GameController.Instance.OnLoadGame.Invoke();
     }
 
@@ -49,6 +51,7 @@ public class SaveSystem : MonoBehaviour
         string path = Application.persistentDataPath + "/save.json";
         File.WriteAllText(path, json);
         GameController.Instance.OnSaveGame.Invoke();
+        print(Application.persistentDataPath);
     }
 
     IEnumerator SaveGameRoutine()
