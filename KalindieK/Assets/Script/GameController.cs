@@ -12,17 +12,23 @@ public class Money
     private float _moneyInBank;
     private float _moneyWinPerButtonMax;
     private bool _newGame = true;
-    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame)
+    private TMP_Text moneyValuetxt;
+    private TMP_Text moneyShoptxt;
+    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, TMP_Text moneyValuetxt, TMP_Text moneyShoptxt)
     {
         _moneyAtualizated = moneyAtualizated;
         _moneyInBank = moneyInBank;
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
         _newGame = newGame;
+        this.moneyValuetxt = moneyValuetxt;
+        this.moneyShoptxt = moneyShoptxt;
     }
     public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyInBank { get => _moneyInBank; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
     public bool NewGame { get => _newGame; }
+    public TMP_Text MoneyValueTxt { get => moneyValuetxt; }
+    public TMP_Text MoneyShopTxt { get => moneyShoptxt; }
 }
 
 public class GameController : MonoBehaviour
@@ -144,7 +150,7 @@ public class GameController : MonoBehaviour
     {
         if (activeConfig == null)
             return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame, moneyValuetxt, moneyShoptxt);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
@@ -159,6 +165,8 @@ public class GameController : MonoBehaviour
             activeConfig.moneyAtualizated = money.MoneyAtualizated;
             activeConfig.moneyInBank = money.MoneyInBank;
             _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
+            moneyValuetxt = money.MoneyValueTxt;
+            moneyShoptxt = money.MoneyShopTxt;
         }
         UpdateUI();
         print("Money loaded: " + money.MoneyAtualizated + "$");
