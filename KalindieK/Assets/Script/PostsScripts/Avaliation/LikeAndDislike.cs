@@ -1,24 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
+using System.IO;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.UIElements;
 
 public class AvaliationValues
 {
     private List<TextMeshProUGUI> _likesIndexList = new List<TextMeshProUGUI>();
     private List<TextMeshProUGUI> _dislikesIndexList = new List<TextMeshProUGUI>();
-    private float _likesCap;
-    private float _dislikesCap;
-    public AvaliationValues(List<TextMeshProUGUI> likesIndexList, List<TextMeshProUGUI> dislikesIndexList)
+    private List<float> likeCapIndex = new List<float>();
+    private List<float> dislikeCapIndex = new List<float>(); 
+    private TextMeshProUGUI likesTxt;
+    private TextMeshProUGUI dislikesTxt;
+    public AvaliationValues(List<TextMeshProUGUI> likesIndexList, List<TextMeshProUGUI> dislikesIndexList, List<float> likeCapIndex, List<float> dislikeCapIndex)
     {
         _likesIndexList = likesIndexList;
         _dislikesIndexList = dislikesIndexList;
+        this.likeCapIndex = likeCapIndex;
+        this.dislikeCapIndex = dislikeCapIndex;
+        
     }
     public List<TextMeshProUGUI> likesList { get => _likesIndexList; }
     public List<TextMeshProUGUI> dislikesList { get => _dislikesIndexList; }
+    public List<float> LikeCapIndex { get => likeCapIndex; }
+    public List<float> DislikeCapIndex { get => dislikeCapIndex; }
+   
 }
 public class LikeAndDislike : MonoBehaviour
 {
@@ -46,6 +52,8 @@ public class LikeAndDislike : MonoBehaviour
     private void Start()
     {
         upgradeManager = GetComponent<UpgradeManager>();
+        GameController.Instance.OnSaveGame.AddListener(SaveGameAvaliations);
+        GameController.Instance.OnLoadGame.AddListener(LoadGameAvaliations);
     }
     public void ResetAndStartAvaliation(float newLikeCap, float newDislikeCap)
     {
@@ -55,6 +63,8 @@ public class LikeAndDislike : MonoBehaviour
         likes = 0;
         if (upgradeManager.AvaliationsOn == true)
         {
+            dislikeCapIndex.Add(dislikesCap);
+            likeCapIndex.Add(likesCap);
             likesTxt = likesIndexList[likesIndexList.Count - 1];
             dislikesTxt = dislikesIndexList[dislikesIndexList.Count - 1];
             UpdateUi();
@@ -117,16 +127,26 @@ public class LikeAndDislike : MonoBehaviour
         {
             TextMeshProUGUI dislikeText = dislikesIndexList[i];
             float dislikeValueList = dislikeCapIndex[i];
-            dislikeText.text = $"Likes: {dislikeValueList.ToString("F0")}";
+            dislikeText.text = $"Dislikes: {dislikeValueList.ToString("F0")}";
         }
     }
     void SaveGameAvaliations()
     {
-
+        AvaliationValues avaliationValues = new AvaliationValues(likesIndexList, dislikesIndexList, likeCapIndex, dislikeCapIndex);
+        string json = JsonUtility.ToJson(avaliationValues);
+        string path = Application.persistentDataPath + "/upgrades.json";
+        File.WriteAllText(path, json);
     }
 
     void LoadGameAvaliations()
     {
-
+        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        AvaliationValues avaliationValues = JsonUtility.FromJson<AvaliationValues>(json);
+        likesIndexList = avaliationValues.likesList;
+        dislikesIndexList = avaliationValues.dislikesList;
+        likeCapIndex = avaliationValues.LikeCapIndex;
+        dislikeCapIndex = avaliationValues.DislikeCapIndex;
+        StartCoroutine(OldLikesUis());
+        StartCoroutine(OldDislikesUis());
     }
 }
