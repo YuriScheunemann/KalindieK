@@ -11,12 +11,12 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public float moneyInBank = 0f;
     public bool NewGame = true;
     private void OnEnable()
-    {
-        /*if (NewGame == true)
+    {      
+        if (NewGame == true)
         {
             moneyAtualizated = 0f;
             moneyInBank = 0f;
             NewGame = false;
-        }*/
+        }
     }
 }

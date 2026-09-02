@@ -7727,6 +7727,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: activeConfig
+      value: 
+      objectReference: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+    - target: {fileID: 4420107665623345690, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
       propertyPath: moneyShoptxt
       value: 
       objectReference: {fileID: 798249849}
@@ -18708,16 +18712,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9210efd430b7bc147b1f473e4e842364, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerUIManager
-  panels:
-  - {fileID: 692765370}
-  - {fileID: 472201220}
-  - {fileID: 1088543178}
-  - {fileID: 751715698}
-  - {fileID: 1926543377}
-  - {fileID: 131213893}
-  - {fileID: 691502397}
-  - {fileID: 165382720}
-  buttons: []
 --- !u!4 &1834962772
 Transform:
   m_ObjectHideFlags: 0

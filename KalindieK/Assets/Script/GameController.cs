@@ -8,12 +8,12 @@ using UnityEngine.Events;
 [System.Serializable]
 public class Money
 {
-    private float _moneyAtualizated;
-    private float _moneyInBank;
-    private float _moneyWinPerButtonMax;
-    private bool _newGame = true;
-    private TMP_Text moneyValuetxt;
-    private TMP_Text moneyShoptxt;
+    public float _moneyAtualizated;
+    public float _moneyInBank;
+    public float _moneyWinPerButtonMax;
+    public bool _newGame = true;
+    public TMP_Text moneyValuetxt;
+    public TMP_Text moneyShoptxt;
     public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, TMP_Text moneyValuetxt, TMP_Text moneyShoptxt)
     {
         _moneyAtualizated = moneyAtualizated;
@@ -47,18 +47,18 @@ public class GameController : MonoBehaviour
     public int minute = 0;
 
     public string locationName = "Escritório";
-   
+
     [Header("HUD")]
     [SerializeField] private TMP_Text moneyValuetxt;
     [SerializeField] private TMP_Text moneyShoptxt;
 
     [Header("Config")]
-    private PostsMoneyScriptableObjects activeConfig;
+    [SerializeField] private PostsMoneyScriptableObjects activeConfig;
 
     [Header("Money Config")]
     public bool isUpdating = false;
 
-    [SerializeField] private float _moneyWinPerButtonMax;  
+    [SerializeField] private float _moneyWinPerButtonMax;
 
     [Header("Events")]
     public UnityEvent onMoneyMaxReached;
@@ -150,7 +150,7 @@ public class GameController : MonoBehaviour
     {
         if (activeConfig == null)
             return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame, moneyValuetxt, moneyShoptxt);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame = false, moneyValuetxt, moneyShoptxt);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
@@ -160,14 +160,14 @@ public class GameController : MonoBehaviour
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/money.json");
         Money money = JsonUtility.FromJson<Money>(json);
-        if (activeConfig != null)
-        {
-            activeConfig.moneyAtualizated = money.MoneyAtualizated;
-            activeConfig.moneyInBank = money.MoneyInBank;
-            _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
-            moneyValuetxt = money.MoneyValueTxt;
-            moneyShoptxt = money.MoneyShopTxt;
-        }
+
+        activeConfig.moneyAtualizated = money.MoneyAtualizated;
+        activeConfig.moneyInBank = money.MoneyInBank;
+        _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
+        activeConfig.NewGame = money.NewGame;
+        moneyValuetxt = money.MoneyValueTxt;
+        moneyShoptxt = money.MoneyShopTxt;
+
         UpdateUI();
         print("Money loaded: " + money.MoneyAtualizated + "$");
     }
