@@ -1,19 +1,23 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 [System.Serializable]
 public class ImagePost
 {  
-    public int imageIndex;
-    public ImagePost(int imageIndex)
+    public List<int> _imageIndexsList = new List<int>();
+    public ImagePost(List<int> _imageIndexsList)
     {        
-        this.imageIndex = imageIndex;
+        this._imageIndexsList = _imageIndexsList;
     }   
-    public int ImageIndex { get => imageIndex; }
+    public List<int> indexList { get => _imageIndexsList; }
 }
 public class RandomImage : MonoBehaviour
-{   
+{
+    private List<int> _imageIndexsList = new List<int>();
     [SerializeField] private TypeOfPost typeOfPost;
     [Header("Sprites")]
     [SerializeField] private Image postImage;
@@ -26,16 +30,19 @@ public class RandomImage : MonoBehaviour
     private int ImageIndex;
     private bool isImageLoaded = false;
 
-    void Start()
+    private void Awake()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
         GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
-        print(ImageIndex + "Image");
+    }
+    void Start()
+    {       
+        //print(ImageIndex + "Image");
         if (!isImageLoaded)
         {
             if (typeOfPost == TypeOfPost.Image)
             {
-                ImageIndex = Random.Range(0, _spriteImage.Length);
+                ImageIndex = Random.Range(0, _spriteImage.Length);                
                 postImage.sprite = _spriteImage[ImageIndex];
             }
             if (typeOfPost == TypeOfPost.Video)
@@ -52,8 +59,8 @@ public class RandomImage : MonoBehaviour
     }
     private void SaveGameUpgrades()
     {
-        ImagePost imagePost = new ImagePost(ImageIndex);
-        string json = JsonUtility.ToJson(imagePost);
+        ImagePost imagePost = new ImagePost(_imageIndexsList);
+        string json = JsonUtility.ToJson(imagePost);        
         string path = Application.persistentDataPath + "/post.json";
         File.WriteAllText(path, json);
     }
@@ -63,7 +70,11 @@ public class RandomImage : MonoBehaviour
         string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
         ImagePost imagePost = JsonUtility.FromJson<ImagePost>(json);
         isImageLoaded = true;
-        ImageIndex = imagePost.ImageIndex;
-        postImage.sprite = _spriteImage[ImageIndex];
+        _imageIndexsList = imagePost._imageIndexsList;
+        for (int i = 0; i < _imageIndexsList.Count; i++)
+        {
+            ImageIndex = _imageIndexsList[i];
+            postImage.sprite = _spriteImage[ImageIndex];
+        }
     }
 }
