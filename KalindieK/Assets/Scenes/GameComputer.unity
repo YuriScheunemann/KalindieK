@@ -16771,8 +16771,44 @@ PrefabInstance:
       value: Aba de comentarios
       objectReference: {fileID: 0}
     - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_fontSize
+      value: 16.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
       propertyPath: m_margin.z
       value: -57.43483
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_fontAsset
+      value: 
+      objectReference: {fileID: 11400000, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_fontColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_fontColor.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_fontColor.r
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_fontSizeBase
+      value: 16.57
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_sharedMaterial
+      value: 
+      objectReference: {fileID: -4406428672775297824, guid: a9fb72713462bd34a99acbf23a40dd74, type: 2}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_fontColor32.rgba
+      value: 4294967295
+      objectReference: {fileID: 0}
+    - target: {fileID: 2831724160256821096, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_hasFontAssetChanged
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4689632979087744131, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -17001,6 +17037,22 @@ PrefabInstance:
     - target: {fileID: 6627034465726928114, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7081174603195332585, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 5e315e818f312d341bb0d8e6410c487f, type: 3}
+    - target: {fileID: 7081174603195332585, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_Color.b
+      value: 0.764151
+      objectReference: {fileID: 0}
+    - target: {fileID: 7081174603195332585, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_Color.g
+      value: 0.2766986
+      objectReference: {fileID: 0}
+    - target: {fileID: 7081174603195332585, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
+      propertyPath: m_Color.r
+      value: 0.1477839
       objectReference: {fileID: 0}
     - target: {fileID: 7081174603195332585, guid: 1e2c7ed247e28d5408fa04ddb6681a0d, type: 3}
       propertyPath: m_RaycastTarget
