@@ -4,15 +4,13 @@ using UnityEngine.UI;
 
 [System.Serializable]
 public class ImagePost
-{
-    public Image _spriteImage;
-    
-    public ImagePost(Image postImage)
-    {
-        _spriteImage = postImage;       
-    }
-    public Image SpriteImage { get => _spriteImage; }
- 
+{  
+    public int imageIndex;
+    public ImagePost(int imageIndex)
+    {        
+        this.imageIndex = imageIndex;
+    }   
+    public int ImageIndex { get => imageIndex; }
 }
 public class RandomImage : MonoBehaviour
 {   
@@ -25,32 +23,47 @@ public class RandomImage : MonoBehaviour
     [SerializeField] private Sprite[] _spriteVideo;
     [SerializeField] private Sprite[] _spriteMusic;
    
+    private int ImageIndex;
+    private bool isImageLoaded = false;
 
     void Start()
-    {       
-        if (typeOfPost == TypeOfPost.Image)
-            postImage.sprite = _spriteImage[Random.Range(0, _spriteImage.Length)];
-
-        if(typeOfPost == TypeOfPost.Video)
-            postImage.sprite = _spriteVideo[Random.Range(0, _spriteVideo.Length)];
-        if(typeOfPost == TypeOfPost.Music)
-            postImage.sprite = _spriteMusic[Random.Range(0, _spriteMusic.Length)];
-        
+    {
         GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
         GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
+        print(ImageIndex + "Image");
+        if (!isImageLoaded)
+        {
+            if (typeOfPost == TypeOfPost.Image)
+            {
+                ImageIndex = Random.Range(0, _spriteImage.Length);
+                postImage.sprite = _spriteImage[ImageIndex];
+            }
+            if (typeOfPost == TypeOfPost.Video)
+            {
+                ImageIndex = Random.Range(0, _spriteVideo.Length);
+                postImage.sprite = _spriteVideo[ImageIndex];
+            }
+            if (typeOfPost == TypeOfPost.Music)
+            {
+                ImageIndex = Random.Range(0, _spriteMusic.Length);
+                postImage.sprite = _spriteMusic[ImageIndex];
+            }
+        }      
     }
     private void SaveGameUpgrades()
     {
-        ImagePost imagePost = new ImagePost(postImage);
+        ImagePost imagePost = new ImagePost(ImageIndex);
         string json = JsonUtility.ToJson(imagePost);
-        string path = Application.persistentDataPath + "/upgrades.json";
+        string path = Application.persistentDataPath + "/post.json";
         File.WriteAllText(path, json);
     }
 
     private void LoadGameUpgrades()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
         ImagePost imagePost = JsonUtility.FromJson<ImagePost>(json);
-        postImage = imagePost.SpriteImage;       
+        isImageLoaded = true;
+        ImageIndex = imagePost.ImageIndex;
+        postImage.sprite = _spriteImage[ImageIndex];
     }
 }

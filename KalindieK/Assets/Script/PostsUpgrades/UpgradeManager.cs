@@ -51,10 +51,11 @@ public class UpgradeManager : MonoBehaviour
 
     void Awake()
     {
-        Instance = this;
+        Instance = this;      
     }
     void Start()
     {
+        print(GameController.Instance);
         GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
         GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
     }

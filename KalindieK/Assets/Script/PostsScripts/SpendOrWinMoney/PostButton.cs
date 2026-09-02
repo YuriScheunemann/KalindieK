@@ -3,8 +3,8 @@ using UnityEngine.UI;
 
 public class PostButton : MonoBehaviour
 {
-    [Header("ScriptableObjects")]
-    [SerializeField] private PostsMoneyScriptableObjects Configuration;
+    /*[Header("ScriptableObjects")]
+    [SerializeField] private PostsMoneyScriptableObjects Configuration;*/
 
     [Header("OtherCodes")]    
     private UpgradeManager upgradeManager;
@@ -46,7 +46,7 @@ public class PostButton : MonoBehaviour
         listener.PlayOneShot(clickSound);
         moneyWinPerButton = 12.5f;
        
-        GameController.Instance.StartUpdating(Configuration, moneyWinPerButton);       
+        GameController.Instance.StartUpdating(moneyWinPerButton);       
 
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);

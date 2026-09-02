@@ -14,7 +14,8 @@ public class Money
     public bool _newGame = true;
     public TMP_Text moneyValuetxt;
     public TMP_Text moneyShoptxt;
-    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, TMP_Text moneyValuetxt, TMP_Text moneyShoptxt)
+    public int postCount;
+    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, TMP_Text moneyValuetxt, TMP_Text moneyShoptxt, int postCount)
     {
         _moneyAtualizated = moneyAtualizated;
         _moneyInBank = moneyInBank;
@@ -22,6 +23,7 @@ public class Money
         _newGame = newGame;
         this.moneyValuetxt = moneyValuetxt;
         this.moneyShoptxt = moneyShoptxt;
+        this.postCount = postCount;
     }
     public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyInBank { get => _moneyInBank; }
@@ -29,11 +31,13 @@ public class Money
     public bool NewGame { get => _newGame; }
     public TMP_Text MoneyValueTxt { get => moneyValuetxt; }
     public TMP_Text MoneyShopTxt { get => moneyShoptxt; }
+   
 }
 
 public class GameController : MonoBehaviour
 {
     public static GameController Instance;
+    [SerializeField] private PostAddictionInScroller postAddictionInScroller;
 
     [Header("  DAY SYSTEM  ")]
 
@@ -75,11 +79,11 @@ public class GameController : MonoBehaviour
     [Header("GetComponents")]
     public LikeAndDislike LikeAndDislike { get => _likeAndDislike; }
     public UpgradeManager UpgradeManager { get => _upgradeManager; }
-
+    
+    public int postCount = 0;
     void Awake()
     {
-        if (Instance == null) Instance = this;
-        else Destroy(gameObject);
+       Instance = this;        
 
         _likeAndDislike = GetComponent<LikeAndDislike>();
         _upgradeManager = GetComponent<UpgradeManager>();
@@ -91,12 +95,9 @@ public class GameController : MonoBehaviour
         OnSaveGame.AddListener(SaveMoney);
         OnLoadGame.AddListener(LoadMoney);
     }
-    public void StartUpdating(PostsMoneyScriptableObjects config, float moneyWinPerButton)
+    public void StartUpdating(float moneyWinPerButton)
     {
-        if (config == null) return;
-
-        activeConfig = config;
-
+        if (activeConfig == null) return;
         _moneyWinPerButtonMax += moneyWinPerButton;
 
         isUpdating = true;
@@ -118,7 +119,7 @@ public class GameController : MonoBehaviour
         else
         {
             isUpdating = false;
-            PostAddictionInScroller.Instance.AddPostInScroller();
+            postAddictionInScroller.AddPostInScroller();
             if (eventInvoked)
             {
                 onMoneyMaxReached.Invoke();
@@ -150,7 +151,7 @@ public class GameController : MonoBehaviour
     {
         if (activeConfig == null)
             return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame = false, moneyValuetxt, moneyShoptxt);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame = false, moneyValuetxt, moneyShoptxt, postCount);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
@@ -167,7 +168,8 @@ public class GameController : MonoBehaviour
         activeConfig.NewGame = money.NewGame;
         moneyValuetxt = money.MoneyValueTxt;
         moneyShoptxt = money.MoneyShopTxt;
-
+        postCount = money.postCount;
+        postAddictionInScroller.LoadPostsInScroller();
         UpdateUI();
         print("Money loaded: " + money.MoneyAtualizated + "$");
     }
