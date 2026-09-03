@@ -127,7 +127,7 @@ public class Empregado : MonoBehaviour
         if (employeeText != null)
         {
             employeeText.text =
-                $"Empregados: {totalEmployees} ({busyEmployees} ocupados)";
+                $"Propagandas: {totalEmployees} ({busyEmployees} sites lançados)";
         }
 
         if (priceText != null)
