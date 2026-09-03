@@ -1,17 +1,18 @@
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
 
-[System.Serializable]
+/*[System.Serializable]
 public class PostBtn
 {
-    public bool active;
-    public PostBtn(bool active)
+  
+    public PostBtn()
     {
-        this.active = active;
+        
     }
-    public bool Actived {get => active; }
-}
+   
+}*/
 
 public class PostButton : MonoBehaviour
 {
@@ -25,8 +26,7 @@ public class PostButton : MonoBehaviour
 
     [Header("Booleans")]
     public bool viewsPerButton = false;
-    bool actived;
-
+    bool actived;   
     [Header("Values")]
     [SerializeField] private float moneyWinPerButton;
     [SerializeField] private float viewsCap = 50f;
@@ -47,6 +47,8 @@ public class PostButton : MonoBehaviour
         cam = Camera.main;
         listener = cam.GetComponent<AudioSource>();
         viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
+        PostIndexList.Instance.postButtonList.Add(this);
+        PostIndexList.Instance.postBtns.Add(actived);
         if (viewsSystem == null)
             return;
 
@@ -76,9 +78,9 @@ public class PostButton : MonoBehaviour
         actived = false;
         gameObject.SetActive(actived);
     }
-    /*private void SaveGameImage()
+   /* private void SaveGameImage()
     {
-        PostBtn postBtn = new PostBtn(actived);
+        PostBtn postBtn = new PostBtn(postBtns);
         string json = JsonUtility.ToJson(postBtn);
         string path = Application.persistentDataPath + "/post.json";
         File.WriteAllText(path, json);
@@ -87,7 +89,11 @@ public class PostButton : MonoBehaviour
     private void LoadGameImage()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
-        PostBtn imagePost = JsonUtility.FromJson<PostBtn>(json);
-        gameObject.SetActive(actived);
+        PostBtn postBtn = JsonUtility.FromJson<PostBtn>(json);
+        postBtns = postBtn.PostBtns;
+        for (int i = 0; i < postBtn.PostBtns.Count; i++)
+        {
+            
+        }       
     }*/
 }
