@@ -25,7 +25,7 @@ public class PostsLoad : MonoBehaviour
     private IEnumerator Start()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.01f);
         LoadGameImage();
         
     }
