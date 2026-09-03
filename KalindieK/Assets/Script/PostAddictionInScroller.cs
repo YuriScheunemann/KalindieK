@@ -5,13 +5,13 @@ public class PostAddictionInScroller : MonoBehaviour
     public static PostAddictionInScroller Instance;
     [SerializeField] private GameObject PostBtn;
     private GameObject newPost;
-
-   /* private void Awake()
+    //RandomImage randomImage;
+    //int imageIndex;
+    /*private void Awake()
     {
-        Instance = this;
-        print(gameObject.name);
-    }
-   */
+        Instance = this;       
+    }*/
+
     public void AddPostInScroller()
     {
         if (PostBtn == null)
@@ -20,7 +20,10 @@ public class PostAddictionInScroller : MonoBehaviour
             return;
         }
         newPost = Instantiate(PostBtn);
-        newPost.transform.SetParent(transform, false);
+        newPost.transform.SetParent(transform, false);      
+        //randomImage = (RandomImage)newPost.GetComponentInChildren(typeof(RandomImage));
+        //imageIndex++;
+        //randomImage.Index(imageIndex);
         GameController.Instance.postCount++;
     }
 

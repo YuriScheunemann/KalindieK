@@ -1,18 +1,31 @@
+using System.IO;
 using UnityEngine;
 using UnityEngine.UI;
+
+[System.Serializable]
+public class PostBtn
+{
+    public bool active;
+    public PostBtn(bool active)
+    {
+        this.active = active;
+    }
+    public bool Actived {get => active; }
+}
 
 public class PostButton : MonoBehaviour
 {
     /*[Header("ScriptableObjects")]
     [SerializeField] private PostsMoneyScriptableObjects Configuration;*/
 
-    [Header("OtherCodes")]    
+    [Header("OtherCodes")]
     private UpgradeManager upgradeManager;
     private ViewsSystem viewsSystem;
     private LikeAndDislike likeAndDislike;
 
     [Header("Booleans")]
-    public bool viewsPerButton = false;   
+    public bool viewsPerButton = false;
+    bool actived;
 
     [Header("Values")]
     [SerializeField] private float moneyWinPerButton;
@@ -24,36 +37,57 @@ public class PostButton : MonoBehaviour
     [SerializeField] private AudioSource listener;
     [SerializeField] private AudioClip clickSound;
     private Camera cam;
+    void Awake() 
+    {
+        /*GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
+        GameController.Instance.OnSaveGame.AddListener(LoadGameImage);*/
+    }
     private void Start()
     {
         cam = Camera.main;
         listener = cam.GetComponent<AudioSource>();
         viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         if (viewsSystem == null)
-             return;
-        
+            return;
+
         likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
         if (likeAndDislike == null)
-             return;
+            return;
 
         upgradeManager = GameController.Instance.GetComponent<UpgradeManager>();
         if (upgradeManager == null)
             return;
+        //LoadGameImage();       
     }
 
     public void OnButtonDown()
     {
         listener.PlayOneShot(clickSound);
         moneyWinPerButton = 12.5f;
-       
-        GameController.Instance.StartUpdating(moneyWinPerButton);       
+
+        GameController.Instance.StartUpdating(moneyWinPerButton);
 
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews(viewsCap);
-       
+
         if (likeAndDislike != null)
             likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);
-        
-        gameObject.SetActive(false);
+
+        actived = false;
+        gameObject.SetActive(actived);
     }
+    /*private void SaveGameImage()
+    {
+        PostBtn postBtn = new PostBtn(actived);
+        string json = JsonUtility.ToJson(postBtn);
+        string path = Application.persistentDataPath + "/post.json";
+        File.WriteAllText(path, json);
+    }
+
+    private void LoadGameImage()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
+        PostBtn imagePost = JsonUtility.FromJson<PostBtn>(json);
+        gameObject.SetActive(actived);
+    }*/
 }
