@@ -2,17 +2,18 @@ using UnityEngine;
 using TMPro;
 using System.IO;
 
+[System.Serializable]
 public class LikeInList
 {
-    private TextMeshProUGUI _likeText;
-    private bool _isAddedToList;
+    public TextMeshProUGUI likeText;
+    public bool isAddedToList;
     public LikeInList(TextMeshProUGUI likeText, bool isAddedToList)
     {
-        _likeText = likeText;
-        _isAddedToList = isAddedToList;
+        this.likeText = likeText;
+        this.isAddedToList = isAddedToList;
     }
-    public TextMeshProUGUI LikeText { get => _likeText; }
-    public bool IsAddedToList { get => _isAddedToList; }
+    public TextMeshProUGUI LikeText { get => likeText; }
+    public bool IsAddedToList { get => isAddedToList; }
 }
 
 public class LikeIdentification : MonoBehaviour
@@ -46,5 +47,5 @@ public class LikeIdentification : MonoBehaviour
         LikeInList bought = JsonUtility.FromJson<LikeInList>(json);
         _likeText = bought.LikeText;
         _isAddedToList = bought.IsAddedToList;
-    }
+    }    
 }

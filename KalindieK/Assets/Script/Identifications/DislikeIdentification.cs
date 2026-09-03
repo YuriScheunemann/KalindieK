@@ -2,14 +2,18 @@ using System.IO;
 using TMPro;
 using UnityEngine;
 
+[System.Serializable]
 public class DislikeInList
 {
-    private bool _isAddedToList;
-    public DislikeInList(bool isAddedToList)
+    public TextMeshProUGUI dislikeText;
+    public bool isAddedToList;
+    public DislikeInList(TextMeshProUGUI dislikeText, bool isAddedToList)
     {        
-        _isAddedToList = isAddedToList;
+        this.dislikeText = dislikeText;
+        this.isAddedToList = isAddedToList;
     }   
-    public bool IsAddedToList { get => _isAddedToList; }
+    public TextMeshProUGUI DislikeText { get => dislikeText; }
+    public bool IsAddedToList { get => isAddedToList; }
 }
 
 public class DislikeIdentification : MonoBehaviour
@@ -21,16 +25,16 @@ public class DislikeIdentification : MonoBehaviour
         if (!_isAddedToList)
         {
             LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
-            likeAndDislike.dislikesIndexList.Add(_dislikeText);
-            _isAddedToList = true;
+            likeAndDislike.dislikesIndexList.Add(_dislikeText);           
             GameController.Instance.OnSaveGame.AddListener(SaveGameDislikeIdentification);
             GameController.Instance.OnLoadGame.AddListener(LoadGameDislikeIdentification);
+            _isAddedToList = true;
         }     
     }
 
     private void SaveGameDislikeIdentification()
     {
-        DislikeInList bought = new DislikeInList(_isAddedToList);
+        DislikeInList bought = new DislikeInList(_dislikeText, _isAddedToList);
         string json = JsonUtility.ToJson(bought);
         string path = Application.persistentDataPath + "/upgrades.json";
         File.WriteAllText(path, json);
@@ -39,7 +43,8 @@ public class DislikeIdentification : MonoBehaviour
     private void LoadGameDislikeIdentification()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
-        DislikeInList bought = JsonUtility.FromJson<DislikeInList>(json);        
+        DislikeInList bought = JsonUtility.FromJson<DislikeInList>(json);
+        _dislikeText = bought.DislikeText;
         _isAddedToList = bought.IsAddedToList;
     }
 }
