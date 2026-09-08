@@ -3,39 +3,52 @@ using Unity.Cinemachine;
 
 public class AlternarCamera : MonoBehaviour
 {
-    [Header("C�meras")]
+    [Header("Câmeras")]
     [SerializeField] private CinemachineCamera cameraMenu;
     [SerializeField] private CinemachineCamera cameraPC;
 
-    [Header("Desktop")]
-    [SerializeField] private Desktop desktop;
+    private bool noPC;
 
-    private bool noPC = false;
-
-    void Update()
+    private void Start()
     {
-        if (Input.GetMouseButtonDown(0))
-        {
-            Alternar();
-        }
+        noPC = false;
+
+        if (cameraMenu != null)
+            cameraMenu.Priority = 100;
+
+        if (cameraPC != null)
+            cameraPC.Priority = 50;
     }
 
-    public void Alternar()
+    public void EntrarNoPC()
     {
-        noPC = !noPC;
-
         if (noPC)
-        {
-            cameraMenu.Priority = 50    ;
-            cameraPC.Priority = 100;
-        }
-        else
-        {
-            cameraMenu.Priority = 100;
-            cameraPC.Priority = 50;
-        }
+            return;
 
-        if (desktop != null)
-            desktop.ToggleComputador();
+        noPC = true;
+
+        Debug.Log("📷 CAMERA → PC");
+
+        if (cameraMenu != null)
+            cameraMenu.Priority = 50;
+
+        if (cameraPC != null)
+            cameraPC.Priority = 100;
+    }
+
+    public void SairDoPC()
+    {
+        if (!noPC)
+            return;
+
+        noPC = false;
+
+        Debug.Log("📷 CAMERA → MENU");
+
+        if (cameraMenu != null)
+            cameraMenu.Priority = 100;
+
+        if (cameraPC != null)
+            cameraPC.Priority = 50;
     }
 }

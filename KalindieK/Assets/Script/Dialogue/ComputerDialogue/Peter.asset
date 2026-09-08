@@ -12,12 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bddd4bac3d1d49e43ba2dde301a88043, type: 3}
   m_Name: Peter
   m_EditorClassIdentifier: Assembly-CSharp::ComputerDialogueSO
+  mensagemInicial: 1231412343
   nomePessoa: Peter
   opcao1:
-    falaJogador: Eae Peter
+    textoBotao: OP
     resposta: Opa
     audioResposta: {fileID: 0}
+    proximoDialogo: {fileID: 11400000, guid: 55494c9ad8cca134da35d4acdc574ca4, type: 2}
   opcao2:
-    falaJogador: "Quem \xE9?"
+    textoBotao: OP
     resposta: Fala Jeannie
     audioResposta: {fileID: 0}
+    proximoDialogo: {fileID: 11400000, guid: 55494c9ad8cca134da35d4acdc574ca4, type: 2}
