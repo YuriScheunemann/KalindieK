@@ -51,7 +51,7 @@ public class SaveSystem : MonoBehaviour
         string path = Application.persistentDataPath + "/save.json";
         File.WriteAllText(path, json);
         GameController.Instance.OnSaveGame.Invoke();
-        print(Application.persistentDataPath + "ABRILLLLLL");
+        print(Application.persistentDataPath);
     }
 
     IEnumerator SaveGameRoutine()

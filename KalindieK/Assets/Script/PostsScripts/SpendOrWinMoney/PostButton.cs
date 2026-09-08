@@ -70,7 +70,7 @@ public class PostButton : MonoBehaviour
         GameController.Instance.StartUpdating(moneyWinPerButton);
 
         if (viewsSystem != null)
-            viewsSystem.ResetAndStartViews(viewsCap);
+            viewsSystem.StartCoroutine(viewsSystem.ResetAndStartViews(viewsCap));
 
         if (likeAndDislike != null)
             likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);

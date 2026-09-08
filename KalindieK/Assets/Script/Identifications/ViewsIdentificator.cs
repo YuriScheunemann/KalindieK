@@ -25,8 +25,8 @@ public class ViewsIdentificator : MonoBehaviour
     {
         if (!_isAddedToList)
         {
-            LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
-            likeAndDislike.likesIndexList.Add(_likeText);
+            ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
+            viewsSystem.viewsList.Add(_likeText);
             GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
             GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
             _isAddedToList = true;
