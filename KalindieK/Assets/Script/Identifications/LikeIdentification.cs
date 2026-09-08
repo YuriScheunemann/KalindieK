@@ -37,13 +37,13 @@ public class LikeIdentification : MonoBehaviour
     {
         LikeInList bought = new LikeInList(_likeText, _isAddedToList);
         string json = JsonUtility.ToJson(bought);
-        string path = Application.persistentDataPath + "/upgrades.json";
+        string path = Application.persistentDataPath + "/identificators.json";
         File.WriteAllText(path, json);
     }
 
     private void LoadGameLikeIdentification()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/identificators.json");
         LikeInList bought = JsonUtility.FromJson<LikeInList>(json);
         _likeText = bought.LikeText;
         _isAddedToList = bought.IsAddedToList;

@@ -1,3 +1,5 @@
+using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using UnityEngine;
@@ -5,48 +7,61 @@ using UnityEngine;
 [System.Serializable]
 public class ViewInList
 {
-    public TextMeshProUGUI viewText;
-    public bool isAddedToList;
-    public ViewInList(TextMeshProUGUI viewTxt, bool isAddedToList)
+    public List<bool> isAddedToList = new List<bool>();
+   
+
+    public ViewInList(List<bool> isAddedToList)
     {
-        viewText = viewTxt;
-        this.isAddedToList = isAddedToList;
+        this.isAddedToList = isAddedToList;       
     }
-    public TextMeshProUGUI ViewText { get => viewText; }
-    public bool IsAddedToList { get => isAddedToList; }
+    public List<bool> ViewsIsAddedToList { get => isAddedToList; } 
 }
 
 public class ViewsIdentificator : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _likeText;
-    private bool _isAddedToList = false;
-
+    public List<bool> isAddedToList = new List<bool>();
+    private bool _isAddedToList = false;   
+    public List<GameObject> gameObjectToActivate = new List<GameObject>();
     void Start()
     {
-        if (!_isAddedToList)
-        {
-            ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
-            viewsSystem.viewsList.Add(_likeText);
-            GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
-            GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
-            _isAddedToList = true;
-        }
+        ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
+        gameObjectToActivate.Add(this.gameObject);       
+        GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
+        GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
+      //  yield return new WaitForSeconds(0.1f);
+      
+         if (isAddedToList.Count >= 0)
+         {            
+             viewsSystem.viewsList.Add(_likeText);            
+             _isAddedToList = true;
+             isAddedToList.Add(_isAddedToList);
+         }
     }
 
     private void SaveGameViews()
     {
-        ViewInList viewInList = new ViewInList(_likeText, _isAddedToList);
+        ViewInList viewInList = new ViewInList(isAddedToList);
         string json = JsonUtility.ToJson(viewInList);
-        string path = Application.persistentDataPath + "/upgrades.json";
+        string path = Application.persistentDataPath + "/identificators.json";
         File.WriteAllText(path, json);
     }
 
     private void LoadGameViews()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/identificators.json");
         ViewInList viewInList = JsonUtility.FromJson<ViewInList>(json);
-        _likeText = viewInList.ViewText;
-        _isAddedToList = viewInList.IsAddedToList;
+       // isAddedToList = viewInList.ViewsActivedList;
+        ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
+        for (int i = 0; i < viewsSystem.viewsList.Count; i++)
+        {
+            isAddedToList = viewInList.ViewsIsAddedToList;
+            if (isAddedToList.Count <= 0)
+            {
+                isAddedToList.Add(false);
+            }
+            //viewsSystem.viewsList[i].gameObject.SetActive(viewInList.ViewsActivedList[i]);
+           // gameObjectToActivate[i].gameObject.SetActive(viewInList.ViewsActivedList[i]);
+        }
     }
 }
-

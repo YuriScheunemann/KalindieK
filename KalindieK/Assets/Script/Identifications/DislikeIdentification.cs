@@ -36,13 +36,13 @@ public class DislikeIdentification : MonoBehaviour
     {
         DislikeInList bought = new DislikeInList(_dislikeText, _isAddedToList);
         string json = JsonUtility.ToJson(bought);
-        string path = Application.persistentDataPath + "/upgrades.json";
+        string path = Application.persistentDataPath + "/identificators.json";
         File.WriteAllText(path, json);
     }
 
     private void LoadGameDislikeIdentification()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/identificators.json");
         DislikeInList bought = JsonUtility.FromJson<DislikeInList>(json);
         _dislikeText = bought.DislikeText;
         _isAddedToList = bought.IsAddedToList;

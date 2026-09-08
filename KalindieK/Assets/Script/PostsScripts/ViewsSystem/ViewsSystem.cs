@@ -9,17 +9,20 @@ public class ViewSave
 {
     public List<TextMeshProUGUI> viewsList = new List<TextMeshProUGUI>();   
     public List<float> viewsCapIndex = new List<float>();
+    public List<bool> viewsActivedList = new List<bool>();
     public float initialViewsCap;
-
-    public ViewSave(List<TextMeshProUGUI> viewsList, List<float> viewsCapIndex, float initialViewsCap)
+    public ViewSave(List<TextMeshProUGUI> viewsList, List<float> viewsCapIndex, float initialViewsCap, List<bool> viewsActivedList)
     {
         this.viewsList = viewsList;       
-        this.viewsCapIndex = viewsCapIndex;
+        this.viewsCapIndex = viewsCapIndex;        
         this.initialViewsCap = initialViewsCap;
+        this.viewsActivedList = viewsActivedList;
     }
     public List<TextMeshProUGUI> ViewsList { get => viewsList; }   
-    public List<float> ViewsCapIndex { get => viewsCapIndex; }   
+    public List<float> ViewsCapIndex { get => viewsCapIndex; }  
     public float InitialViewsCap { get => initialViewsCap; }
+    public List<bool> ViewsActivedList { get => viewsActivedList; }
+   
 }
 public class ViewsSystem : MonoBehaviour
 {
@@ -35,7 +38,8 @@ public class ViewsSystem : MonoBehaviour
     private bool isCoroutineRunning = false;
     public List<TextMeshProUGUI> viewsList = new List<TextMeshProUGUI>();
     public List<float> viewsCapIndex = new List<float>();
-
+    public List<bool> viewsActivedList = new List<bool>();
+    private bool isActived = false;
     private void Start()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
@@ -59,8 +63,10 @@ public class ViewsSystem : MonoBehaviour
          {
              Debug.LogError("TextMeshProUGUI não encontrado!");
          }*/
-        yield return new WaitForSeconds(0.1f);
+        yield return new WaitForSeconds(0.001f);      
         viewsText = viewsList[viewsList.Count-1];
+        isActived = true;
+        viewsActivedList.Add(isActived);
         viewsCap += novoCap + initialViewsCap;
         viewsCapIndex.Add(viewsCap);
         views = 0;
@@ -95,15 +101,15 @@ public class ViewsSystem : MonoBehaviour
     }
     void SaveGameViews()
     {
-        ViewSave viewSave = new ViewSave(viewsList, viewsCapIndex, initialViewsCap);
+        ViewSave viewSave = new ViewSave(viewsList, viewsCapIndex, initialViewsCap, viewsActivedList);
         string json = JsonUtility.ToJson(viewSave);
-        string path = Application.persistentDataPath + "/upgrades.json";
+        string path = Application.persistentDataPath + "/post.json";
         File.WriteAllText(path, json);
     }
 
     void LoadGameViews()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
         ViewSave viewSave = JsonUtility.FromJson<ViewSave>(json);
         viewsList = viewSave.ViewsList;
         viewsCapIndex = viewSave.ViewsCapIndex;  
@@ -113,6 +119,7 @@ public class ViewsSystem : MonoBehaviour
             {
                 viewsList[i].text = $"Views: {viewsCapIndex[i].ToString("F0")}";
             }
+               
         }       
     }
 }
