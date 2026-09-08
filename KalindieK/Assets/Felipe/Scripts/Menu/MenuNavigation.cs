@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.Events;
-using UnityEngine.SceneManagement;
 
 public class MenuNavigation : MonoBehaviour,
     IPointerEnterHandler,
@@ -13,9 +12,6 @@ public class MenuNavigation : MonoBehaviour,
 
     [Header("Evento ao clicar")]
     [SerializeField] private UnityEvent onClick;
-
-    [Header("Cena - opcional")]
-    [SerializeField] private string sceneToLoad;
 
     private void Start()
     {
@@ -40,11 +36,9 @@ public class MenuNavigation : MonoBehaviour,
         if (eventData.button != PointerEventData.InputButton.Left)
             return;
 
-        Debug.Log("🔥 CLIQUE: " + gameObject.name);
+        Debug.Log("MENU → " + gameObject.name + " CLICADO!");
 
-        onClick?.Invoke();
-
-        if (!string.IsNullOrEmpty(sceneToLoad))
-            SceneManager.LoadScene(sceneToLoad);
+        if (onClick != null)
+            onClick.Invoke();
     }
 }

@@ -2,47 +2,89 @@ using UnityEngine;
 
 public class PCButton : MonoBehaviour
 {
-    public Camera cam;
+    [Header("Câmeras")]
+    [SerializeField] private Camera cameraMenu;
+    [SerializeField] private Camera cameraCredits;
 
-    [Header("Colliders dos botões")]
-    public Collider startCollider;
-    public Collider creditsCollider;
-    public Collider quitCollider;
+    [Header("Canvas")]
+    [SerializeField] private Canvas canvas;
 
-    private bool podeClicar = true;  
+    [Header("Painel")]
+    [SerializeField] private GameObject creditsPanel;
 
-    void Update()
+    [Header("Colliders")]
+    [SerializeField] private Collider startCollider;
+    [SerializeField] private Collider creditsCollider;
+    [SerializeField] private Collider quitCollider;
+
+    private void Start()
     {
-        if (!podeClicar) return;
+        cameraMenu.enabled = true;
+        cameraCredits.enabled = false;
 
-        if (Input.GetMouseButtonDown(0))
+        if (creditsPanel != null)
+            creditsPanel.SetActive(false);
+
+        AtualizarCameraDoCanvas(cameraMenu);
+    }
+
+    private void Update()
+    {
+        if (!Input.GetMouseButtonDown(0))
+            return;
+
+        Ray ray = cameraMenu.enabled
+            ? cameraMenu.ScreenPointToRay(Input.mousePosition)
+            : cameraCredits.ScreenPointToRay(Input.mousePosition);
+
+        if (Physics.Raycast(ray, out RaycastHit hit))
         {
-            Ray ray = cam.ScreenPointToRay(Input.mousePosition);
-            RaycastHit hit;
-
-            if (Physics.Raycast(ray, out hit))
+            if (hit.collider == startCollider)
             {
-                if (hit.collider == startCollider)
-                {
-                    Debug.Log("Start clicado");
-
-                    podeClicar = false;
-                }
-
-                else if (hit.collider == creditsCollider)
-                {
-                    Debug.Log("Credits clicado");
-
-                    podeClicar = false;
-                }
-
-                else if (hit.collider == quitCollider)
-                {
-                    Debug.Log("Quit clicado");
-
-                    podeClicar = false;
-                }
+                StartButton();
+            }
+            else if (hit.collider == creditsCollider)
+            {
+                CreditsButton();
+            }
+            else if (hit.collider == quitCollider)
+            {
+                QuitButton();
             }
         }
+    }
+
+    private void CreditsButton()
+    {
+        Debug.Log("📖 ABRINDO CRÉDITOS");
+
+        if (creditsPanel != null)
+            creditsPanel.SetActive(true);
+
+        // Troca a câmera
+        cameraMenu.enabled = false;
+        cameraCredits.enabled = true;
+
+        // Faz o Canvas usar a câmera atual
+        AtualizarCameraDoCanvas(cameraCredits);
+    }
+
+    private void AtualizarCameraDoCanvas(Camera cameraAtual)
+    {
+        if (canvas != null)
+        {
+            canvas.worldCamera = cameraAtual;
+        }
+    }
+
+    private void StartButton()
+    {
+        Debug.Log("START");
+    }
+
+    private void QuitButton()
+    {
+        Debug.Log("QUIT");
+        Application.Quit();
     }
 }

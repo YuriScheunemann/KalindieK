@@ -14,7 +14,7 @@ public class AlternarCamera : MonoBehaviour
         noPC = false;
 
         if (cameraMenu != null)
-            cameraMenu.Priority = 100;
+            cameraMenu.Priority = 90;
 
         if (cameraPC != null)
             cameraPC.Priority = 50;
@@ -29,11 +29,8 @@ public class AlternarCamera : MonoBehaviour
 
         Debug.Log("📷 CAMERA → PC");
 
-        if (cameraMenu != null)
-            cameraMenu.Priority = 50;
-
-        if (cameraPC != null)
-            cameraPC.Priority = 100;
+        cameraMenu.Priority = 50;
+        cameraPC.Priority = 90;
     }
 
     public void SairDoPC()
@@ -45,10 +42,7 @@ public class AlternarCamera : MonoBehaviour
 
         Debug.Log("📷 CAMERA → MENU");
 
-        if (cameraMenu != null)
-            cameraMenu.Priority = 100;
-
-        if (cameraPC != null)
-            cameraPC.Priority = 50;
+        cameraMenu.Priority = 90;
+        cameraPC.Priority = 50;
     }
 }
