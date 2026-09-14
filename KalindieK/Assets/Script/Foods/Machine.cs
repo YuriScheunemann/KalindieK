@@ -67,10 +67,10 @@ public class Machine : MonoBehaviour
         if (sodaPrefab == null || spawnPoint == null || moneyManager == null)
             return;
 
-        bool bought = moneyManager.SpendMoney(sodaPrice);
+        //bool bought = moneyManager.SpendMoney(sodaPrice);
 
-        if (!bought)
-            return;
+        //if (!bought)
+            //return;
 
         if (audioSource != null && buySound != null)
         {

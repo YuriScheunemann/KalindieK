@@ -1135,7 +1135,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 243701379}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &243701382
 Camera:
   m_ObjectHideFlags: 0
@@ -6949,7 +6949,7 @@ AudioListener:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1455116065}
-  m_Enabled: 1
+  m_Enabled: 0
 --- !u!20 &1455116069
 Camera:
   m_ObjectHideFlags: 0
