@@ -2028,7 +2028,7 @@ GameObject:
   - component: {fileID: 9191498957288831038}
   - component: {fileID: 4908942516409669003}
   - component: {fileID: 5256417848609787399}
-  - component: {fileID: 2246859767711016773}
+  - component: {fileID: 3958072720906950895}
   m_Layer: 5
   m_Name: Views
   m_TagString: ViewsTxt
@@ -2154,7 +2154,7 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &2246859767711016773
+--- !u!114 &3958072720906950895
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -2167,3 +2167,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ViewsIdentificator
   _likeText: {fileID: 5256417848609787399}
+  _gameObjectToActivate: {fileID: 8952261691820413178}

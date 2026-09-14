@@ -11,18 +11,22 @@ public class ViewSave
     public List<float> viewsCapIndex = new List<float>();
     public List<bool> viewsActivedList = new List<bool>();
     public float initialViewsCap;
-    public ViewSave(List<TextMeshProUGUI> viewsList, List<float> viewsCapIndex, float initialViewsCap, List<bool> viewsActivedList)
+    public List<bool> isAddedToList = new List<bool>();
+   
+    public ViewSave(List<TextMeshProUGUI> viewsList, List<float> viewsCapIndex, float initialViewsCap, List<bool> viewsActivedList, List<bool> isAddedToList)
     {
         this.viewsList = viewsList;       
         this.viewsCapIndex = viewsCapIndex;        
         this.initialViewsCap = initialViewsCap;
         this.viewsActivedList = viewsActivedList;
+        this.isAddedToList = isAddedToList;
     }
     public List<TextMeshProUGUI> ViewsList { get => viewsList; }   
     public List<float> ViewsCapIndex { get => viewsCapIndex; }  
     public float InitialViewsCap { get => initialViewsCap; }
     public List<bool> ViewsActivedList { get => viewsActivedList; }
-   
+    public List<bool> ViewsIsAddedToList { get => isAddedToList; }
+
 }
 public class ViewsSystem : MonoBehaviour
 {
@@ -39,30 +43,28 @@ public class ViewsSystem : MonoBehaviour
     public List<TextMeshProUGUI> viewsList = new List<TextMeshProUGUI>();
     public List<float> viewsCapIndex = new List<float>();
     public List<bool> viewsActivedList = new List<bool>();
+    public List<bool> isAddedToList = new List<bool>();
+    public List<GameObject> gameObjectToActivate = new List<GameObject>();
+    private List<ViewsIdentificator> viewsIdentificators = new List<ViewsIdentificator>();
+    // fazer lista de int para cada viewidentificator e fazer um for do tamanho da lista para adicionar a lista o viewsidentificator para depois fazer outro for para adicionar os gameobjects a lista de gameobjects e depois fazer outro for para adicionar os gameobjects a lista de gameobjects do viewsystem
     private bool isActived = false;
     private void Start()
-    {
+    {        
+        for (int i = 0; i < gameObjectToActivate.Count; i++)
+        {
+          // adicionar os views identificators à lista
+            ViewsIdentificator identificator = gameObjectToActivate[i].GetComponent<ViewsIdentificator>();
+            if (identificator != null)
+            {
+                viewsIdentificators.Add(identificator);
+            }
+        }
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
         GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
+        print(gameObjectToActivate.Count + " game objects to activate");
     }
     public IEnumerator ResetAndStartViews(float novoCap)
     {
-        /* GameObject txtObject = GameObject.FindGameObjectWithTag("ViewsTxt");
-
-         if (txtObject != null)
-         {
-             viewsText = txtObject.GetComponent<TextMeshProUGUI>();
-             txtObject.tag = "Untagged";
-         }
-         else
-         {
-             viewsText = GetComponentInChildren<TextMeshProUGUI>();
-         }
-
-         if (viewsText == null)
-         {
-             Debug.LogError("TextMeshProUGUI não encontrado!");
-         }*/
         yield return new WaitForSeconds(0.001f);      
         viewsText = viewsList[viewsList.Count-1];
         isActived = true;
@@ -101,7 +103,7 @@ public class ViewsSystem : MonoBehaviour
     }
     void SaveGameViews()
     {
-        ViewSave viewSave = new ViewSave(viewsList, viewsCapIndex, initialViewsCap, viewsActivedList);
+        ViewSave viewSave = new ViewSave(viewsList, viewsCapIndex, initialViewsCap, viewsActivedList, isAddedToList);
         string json = JsonUtility.ToJson(viewSave);
         string path = Application.persistentDataPath + "/post.json";
         File.WriteAllText(path, json);
@@ -113,6 +115,18 @@ public class ViewsSystem : MonoBehaviour
         ViewSave viewSave = JsonUtility.FromJson<ViewSave>(json);
         viewsList = viewSave.ViewsList;
         viewsCapIndex = viewSave.ViewsCapIndex;  
+        isAddedToList = viewSave.ViewsIsAddedToList;
+        for(int i = 0; i < viewSave.ViewsActivedList.Count; i++)
+        {
+         /*   if (isAddedToList.Count <= 0)
+            {
+                isAddedToList.Add(false);
+            }*/
+            if (viewSave.ViewsActivedList[i])
+            {
+                gameObjectToActivate[i].SetActive(isAddedToList[i]);
+            }
+        }
         for (int i = 0; i < viewsList.Count; i++)
         {
             if (viewsList[i] != null)
