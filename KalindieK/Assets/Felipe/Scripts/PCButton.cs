@@ -1,90 +1,112 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using Unity.Cinemachine;
+using System.Collections;
 
-public class PCButton : MonoBehaviour
+public class MenuSequence : MonoBehaviour
 {
-    [Header("Câmeras")]
-    [SerializeField] private Camera cameraMenu;
-    [SerializeField] private Camera cameraCredits;
+    [Header("Câmera")]
+    [SerializeField] private AlternarCamera alternarCamera;
+    [SerializeField] private CinemachineBrain cinemachineBrain;
 
-    [Header("Canvas")]
-    [SerializeField] private Canvas canvas;
+    [Header("Fade")]
+    [SerializeField] private CanvasGroup fadeCanvasGroup;
+    [SerializeField] private float fadeDuration = 1f;
 
-    [Header("Painel")]
+    [Header("Créditos")]
     [SerializeField] private GameObject creditsPanel;
+    [SerializeField] private float tempoMostrandoCreditos = 4f;
 
-    [Header("Colliders")]
-    [SerializeField] private Collider startCollider;
-    [SerializeField] private Collider creditsCollider;
-    [SerializeField] private Collider quitCollider;
+    [Header("Cena do jogo")]
+    [SerializeField] private string gameSceneName;
+
+    private bool jaIniciou;
 
     private void Start()
     {
-        cameraMenu.enabled = true;
-        cameraCredits.enabled = false;
+        jaIniciou = false;
+
+        if (fadeCanvasGroup != null)
+        {
+            fadeCanvasGroup.alpha = 0f;
+            fadeCanvasGroup.blocksRaycasts = false;
+        }
 
         if (creditsPanel != null)
             creditsPanel.SetActive(false);
-
-        AtualizarCameraDoCanvas(cameraMenu);
     }
 
     private void Update()
     {
-        if (!Input.GetMouseButtonDown(0))
+        if (jaIniciou)
             return;
 
-        Ray ray = cameraMenu.enabled
-            ? cameraMenu.ScreenPointToRay(Input.mousePosition)
-            : cameraCredits.ScreenPointToRay(Input.mousePosition);
-
-        if (Physics.Raycast(ray, out RaycastHit hit))
+        if (Input.anyKeyDown)
         {
-            if (hit.collider == startCollider)
-            {
-                StartButton();
-            }
-            else if (hit.collider == creditsCollider)
-            {
-                CreditsButton();
-            }
-            else if (hit.collider == quitCollider)
-            {
-                QuitButton();
-            }
+            jaIniciou = true;
+            StartCoroutine(SequenciaDeInicio());
         }
     }
 
-    private void CreditsButton()
+    private IEnumerator SequenciaDeInicio()
     {
-        Debug.Log("📖 ABRINDO CRÉDITOS");
+        // 1. Troca a câmera pro PC
+        if (alternarCamera != null)
+            alternarCamera.EntrarNoPC();
 
+        // 2. Espera o blend do Cinemachine terminar de verdade
+        yield return EsperarBlendTerminar();
+
+        // 3. Escurece a tela
+        yield return Fade(0f, 1f);
+
+        // 4. Mostra os créditos enquanto tá preto
         if (creditsPanel != null)
             creditsPanel.SetActive(true);
 
-        // Troca a câmera
-        cameraMenu.enabled = false;
-        cameraCredits.enabled = true;
+        // 5. Clareia mostrando os créditos
+        yield return Fade(1f, 0f);
 
-        // Faz o Canvas usar a câmera atual
-        AtualizarCameraDoCanvas(cameraCredits);
+        // 6. Fica um tempo mostrando
+        yield return new WaitForSeconds(tempoMostrandoCreditos);
+
+        // 7. Escurece de novo antes de trocar pro jogo
+        yield return Fade(0f, 1f);
+
+        // 8. Carrega a cena do jogo
+        SceneManager.LoadScene(gameSceneName);
     }
 
-    private void AtualizarCameraDoCanvas(Camera cameraAtual)
+    private IEnumerator EsperarBlendTerminar()
     {
-        if (canvas != null)
+        if (cinemachineBrain == null)
+            yield break;
+
+        // espera 1 frame pro blend realmente começar antes de checar
+        yield return null;
+
+        while (cinemachineBrain.IsBlending)
+            yield return null;
+    }
+
+    private IEnumerator Fade(float from, float to)
+    {
+        if (fadeCanvasGroup == null)
+            yield break;
+
+        fadeCanvasGroup.blocksRaycasts = true;
+
+        float tempo = 0f;
+        while (tempo < fadeDuration)
         {
-            canvas.worldCamera = cameraAtual;
+            tempo += Time.deltaTime;
+            fadeCanvasGroup.alpha = Mathf.Lerp(from, to, tempo / fadeDuration);
+            yield return null;
         }
-    }
 
-    private void StartButton()
-    {
-        Debug.Log("START");
-    }
+        fadeCanvasGroup.alpha = to;
 
-    private void QuitButton()
-    {
-        Debug.Log("QUIT");
-        Application.Quit();
+        if (Mathf.Approximately(to, 0f))
+            fadeCanvasGroup.blocksRaycasts = false;
     }
 }

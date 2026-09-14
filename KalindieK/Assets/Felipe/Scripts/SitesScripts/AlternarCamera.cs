@@ -8,10 +8,12 @@ public class AlternarCamera : MonoBehaviour
     [SerializeField] private CinemachineCamera cameraPC;
 
     private bool noPC;
+    private bool jaEntrouNoPC; 
 
     private void Start()
     {
         noPC = false;
+        jaEntrouNoPC = false;
 
         if (cameraMenu != null)
             cameraMenu.Priority = 90;
@@ -22,12 +24,11 @@ public class AlternarCamera : MonoBehaviour
 
     public void EntrarNoPC()
     {
-        if (noPC)
+        if (noPC || jaEntrouNoPC)
             return;
 
         noPC = true;
-
-        Debug.Log("📷 CAMERA → PC");
+        jaEntrouNoPC = true;  
 
         cameraMenu.Priority = 50;
         cameraPC.Priority = 90;
@@ -35,12 +36,10 @@ public class AlternarCamera : MonoBehaviour
 
     public void SairDoPC()
     {
-        if (!noPC)
+        if (!noPC || jaEntrouNoPC)
             return;
 
         noPC = false;
-
-        Debug.Log("📷 CAMERA → MENU");
 
         cameraMenu.Priority = 90;
         cameraPC.Priority = 50;
