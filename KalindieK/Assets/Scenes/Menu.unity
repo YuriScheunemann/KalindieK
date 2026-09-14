@@ -2108,15 +2108,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7db0841665a0ec94b9534f14f4a0b6df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PCButton
-  cameraMenu: {fileID: 0}
-  cameraCredits: {fileID: 0}
-  creditsRenderTexture: {fileID: 0}
-  canvas: {fileID: 0}
-  creditsPanel: {fileID: 0}
-  startCollider: {fileID: 0}
-  creditsCollider: {fileID: 0}
-  quitCollider: {fileID: 0}
-  gameSceneName: 
+  alternarCamera: {fileID: 1977068313}
+  cinemachineBrain: {fileID: 691069925}
+  fadeCanvasGroup: {fileID: 214198536}
+  fadeDuration: 1
+  creditsPanel: {fileID: 880436138}
+  tempoMostrandoCreditos: 4
+  gameSceneName: GameBedroom
+  menuUIGroup: {fileID: 214198531}
 --- !u!1 &870204873
 GameObject:
   m_ObjectHideFlags: 0

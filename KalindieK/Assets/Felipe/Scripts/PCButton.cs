@@ -3,15 +3,22 @@ using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
 using System.Collections;
 
-public class MenuSequence : MonoBehaviour
+public class PCButton : MonoBehaviour
 {
-    [Header("Câmera")]
+    [Header("Câmera Cinemachine (menu → PC)")]
     [SerializeField] private AlternarCamera alternarCamera;
     [SerializeField] private CinemachineBrain cinemachineBrain;
+
+    [Header("Câmera dos Créditos (renderiza na tela do PC)")]
+    [SerializeField] private Camera cameraCredits;
+    [SerializeField] private RenderTexture creditsRenderTexture;
 
     [Header("Fade")]
     [SerializeField] private CanvasGroup fadeCanvasGroup;
     [SerializeField] private float fadeDuration = 1f;
+
+    [Header("UI do Menu (desativa quando entra nos créditos)")]
+    [SerializeField] private GameObject menuUIGroup;
 
     [Header("Créditos")]
     [SerializeField] private GameObject creditsPanel;
@@ -34,6 +41,9 @@ public class MenuSequence : MonoBehaviour
 
         if (creditsPanel != null)
             creditsPanel.SetActive(false);
+
+        if (cameraCredits != null)
+            cameraCredits.enabled = false;
     }
 
     private void Update()
@@ -50,30 +60,33 @@ public class MenuSequence : MonoBehaviour
 
     private IEnumerator SequenciaDeInicio()
     {
-        // 1. Troca a câmera pro PC
         if (alternarCamera != null)
             alternarCamera.EntrarNoPC();
 
-        // 2. Espera o blend do Cinemachine terminar de verdade
         yield return EsperarBlendTerminar();
 
-        // 3. Escurece a tela
         yield return Fade(0f, 1f);
 
-        // 4. Mostra os créditos enquanto tá preto
+        if (menuUIGroup != null)
+            menuUIGroup.SetActive(false);
+
+        if (cameraCredits != null)
+        {
+            if (creditsRenderTexture != null)
+                cameraCredits.targetTexture = creditsRenderTexture;
+
+            cameraCredits.enabled = true;
+        }
+
         if (creditsPanel != null)
             creditsPanel.SetActive(true);
 
-        // 5. Clareia mostrando os créditos
         yield return Fade(1f, 0f);
 
-        // 6. Fica um tempo mostrando
         yield return new WaitForSeconds(tempoMostrandoCreditos);
 
-        // 7. Escurece de novo antes de trocar pro jogo
         yield return Fade(0f, 1f);
 
-        // 8. Carrega a cena do jogo
         SceneManager.LoadScene(gameSceneName);
     }
 
@@ -82,7 +95,6 @@ public class MenuSequence : MonoBehaviour
         if (cinemachineBrain == null)
             yield break;
 
-        // espera 1 frame pro blend realmente começar antes de checar
         yield return null;
 
         while (cinemachineBrain.IsBlending)
