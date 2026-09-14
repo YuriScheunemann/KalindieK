@@ -3,40 +3,48 @@ using UnityEngine.SceneManagement;
 
 public class CamRay : MonoBehaviour
 {
-    public float distance = 5f;
+    [Header("Raycast")]
+    [SerializeField] private float distance = 5f;
+    [SerializeField] private LayerMask InteractableLayer;
 
-    public TriggerPC currentTrigger;
-    public TriggerDialogo currentDialogue;
+    [Header("Interação")]
+    [SerializeField] private TriggerPC currentTrigger;
+    [SerializeField] private TriggerDialogo currentDialogue;
 
-    public GameObject reticula;
+    [Header("Retícula")]
+    [SerializeField] private GameObject reticula;
 
-    private Outline currentOutline;
-
-    public LayerMask InteractableLayer;
-
+    [Header("Áudio")]
     [SerializeField] private AudioSource audioSource;
     [SerializeField] private AudioClip interactClip;
 
+    private Outline currentOutline;
 
-    void Start()
+    private void Start()
     {
-        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
+
+        if (reticula != null)
+            reticula.SetActive(false);
     }
-    void Update()
+
+    private void Update()
     {
-        Ray ray = Camera.main.ViewportPointToRay(
-            new Vector3(0.5f, 0.5f, 0));
+        Camera cam = Camera.main;
 
-        RaycastHit hit;
+        if (cam == null)
+            return;
 
-        if (Physics.Raycast(ray, out hit, distance, InteractableLayer))
+        Ray ray = cam.ViewportPointToRay(
+            new Vector3(0.5f, 0.5f, 0f)
+        );
+
+        if (Physics.Raycast(ray, out RaycastHit hit, distance, InteractableLayer))
         {
-            var outline = hit.collider.GetComponentInParent<Outline>();
-
-            var trigger = hit.collider.GetComponentInParent<TriggerPC>();
-
-            var dialogue = hit.collider.GetComponentInParent<TriggerDialogo>();
-
+            Outline outline = hit.collider.GetComponentInParent<Outline>();
+            TriggerPC trigger = hit.collider.GetComponentInParent<TriggerPC>();
+            TriggerDialogo dialogue = hit.collider.GetComponentInParent<TriggerDialogo>();
 
             if (outline != null)
             {
@@ -46,48 +54,68 @@ public class CamRay : MonoBehaviour
                         currentOutline.enabled = false;
 
                     outline.enabled = true;
-
                     currentOutline = outline;
                 }
 
                 currentTrigger = trigger;
                 currentDialogue = dialogue;
 
-                if (!reticula.activeSelf)
+                if (reticula != null && !reticula.activeSelf)
                     reticula.SetActive(true);
+            }
+            else
+            {
+                LimparInteracao();
             }
         }
         else
         {
-            if (currentOutline != null)
-            {
-                currentOutline.enabled = false;
-
-                currentOutline = null;
-            }
-
-            currentTrigger = null;
-            currentDialogue = null;
-
-            if (reticula.activeSelf)
-                reticula.SetActive(false);
+            LimparInteracao();
         }
 
-        // CLICK
         if (Input.GetMouseButtonDown(0))
         {
-            if (currentDialogue != null)
-            {
-                audioSource.PlayOneShot(interactClip);
-                currentDialogue.AbrirDialogo();
-                return;
-            }
-
-            if (currentTrigger != null)
-            {
-                audioSource.PlayOneShot(interactClip);
-                SceneManager.LoadScene(currentTrigger.nomeCena);
-            }
+            Interagir();
         }
+    }
+
+    private void Interagir()
+    {
+        if (currentDialogue != null)
+        {
+            TocarSom();
+
+            currentDialogue.AbrirDialogo();
+
+            return;
+        }
+
+        if (currentTrigger != null)
+        {
+            TocarSom();
+
+            SceneManager.LoadScene(currentTrigger.nomeCena);
+        }
+    }
+
+    private void TocarSom()
+    {
+        if (audioSource != null && interactClip != null)
+            audioSource.PlayOneShot(interactClip);
+    }
+
+    private void LimparInteracao()
+    {
+        if (currentOutline != null)
+        {
+            currentOutline.enabled = false;
+            currentOutline = null;
+        }
+
+        currentTrigger = null;
+        currentDialogue = null;
+
+        if (reticula != null && reticula.activeSelf)
+            reticula.SetActive(false);
     }
 }

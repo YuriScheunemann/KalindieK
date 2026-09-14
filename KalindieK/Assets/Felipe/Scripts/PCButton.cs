@@ -5,11 +5,10 @@ using System.Collections;
 
 public class PCButton : MonoBehaviour
 {
-    [Header("Câmera Cinemachine (menu → PC)")]
-    [SerializeField] private AlternarCamera alternarCamera;
+    [Header("Câmera")]
     [SerializeField] private CinemachineBrain cinemachineBrain;
 
-    [Header("Câmera dos Créditos (renderiza na tela do PC)")]
+    [Header("Câmera dos Créditos")]
     [SerializeField] private Camera cameraCredits;
     [SerializeField] private RenderTexture creditsRenderTexture;
 
@@ -17,20 +16,22 @@ public class PCButton : MonoBehaviour
     [SerializeField] private CanvasGroup fadeCanvasGroup;
     [SerializeField] private float fadeDuration = 1f;
 
-    [Header("UI do Menu (desativa quando entra nos créditos)")]
+    [Header("UI do Menu")]
     [SerializeField] private GameObject menuUIGroup;
 
     [Header("Créditos")]
     [SerializeField] private GameObject creditsPanel;
     [SerializeField] private float tempoMostrandoCreditos = 4f;
 
-    [Header("Cena do jogo")]
+    [Header("Cena")]
     [SerializeField] private string gameSceneName;
 
+    private bool podeApertarTecla;
     private bool jaIniciou;
 
     private void Start()
     {
+        podeApertarTecla = false;
         jaIniciou = false;
 
         if (fadeCanvasGroup != null)
@@ -48,24 +49,46 @@ public class PCButton : MonoBehaviour
 
     private void Update()
     {
-        if (jaIniciou)
+        if (!podeApertarTecla || jaIniciou)
             return;
 
         if (Input.anyKeyDown)
         {
             jaIniciou = true;
+            podeApertarTecla = false;
+
             StartCoroutine(SequenciaDeInicio());
         }
     }
 
+    public void AtivarCanvas()
+    {
+        if (jaIniciou)
+            return;
+
+        podeApertarTecla = false;
+
+        StartCoroutine(EsperarSoltarInput());
+    }
+
+    public void DesativarCanvas()
+    {
+        podeApertarTecla = false;
+    }
+
+    private IEnumerator EsperarSoltarInput()
+    {
+        yield return null;
+
+        while (Input.anyKey)
+            yield return null;
+
+        podeApertarTecla = true;
+    }
+
     private IEnumerator SequenciaDeInicio()
     {
-        if (alternarCamera != null)
-            alternarCamera.EntrarNoPC();
-
         yield return EsperarBlendTerminar();
-
-        yield return Fade(0f, 1f);
 
         if (menuUIGroup != null)
             menuUIGroup.SetActive(false);
@@ -81,11 +104,11 @@ public class PCButton : MonoBehaviour
         if (creditsPanel != null)
             creditsPanel.SetActive(true);
 
-        yield return Fade(1f, 0f);
+        yield return Fade(0f, 1f);
 
         yield return new WaitForSeconds(tempoMostrandoCreditos);
 
-        yield return Fade(0f, 1f);
+        yield return Fade(1f, 0f);
 
         SceneManager.LoadScene(gameSceneName);
     }
@@ -106,19 +129,18 @@ public class PCButton : MonoBehaviour
         if (fadeCanvasGroup == null)
             yield break;
 
-        fadeCanvasGroup.blocksRaycasts = true;
-
         float tempo = 0f;
+
         while (tempo < fadeDuration)
         {
             tempo += Time.deltaTime;
-            fadeCanvasGroup.alpha = Mathf.Lerp(from, to, tempo / fadeDuration);
+
+            fadeCanvasGroup.alpha =
+                Mathf.Lerp(from, to, tempo / fadeDuration);
+
             yield return null;
         }
 
         fadeCanvasGroup.alpha = to;
-
-        if (Mathf.Approximately(to, 0f))
-            fadeCanvasGroup.blocksRaycasts = false;
     }
 }
