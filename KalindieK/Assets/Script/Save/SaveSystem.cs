@@ -38,8 +38,7 @@ public class SaveSystem : MonoBehaviour
             return;
 
         string json = File.ReadAllText(Application.persistentDataPath + "/save.json");
-        Save save = JsonUtility.FromJson<Save>(json);
-        print(GameController.Instance);
+        Save save = JsonUtility.FromJson<Save>(json);       
         GameController.Instance.OnLoadGame.Invoke();
     }
 

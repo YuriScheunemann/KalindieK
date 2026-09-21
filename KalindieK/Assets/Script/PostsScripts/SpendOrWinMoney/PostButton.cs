@@ -37,6 +37,8 @@ public class PostButton : MonoBehaviour
     [SerializeField] private AudioSource listener;
     [SerializeField] private AudioClip clickSound;
     private Camera cam;
+
+    [SerializeField] ViewsIdentificator viewsIdentificator;
     void Awake() 
     {
         /*GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
@@ -66,7 +68,7 @@ public class PostButton : MonoBehaviour
     {
         listener.PlayOneShot(clickSound);
         moneyWinPerButton = 12.5f;
-
+        viewsIdentificator.Posted();
         GameController.Instance.StartUpdating(moneyWinPerButton);
 
         if (viewsSystem != null)

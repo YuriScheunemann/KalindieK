@@ -55,7 +55,6 @@ public class UpgradeManager : MonoBehaviour
     }
     void Start()
     {
-        print(GameController.Instance);
         GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
         GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
     }

@@ -6,10 +6,18 @@ public class OpenOpenClosePanels : MonoBehaviour
     [SerializeField] private GameObject closePanel;
     [SerializeField] private AudioSource listener;
     [SerializeField] private AudioClip clickSound;
+    [Header("ViewSystem")]    
+    [SerializeField] private bool viewSystemActive = false;
     public void BtnPressedOpen()
     {
         listener.PlayOneShot(clickSound);
-        Openpanel.SetActive(true);      
+        Openpanel.SetActive(true);
+        if (viewSystemActive)
+        {
+            ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
+            StartCoroutine(viewsSystem.activeViews());
+            viewSystemActive = false;
+        }           
     }
 
     public void BtnPressedClose() 

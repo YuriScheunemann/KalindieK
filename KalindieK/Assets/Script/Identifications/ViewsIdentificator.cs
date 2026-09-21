@@ -7,17 +7,17 @@ public class ViewsIdentificator : MonoBehaviour
 {
     [SerializeField] private TextMeshProUGUI _likeText;
     [SerializeField] private GameObject _gameObjectToActivate;
-    private bool _isAddedToList = false;   
-   
-    void Awake()
-    {
-        print("Awake");
-        ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
-        print(viewsSystem.gameObjectToActivate.Count + " não colocou");
-        viewsSystem.gameObjectToActivate.Add(_gameObjectToActivate);
-        print(viewsSystem.gameObjectToActivate.Count + " colocou");
-    }
+    private bool _isAddedToList = false;
+    
     void Start()
+    {
+        ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();       
+       // print(viewsSystem.gameObjectToActivate.Count + " não colocou");
+        viewsSystem.gameObjectToActivate.Add(_gameObjectToActivate);
+       // print(viewsSystem.gameObjectToActivate.Count + " colocou");
+      
+    }
+    public void Posted()
     {
         ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         if (viewsSystem.isAddedToList.Count >= 0)

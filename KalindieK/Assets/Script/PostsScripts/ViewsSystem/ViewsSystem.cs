@@ -7,25 +7,25 @@ using UnityEngine;
 [System.Serializable]
 public class ViewSave
 {
-    public List<TextMeshProUGUI> viewsList = new List<TextMeshProUGUI>();   
+    public List<TextMeshProUGUI> viewsList = new List<TextMeshProUGUI>();
     public List<float> viewsCapIndex = new List<float>();
     public List<bool> viewsActivedList = new List<bool>();
     public float initialViewsCap;
     public List<bool> isAddedToList = new List<bool>();
-   public List<int> viewsCaptureQuantity = new List<int>();
+    public List<int> viewsCaptureQuantity = new List<int>();
     public ViewSave(List<TextMeshProUGUI> viewsList, List<float> viewsCapIndex, float initialViewsCap, List<bool> viewsActivedList, List<bool> isAddedToList, List<int> viewsCaptureQuantity)
     {
-        this.viewsList = viewsList;       
-        this.viewsCapIndex = viewsCapIndex;        
+        this.viewsList = viewsList;
+        this.viewsCapIndex = viewsCapIndex;
         this.initialViewsCap = initialViewsCap;
         this.viewsActivedList = viewsActivedList;
         this.isAddedToList = isAddedToList;
         this.viewsCaptureQuantity = viewsCaptureQuantity;
     }
-    public List<TextMeshProUGUI> ViewsList { get => viewsList; }   
-    public List<float> ViewsCapIndex { get => viewsCapIndex; }  
+    public List<TextMeshProUGUI> ViewsList { get => viewsList; }
+    public List<float> ViewsCapIndex { get => viewsCapIndex; }
     public float InitialViewsCap { get => initialViewsCap; }
-    public List<bool> ViewsActivedList { get => viewsActivedList; }  
+    public List<bool> ViewsActivedList { get => viewsActivedList; }
     public List<bool> ViewsIsAddedToList { get => isAddedToList; }
     public List<int> ViewsCaptureQuantity { get => viewsCaptureQuantity; }
 }
@@ -49,13 +49,28 @@ public class ViewsSystem : MonoBehaviour
     public List<int> viewsCaptureQuantity = new List<int>();
     private List<ViewsIdentificator> viewsIdentificators = new List<ViewsIdentificator>();
     // fazer lista de int para cada viewidentificator e fazer um for do tamanho da lista para adicionar a lista o viewsidentificator para depois fazer outro for para adicionar os gameobjects a lista de gameobjects e depois fazer outro for para adicionar os gameobjects a lista de gameobjects do viewsystem
-    private bool isActived = false;
-    private void Start()
-    {        
-
+    private bool isActived = false;    
+    /* private void Start()
+     {        
+         for (int i = 0; i < gameObjectToActivate.Count; i++)
+         {
+           // adicionar os views identificators à lista
+             ViewsIdentificator identificator = gameObjectToActivate[i].GetComponent<ViewsIdentificator>();
+             if (identificator != null)
+             {
+                 viewsIdentificators.Add(identificator);
+             }
+         }
+         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
+         GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
+         print(gameObjectToActivate.Count + " game objects to activate");
+     }*/
+    public IEnumerator activeViews()
+    {
+        yield return new WaitForSeconds(0.001f);
         for (int i = 0; i < gameObjectToActivate.Count; i++)
         {
-          // adicionar os views identificators à lista
+            // adicionar os views identificators à lista
             ViewsIdentificator identificator = gameObjectToActivate[i].GetComponent<ViewsIdentificator>();
             if (identificator != null)
             {
@@ -64,19 +79,20 @@ public class ViewsSystem : MonoBehaviour
         }
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
         GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
+        LoadGameViews();
         print(gameObjectToActivate.Count + " game objects to activate");
     }
     public IEnumerator ResetAndStartViews(float novoCap)
     {
-        yield return new WaitForSeconds(0.001f);      
-        viewsText = viewsList[viewsList.Count-1];
+        yield return new WaitForSeconds(0.001f);
+        viewsText = viewsList[viewsList.Count - 1];
         isActived = true;
         viewsActivedList.Add(isActived);
         viewsCap += novoCap + initialViewsCap;
         viewsCapIndex.Add(viewsCap);
         views = 0;
         UpdateUi();
-      
+
         StartCoroutine(ViewsPerSecondRoutine());
         print("Views resetados e coroutine iniciada!");
         initialViewsCap = 0;
@@ -86,7 +102,7 @@ public class ViewsSystem : MonoBehaviour
     {
         //isCoroutineRunning = true;
         while (views < viewsCap)
-        {             
+        {
             viewPertick = viewsCap / 10f;
 
             views = Mathf.MoveTowards(views, viewsCap, viewPertick * Time.deltaTime);
@@ -94,9 +110,9 @@ public class ViewsSystem : MonoBehaviour
             if (views > viewsCap) views = viewsCap;
 
             UpdateUi();
-            yield return null;           
+            yield return null;
         }
-       //isCoroutineRunning = false;
+        //isCoroutineRunning = false;
     }
 
     void UpdateUi()
@@ -106,7 +122,7 @@ public class ViewsSystem : MonoBehaviour
     }
     void SaveGameViews()
     {
-        ViewSave viewSave = new ViewSave(viewsList, viewsCapIndex, initialViewsCap, viewsActivedList, isAddedToList,  viewsCaptureQuantity);
+        ViewSave viewSave = new ViewSave(viewsList, viewsCapIndex, initialViewsCap, viewsActivedList, isAddedToList, viewsCaptureQuantity);
         string json = JsonUtility.ToJson(viewSave);
         string path = Application.persistentDataPath + "/post.json";
         File.WriteAllText(path, json);
@@ -117,18 +133,23 @@ public class ViewsSystem : MonoBehaviour
         string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
         ViewSave viewSave = JsonUtility.FromJson<ViewSave>(json);
         viewsList = viewSave.ViewsList;
-        viewsCapIndex = viewSave.ViewsCapIndex;  
-        isAddedToList = viewSave.ViewsIsAddedToList;
-        for(int i = 0; i < viewSave.ViewsActivedList.Count; i++)
+        viewsCapIndex = viewSave.ViewsCapIndex;
+        isAddedToList = viewSave.isAddedToList;
+        viewsActivedList = viewSave.ViewsActivedList;
+        for (int i = 0; i < viewSave.ViewsActivedList.Count; i++)
         {
-         /*   if (isAddedToList.Count <= 0)
+            /*   if (isAddedToList.Count <= 0)
+               {
+                   isAddedToList.Add(false);
+               }*/
+            gameObjectToActivate[i].SetActive(isAddedToList[i]);
+            print("Ativando views");
+
+            if (viewSave.ViewsActivedList.Count == i)
             {
-                isAddedToList.Add(false);
-            }*/
-            if (viewSave.ViewsActivedList[i])
-            {
-                gameObjectToActivate[i].SetActive(isAddedToList[i]);
+                gameObjectToActivate[i].SetActive(false);
             }
+            print("Desativou a ultima view");
         }
         for (int i = 0; i < viewsList.Count; i++)
         {
@@ -136,7 +157,7 @@ public class ViewsSystem : MonoBehaviour
             {
                 viewsList[i].text = $"Views: {viewsCapIndex[i].ToString("F0")}";
             }
-               
-        }       
+
+        }
     }
 }

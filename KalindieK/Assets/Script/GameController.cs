@@ -170,8 +170,7 @@ public class GameController : MonoBehaviour
         moneyShoptxt = money.MoneyShopTxt;
         postCount = money.postCount;
         postAddictionInScroller.LoadPostsInScroller();
-        UpdateUI();
-        print("Money loaded: " + money.MoneyAtualizated + "$");
+        UpdateUI();       
     }
     public string GetDay()
     {
