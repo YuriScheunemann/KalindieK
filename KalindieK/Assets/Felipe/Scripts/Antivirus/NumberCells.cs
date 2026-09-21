@@ -1,11 +1,34 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public class NumberCells : MonoBehaviour
+public class NumberCells : MonoBehaviour, IPointerClickHandler, IPointerEnterHandler
 {
-    public TMP_Text txt;
+    [Header("Referências")]
+    public TextMeshProUGUI txt;
     public Image bg;
+
+    private AntivirusMinigame minigame;
+    private int index;
+
+    private Color normalBgColor;
+    private Color normalTextColor;
+
+    void Awake()
+    {
+        if (bg != null)
+            normalBgColor = bg.color;
+
+        if (txt != null)
+            normalTextColor = txt.color;
+    }
+
+    public void SetMinigame(AntivirusMinigame game, int cellIndex)
+    {
+        minigame = game;
+        index = cellIndex;
+    }
 
     public void SetNumber(string number)
     {
@@ -14,13 +37,28 @@ public class NumberCells : MonoBehaviour
 
     public void SetSelected(bool selected)
     {
-        if (selected)
+        if (bg != null)
+            bg.color = selected ? Color.green : normalBgColor;
+
+        // texto preto quando selecionado, senão fica verde em cima do verde
+        if (txt != null)
+            txt.color = selected ? Color.black : normalTextColor;
+    }
+
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        if (minigame != null)
+            minigame.HoverCell(index);
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (minigame == null)
         {
-            bg.color = new Color(0, 1, 0, 0.3f);  
+            Debug.LogError("AntivirusMinigame não foi registrado!");
+            return;
         }
-        else
-        {
-            bg.color = new Color(0, 0, 0, 0.5f);  
-        }
+
+        minigame.ClickCell(index);
     }
 }

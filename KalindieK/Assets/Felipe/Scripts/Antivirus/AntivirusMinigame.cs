@@ -33,10 +33,6 @@ public class AntivirusMinigame : MonoBehaviour
     private string target;
     private bool active;
 
-    // =========================================================
-    // COMEÇAR
-    // =========================================================
-
     public void StartMinigame()
     {
         StopAllCoroutines();
@@ -49,10 +45,6 @@ public class AntivirusMinigame : MonoBehaviour
             UpdateNumbersRoutine()
         );
     }
-
-    // =========================================================
-    // GRID
-    // =========================================================
 
     void SetupGrid()
     {
@@ -71,20 +63,14 @@ public class AntivirusMinigame : MonoBehaviour
             gridParent.GetComponentsInChildren<NumberCells>()
         );
 
-        Debug.Log(
-            "Cells: " +
-            cells.Count
-        );
+        for (int i = 0; i < cells.Count; i++)
+        {
+            cells[i].SetMinigame(this, i);
+        }
 
-        Debug.Log(
-            "Columns: " +
-            columns
-        );
+        Debug.Log("Cells: " + cells.Count);
+        Debug.Log("Columns: " + columns);
     }
-
-    // =========================================================
-    // COMEÇAR JOGO
-    // =========================================================
 
     void StartGame()
     {
@@ -99,25 +85,15 @@ public class AntivirusMinigame : MonoBehaviour
         active = true;
     }
 
-    // =========================================================
-    // UPDATE
-    // =========================================================
-
     void Update()
     {
         if (!active)
             return;
 
-        HandleInput();
-
         timeLeft -= Time.deltaTime;
 
         timerText.text =
             Mathf.Ceil(timeLeft).ToString();
-
-        // =====================================================
-        // TEMPO ACABOU
-        // =====================================================
 
         if (timeLeft <= 0)
         {
@@ -127,7 +103,6 @@ public class AntivirusMinigame : MonoBehaviour
                 "ANTIVIRUS: tempo acabou!"
             );
 
-            // Tratamento falhou
             if (GameState.Instance != null)
             {
                 GameState.Instance
@@ -136,100 +111,52 @@ public class AntivirusMinigame : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // INPUT
-    // =========================================================
-
-    void HandleInput()
-    {
-        if (cells.Count == 0 || columns <= 0)
-            return;
-
-        int row =
-            selectedIndex / columns;
-
-        int col =
-            selectedIndex % columns;
-
-        if (Input.GetKeyDown(KeyCode.RightArrow))
-            col++;
-
-        if (Input.GetKeyDown(KeyCode.LeftArrow))
-            col--;
-
-        if (Input.GetKeyDown(KeyCode.DownArrow))
-            row++;
-
-        if (Input.GetKeyDown(KeyCode.UpArrow))
-            row--;
-
-        int maxRow =
-            Mathf.CeilToInt(
-                (float)cells.Count / columns
-            ) - 1;
-
-        row = Mathf.Clamp(
-            row,
-            0,
-            maxRow
-        );
-
-        col = Mathf.Clamp(
-            col,
-            0,
-            columns - 1
-        );
-
-        int newIndex =
-            row * columns + col;
-
-        if (newIndex >= cells.Count)
-            newIndex = cells.Count - 1;
-
-        if (
-            newIndex >= 0 &&
-            newIndex < cells.Count
-        )
-        {
-            SelectCell(newIndex);
-        }
-
-        if (Input.GetKeyDown(KeyCode.Return))
-        {
-            Confirm();
-        }
-    }
-
-    // =========================================================
-    // SELECIONAR
-    // =========================================================
-
     void SelectCell(int index)
     {
         if (cells.Count == 0)
             return;
 
-        cells[selectedIndex]
-            .SetSelected(false);
+        if (
+            selectedIndex >= 0 &&
+            selectedIndex < cells.Count
+        )
+        {
+            cells[selectedIndex]
+                .SetSelected(false);
+        }
 
         selectedIndex = index;
 
-        cells[selectedIndex]
-            .SetSelected(true);
+        if (
+            selectedIndex >= 0 &&
+            selectedIndex < cells.Count
+        )
+        {
+            cells[selectedIndex]
+                .SetSelected(true);
+        }
     }
 
-    // =========================================================
-    // CONFIRMAR
-    // =========================================================
+    public void ClickCell(int index)
+    {
+        if (!active)
+            return;
+
+        if (index < 0 || index >= cells.Count)
+            return;
+
+        SelectCell(index);
+
+        Confirm();
+    }
 
     void Confirm()
     {
+        if (!active)
+            return;
+
         string value =
             cells[selectedIndex].txt.text;
-
-        // =====================================================
-        // ACERTO
-        // =====================================================
 
         if (value == target)
         {
@@ -237,9 +164,6 @@ public class AntivirusMinigame : MonoBehaviour
 
             if (GameState.Instance != null)
             {
-                // NÃO aumenta nem diminui a infecção.
-                // Apenas elimina o vírus atual.
-
                 GameState.Instance
                     .FinishAntivirusTreatment(true);
             }
@@ -252,25 +176,13 @@ public class AntivirusMinigame : MonoBehaviour
                 SuccessFlow()
             );
         }
-
-        // =====================================================
-        // ERRO
-        // =====================================================
-
         else
         {
             Debug.Log(
                 "ANTIVIRUS: resposta errada!"
             );
-
-            // Erro NÃO cria outro vírus.
-            // Apenas continua o minigame.
         }
     }
-
-    // =========================================================
-    // TARGET
-    // =========================================================
 
     void GenerateTarget()
     {
@@ -282,10 +194,6 @@ public class AntivirusMinigame : MonoBehaviour
 
         targetText.text = target;
     }
-
-    // =========================================================
-    // GRID
-    // =========================================================
 
     void FillGrid()
     {
@@ -310,10 +218,6 @@ public class AntivirusMinigame : MonoBehaviour
         }
     }
 
-    // =========================================================
-    // ATUALIZAR NÚMEROS
-    // =========================================================
-
     IEnumerator UpdateNumbersRoutine()
     {
         while (true)
@@ -326,10 +230,6 @@ public class AntivirusMinigame : MonoBehaviour
             );
         }
     }
-
-    // =========================================================
-    // SUCESSO
-    // =========================================================
 
     IEnumerator SuccessFlow()
     {
@@ -348,4 +248,17 @@ public class AntivirusMinigame : MonoBehaviour
 
         sistemaSeguroPanel.SetActive(true);
     }
+public void HoverCell(int index)
+{
+    if (!active)
+        return;
+
+    if (index < 0 || index >= cells.Count)
+        return;
+
+    if (index == selectedIndex)
+        return;
+
+    SelectCell(index);
+}
 }
