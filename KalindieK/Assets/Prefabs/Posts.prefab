@@ -1805,6 +1805,7 @@ MonoBehaviour:
   avaliationDislikeCap: 1.5
   listener: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
+  viewsIdentificator: {fileID: 3958072720906950895}
 --- !u!1 &8132465590426963787
 GameObject:
   m_ObjectHideFlags: 0

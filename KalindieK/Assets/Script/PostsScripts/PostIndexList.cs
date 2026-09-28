@@ -19,6 +19,7 @@ public class PostIndexList : MonoBehaviour
     private void Awake()
     {
         Instance = this;
+        print(postBtns.Count + "  postBtns.Count");
     }   
     public void LoadImages(Image image, int indexImage, RandomImage randomImage)
     {

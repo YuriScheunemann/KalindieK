@@ -49,7 +49,7 @@ public class ViewsSystem : MonoBehaviour
     public List<int> viewsCaptureQuantity = new List<int>();
     private List<ViewsIdentificator> viewsIdentificators = new List<ViewsIdentificator>();
     // fazer lista de int para cada viewidentificator e fazer um for do tamanho da lista para adicionar a lista o viewsidentificator para depois fazer outro for para adicionar os gameobjects a lista de gameobjects e depois fazer outro for para adicionar os gameobjects a lista de gameobjects do viewsystem
-    private bool isActived = false;    
+    private bool isActived = false;
     /* private void Start()
      {        
          for (int i = 0; i < gameObjectToActivate.Count; i++)
@@ -138,18 +138,12 @@ public class ViewsSystem : MonoBehaviour
         viewsActivedList = viewSave.ViewsActivedList;
         for (int i = 0; i < viewSave.ViewsActivedList.Count; i++)
         {
-            /*   if (isAddedToList.Count <= 0)
-               {
-                   isAddedToList.Add(false);
-               }*/
+            if (isAddedToList.Count <= 0)
+            {
+                isAddedToList.Add(false);
+            }
             gameObjectToActivate[i].SetActive(isAddedToList[i]);
             print("Ativando views");
-
-            if (viewSave.ViewsActivedList.Count == i)
-            {
-                gameObjectToActivate[i].SetActive(false);
-            }
-            print("Desativou a ultima view");
         }
         for (int i = 0; i < viewsList.Count; i++)
         {
