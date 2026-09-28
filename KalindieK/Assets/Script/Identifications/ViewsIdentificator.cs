@@ -14,8 +14,7 @@ public class ViewsIdentificator : MonoBehaviour
         ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();       
        // print(viewsSystem.gameObjectToActivate.Count + " não colocou");
         viewsSystem.gameObjectToActivate.Add(_gameObjectToActivate);
-       // print(viewsSystem.gameObjectToActivate.Count + " colocou");
-      
+        // print(viewsSystem.gameObjectToActivate.Count + " colocou");      
     }
     public void Posted()
     {

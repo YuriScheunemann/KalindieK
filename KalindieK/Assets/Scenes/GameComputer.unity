@@ -8477,6 +8477,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ViewsSystem
   Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  postIndexList: {fileID: 8950075604578928879}
   views: 0
   viewsCap: 0
   viewsList: []

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 
@@ -33,7 +34,7 @@ public class ViewsSystem : MonoBehaviour
 {
     public PostsMoneyScriptableObjects Configuration;
     private TextMeshProUGUI viewsText;
-
+    [SerializeField] private PostIndexList postIndexList;
     [Header("Values")]
     public float views;
     public float viewsCap;
@@ -68,7 +69,7 @@ public class ViewsSystem : MonoBehaviour
     public IEnumerator activeViews()
     {
         yield return new WaitForSeconds(0.001f);
-        for (int i = 0; i < gameObjectToActivate.Count; i++)
+       /* for (int i = 0; i < gameObjectToActivate.Count; i++)
         {
             // adicionar os views identificators à lista
             ViewsIdentificator identificator = gameObjectToActivate[i].GetComponent<ViewsIdentificator>();
@@ -76,7 +77,7 @@ public class ViewsSystem : MonoBehaviour
             {
                 viewsIdentificators.Add(identificator);
             }
-        }
+        }*/
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
         GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
         LoadGameViews();
@@ -136,20 +137,31 @@ public class ViewsSystem : MonoBehaviour
         viewsCapIndex = viewSave.ViewsCapIndex;
         isAddedToList = viewSave.isAddedToList;
         viewsActivedList = viewSave.ViewsActivedList;
-        for (int i = 0; i < viewSave.ViewsActivedList.Count; i++)
+   
+        for (int i = 0; i < viewsActivedList.Count; i++) //     GameController.Instance.postCount
         {
-            if (isAddedToList.Count <= 0)
-            {
-                isAddedToList.Add(false);
-            }
+            /* if (isAddedToList.Count <= 0)
+             {
+                 isAddedToList.Add(false);
+             }*/
+            print(postIndexList.postButtonList.Count + " postbutton List");
+            print(i + " i i i");
             gameObjectToActivate[i].SetActive(isAddedToList[i]);
+            if (i == viewsActivedList.Count) 
+            {
+                gameObjectToActivate[i].SetActive(false);
+                print("Btn ativado então view desativada");
+            }    
+           
             print("Ativando views");
         }
+       // gameObjectToActivate
         for (int i = 0; i < viewsList.Count; i++)
         {
             if (viewsList[i] != null)
             {
                 viewsList[i].text = $"Views: {viewsCapIndex[i].ToString("F0")}";
+                print("Atualizando views");
             }
 
         }

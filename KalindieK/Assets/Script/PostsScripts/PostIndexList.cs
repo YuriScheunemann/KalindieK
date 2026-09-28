@@ -18,8 +18,7 @@ public class PostIndexList : MonoBehaviour
     public List<bool> postBtns = new List<bool>();
     private void Awake()
     {
-        Instance = this;
-        print(postBtns.Count + "  postBtns.Count");
+        Instance = this;      
     }   
     public void LoadImages(Image image, int indexImage, RandomImage randomImage)
     {
