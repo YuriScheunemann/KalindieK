@@ -1,3 +1,5 @@
+using NUnit.Framework;
+using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
@@ -20,7 +22,7 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private PostsMoneyScriptableObjects Configuration;   
     public static UpgradeManager Instance;  
     [SerializeField] private GameObject postsPrefab;
-
+   
     [Header("Upgrade AbaComentários")]   
     public float upgradeCostAbaComentarios;
 
@@ -111,8 +113,7 @@ public class UpgradeManager : MonoBehaviour
         string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
         Bought bought = JsonUtility.FromJson<Bought>(json);
         AbaComentsOn = bought.AbaComentsOn;
-        AvaliationsOn = bought.AvaliationsOn;
-       
+        AvaliationsOn = bought.AvaliationsOn;       
         print("Loaded upgrades: AbaComentsOn = " + AbaComentsOn + ", AvaliationsOn = " + AvaliationsOn);
-    }
+    }  
 }
