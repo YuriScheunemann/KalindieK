@@ -53,33 +53,11 @@ public class ViewsSystem : MonoBehaviour
     private bool firstAfterLoad = true;
     // fazer lista de int para cada viewidentificator e fazer um for do tamanho da lista para adicionar a lista o viewsidentificator para depois fazer outro for para adicionar os gameobjects a lista de gameobjects e depois fazer outro for para adicionar os gameobjects a lista de gameobjects do viewsystem
     private bool isActived = false;
-    /* private void Start()
-     {        
-         for (int i = 0; i < gameObjectToActivate.Count; i++)
-         {
-           // adicionar os views identificators à lista
-             ViewsIdentificator identificator = gameObjectToActivate[i].GetComponent<ViewsIdentificator>();
-             if (identificator != null)
-             {
-                 viewsIdentificators.Add(identificator);
-             }
-         }
-         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
-         GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
-         print(gameObjectToActivate.Count + " game objects to activate");
-     }*/
+   
     public IEnumerator activeViews()
     {
         yield return new WaitForSeconds(0.001f);
-       /* for (int i = 0; i < gameObjectToActivate.Count; i++)
-        {
-            // adicionar os views identificators à lista
-            ViewsIdentificator identificator = gameObjectToActivate[i].GetComponent<ViewsIdentificator>();
-            if (identificator != null)
-            {
-                viewsIdentificators.Add(identificator);
-            }
-        }*/
+     
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
         GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
         LoadGameViews();
@@ -88,10 +66,7 @@ public class ViewsSystem : MonoBehaviour
     public IEnumerator ResetAndStartViews(float novoCap)
     {
         yield return new WaitForSeconds(0.001f);
-       /* if(viewsCapIndex.Count == 0)
-        {
-            viewsCapIndex.Add(0);
-        }*/
+     
         viewsText = viewsList[viewsList.Count - 1];
         isActived = true;
         viewsActivedList.Add(isActived);
