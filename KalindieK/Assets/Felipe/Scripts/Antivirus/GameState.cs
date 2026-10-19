@@ -14,6 +14,10 @@ public class GameState : MonoBehaviour
     [Header("Auto Infection")]
     [SerializeField] private float infectionRate = 0.02f;
 
+    [Header("Intervalo do Vírus")]
+    [SerializeField] private float virusInterval = 20f;  
+    private float virusTimer = 0f;
+
     [Header("Controle")]
     private bool virusSystemUnlocked = false;
     private bool antivirusRunning = false;
@@ -48,13 +52,21 @@ public class GameState : MonoBehaviour
         if (antivirusRunning)
             return;
 
+        // Sem evento rodando: conta o tempo para o próximo vírus
         if (!virusEventStarted)
+        {
+            virusTimer += Time.deltaTime;
+
+            if (virusTimer >= virusInterval)
+            {
+                virusTimer = 0f;
+                StartNewVirusEvent();
+            }
+
             return;
+        }
 
-        // =====================================================
-        // A INFECÇÃO COMEÇA EM 0 E SOBE GRADUALMENTE
-        // =====================================================
-
+        // Evento rodando: a infecção sobe gradualmente
         IncreaseInfection(
             infectionRate * Time.deltaTime
         );
@@ -67,6 +79,7 @@ public class GameState : MonoBehaviour
     public void UnlockVirusSystem()
     {
         virusSystemUnlocked = true;
+        virusTimer = 0f;
 
         Debug.Log(
             "Sistema de vírus liberado."
@@ -123,10 +136,6 @@ public class GameState : MonoBehaviour
         if (!virusEventStarted)
             return;
 
-        // =====================================================
-        // AUMENTA
-        // =====================================================
-
         infectionLevel += amount;
 
         infectionLevel = Mathf.Clamp01(
@@ -138,10 +147,7 @@ public class GameState : MonoBehaviour
             infectionLevel
         );
 
-        // =====================================================
-        // ASSIM QUE PASSAR DE ZERO → VÍRUS ATIVO
-        // =====================================================
-
+        // Assim que passar de zero → vírus ativo
         if (
             infectionLevel > 0f &&
             !virusActive &&
@@ -151,10 +157,7 @@ public class GameState : MonoBehaviour
             StartVirus();
         }
 
-        // =====================================================
-        // GAME OVER
-        // =====================================================
-
+        // Game over
         if (infectionLevel >= 1f)
         {
             TriggerGameOver();
@@ -240,13 +243,10 @@ public class GameState : MonoBehaviour
     {
         antivirusRunning = false;
 
-        // =====================================================
-        // ACERTO
-        // =====================================================
-
+        // Acerto
         if (success)
         {
-            // ZERA TUDO
+            // Zera tudo
             infectionLevel = 0f;
 
             virusActive = false;
@@ -255,6 +255,9 @@ public class GameState : MonoBehaviour
 
             // Para completamente o evento atual
             virusEventStarted = false;
+
+            // Recomeça a contagem para o próximo vírus
+            virusTimer = 0f;
 
             if (VirusEventManager.Instance != null)
             {
@@ -274,10 +277,7 @@ public class GameState : MonoBehaviour
             );
         }
 
-        // =====================================================
-        // ERRO
-        // =====================================================
-
+        // Erro
         else
         {
             virusActive = true;
@@ -297,10 +297,6 @@ public class GameState : MonoBehaviour
             );
         }
     }
-
-    // =========================================================
-    // GAME OVER
-    // =========================================================
 
     void TriggerGameOver()
     {
@@ -322,9 +318,6 @@ public class GameState : MonoBehaviour
         );
     }
 
-    // =========================================================
-    // RESET
-    // =========================================================
 
     public void ResetVirus()
     {
@@ -337,6 +330,8 @@ public class GameState : MonoBehaviour
         virusDefeated = false;
 
         virusEventStarted = false;
+
+        virusTimer = 0f;
 
         isGameOver = false;
 

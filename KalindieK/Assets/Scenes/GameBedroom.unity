@@ -367,7 +367,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5901f6819bde20c489fad30163e1b9a8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerLock
-  movement: {fileID: 0}
+  movement: {fileID: 2032758615}
   look: {fileID: 1276401363}
 --- !u!4 &68647453
 Transform:
@@ -3155,7 +3155,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &651278384
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3261,68 +3261,6 @@ MeshRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!1001 &662675579
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1276401376}
-    m_Modifications:
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.6592029
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.6616051
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -0.7292471
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: -0.31594324
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.9487781
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 919132149155446097, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-      propertyPath: m_Name
-      value: PDA1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
---- !u!4 &662675580 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 588eacfb4ced112409182e0bf9a582dc, type: 3}
-  m_PrefabInstance: {fileID: 662675579}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &679717497
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4896,9 +4834,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2252696962957024430, guid: 4c92ec46126fcf2448775473ab715e8e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 248558198}
-    - targetCorrespondingSourceObject: {fileID: 2252696962957024430, guid: 4c92ec46126fcf2448775473ab715e8e, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 662675580}
     - targetCorrespondingSourceObject: {fileID: 2525577202867522722, guid: 4c92ec46126fcf2448775473ab715e8e, type: 3}
       insertIndex: -1
       addedObject: {fileID: 879501434}
@@ -9025,8 +8960,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Cara como o universo \xE9 bom n\xE9? \neu sonhando em criar um livro ai
-    o Pete me da a ideia de criar o site\ninspirado neste meu livro"
+  m_text: 'Esses meus rabiscos aqui em.
+
+    Com mais visibilidade no meu site que
+    terei, ainda vou crescer bastante
+
+'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -9320,7 +9259,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2103904370
 Transform:
   m_ObjectHideFlags: 0

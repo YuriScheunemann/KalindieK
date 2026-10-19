@@ -12,12 +12,24 @@ public class BotaoAntivirus : MonoBehaviour
 
     public AntivirusMinigame minigame;
 
-    private bool tutorialActive = false;
     [SerializeField] private AudioSource listener;
     [SerializeField] private AudioClip clickSound;
+
+    private bool tutorialActive = false;
+
+    // =========================================================
+    // CLIQUE NO BOTÃO
+    // =========================================================
+
     public void StartFlow()
     {
-        listener.PlayOneShot(clickSound);
+        if (listener != null && clickSound != null)
+            listener.PlayOneShot(clickSound);
+
+        // Evita abrir o tutorial de novo enquanto ele já está rodando
+        if (tutorialActive)
+            return;
+
         if (VirusEventManager.Instance == null)
             return;
 
@@ -27,26 +39,21 @@ public class BotaoAntivirus : MonoBehaviour
             return;
         }
 
-        // =====================================================
-        // DESLIGA O VÍRUS ATUAL
-        // =====================================================
-
+        // Desliga o vírus atual
         GameState.Instance.StartAntivirusTreatment();
 
-        botao.SetActive(false);
         tutorialPanel.SetActive(true);
 
         tutorialText.text =
-        @"<line-height=400%><b>ENCONTRE O NÚMERO CORRETO\n" +
-        "USE AS SETAS PARA NAVEGAR\n" +
-        "PRESSIONE ENTER PARA CONFIRMAR\n" +
-        "PRESSIONE E PARA PULAR</b></line-height>";
+            "<line-height=400%><b>ENCONTRE O NÚMERO CORRETO\n" +
+            "USE AS SETAS PARA NAVEGAR\n" +
+            "PRESSIONE ENTER PARA CONFIRMAR\n" +
+            "PRESSIONE E PARA PULAR</b></line-height>";
 
         tutorialActive = true;
 
-        StartCoroutine(
-            TutorialTimer()
-        );
+        StopAllCoroutines();
+        StartCoroutine(TutorialTimer());
     }
 
     void Update()
@@ -84,8 +91,6 @@ public class BotaoAntivirus : MonoBehaviour
 
         minigame.StartMinigame();
 
-        Debug.Log(
-            "Minigame iniciado"
-        );
+        Debug.Log("Minigame iniciado");
     }
 }
