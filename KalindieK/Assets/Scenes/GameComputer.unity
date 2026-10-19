@@ -8486,6 +8486,9 @@ MonoBehaviour:
   isAddedToList: 
   gameObjectToActivate: []
   viewsCaptureQuantity: 
+  viewsIdentificators: []
+  newGame: 1
+  activeConfig: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
 --- !u!114 &587271064
 MonoBehaviour:
   m_ObjectHideFlags: 0
