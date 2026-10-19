@@ -11,7 +11,8 @@ public class ViewsIdentificator : MonoBehaviour
         ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         _system = viewsSystem;       
         _system.gameObjectToActivate.Add(_gameObjectToActivate);
-        _system.viewsIdentificators.Add(this);            
+        _system.viewsIdentificators.Add(this);
+        gameObject.SetActive(_isAddedToList);
     }
     public void Posted()
     {

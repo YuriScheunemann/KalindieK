@@ -19,10 +19,10 @@ public class SaveSystem : MonoBehaviour
 {
     [SerializeField] private bool _canSave = true;
 
-    void Start()
+    IEnumerator Start()
     {
-        LoadGame();
-       
+        yield return new WaitForSeconds(0.15f);
+        LoadGame();      
     }
     void Update()
     {

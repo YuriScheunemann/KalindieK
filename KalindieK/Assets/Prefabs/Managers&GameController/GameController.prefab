@@ -11,6 +11,11 @@ GameObject:
   - component: {fileID: 7986338006953521811}
   - component: {fileID: 4420107665623345690}
   - component: {fileID: 3857088015390635508}
+  - component: {fileID: 7834968964306260909}
+  - component: {fileID: 2223968895554398687}
+  - component: {fileID: 6679787172382137610}
+  - component: {fileID: 2835036519016239316}
+  - component: {fileID: 5166830499962004743}
   m_Layer: 0
   m_Name: GameController
   m_TagString: Untagged
@@ -45,10 +50,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aba2d850998a852459af2570185e1c06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameController
+  postAddictionInScroller: {fileID: 0}
+  day: 1
+  hour: 8
+  minute: 0
+  locationName: "Escrit\xF3rio"
   moneyValuetxt: {fileID: 0}
-  moneyWinPerButton: 0
-  moneySpendPerButton: 0
+  moneyShoptxt: {fileID: 0}
+  activeConfig: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  isUpdating: 0
+  _moneyWinPerButtonMax: 0
+  onMoneyMaxReached:
+    m_PersistentCalls:
+      m_Calls: []
+  OnSaveGame:
+    m_PersistentCalls:
+      m_Calls: []
+  OnLoadGame:
+    m_PersistentCalls:
+      m_Calls: []
+  postCount: 0
 --- !u!114 &3857088015390635508
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3482022892952239212}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a26d3d8d4eb469a448d5dfc5e3715a51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Dialogo
+  dialogPanel: {fileID: 0}
+  textDisplay: {fileID: 0}
+  autorText: {fileID: 0}
+  audioSource: {fileID: 0}
+  message:
+  - sadasfasfas
+  - ffffffffffffffffffffffff
+  waitSeconds: 0.05
+  dialogoSO: {fileID: 0}
+  iniciarAutomatico: 1
+  DialogoEnd:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &7834968964306260909
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -57,15 +104,96 @@ MonoBehaviour:
   m_GameObject: {fileID: 3482022892952239212}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a26d3d8d4eb469a448d5dfc5e3715a51, type: 3}
+  m_Script: {fileID: 11500000, guid: 8ae8dbe5e39ea23469bf313118ed399a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Dialogo
-  dialogPanel: {fileID: 0}
-  textDisplay: {fileID: 0}
-  message:
-  - sadasfasfas
-  - ffffffffffffffffffffffff
-  MaxIndex: 1
-  DialogoEnd:
+  m_EditorClassIdentifier: Assembly-CSharp::UnclockMouse
+--- !u!114 &2223968895554398687
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3482022892952239212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9647ec2f1db4a404bab6fb3bdc66f55b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveSystem
+  _canSave: 1
+--- !u!114 &6679787172382137610
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3482022892952239212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3494a6da52a2a27428bf8eab2759be5d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LikeAndDislike
+  likes: 0
+  likesCap: 0
+  likesIndexList: []
+  likeCapIndex: []
+  dislikes: 0
+  dislikesCap: 0
+  dislikesIndexList: []
+  dislikeCapIndex: []
+  postButton: {fileID: 0}
+--- !u!114 &2835036519016239316
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3482022892952239212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8390f07595b58964a9c1d37b94efef2c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ViewsSystem
+  Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  postIndexList: {fileID: 0}
+  views: 0
+  viewsCap: 0
+  viewsList: []
+  viewsCapIndex: []
+  viewsActivedList: 
+  isAddedToList: 
+  gameObjectToActivate: []
+  viewsCaptureQuantity: 
+  viewsIdentificators: []
+  newGame: 1
+  activeConfig: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+--- !u!114 &5166830499962004743
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3482022892952239212}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e90e6724f8028d46aa9fec0c27ff036, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeManager
+  Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  postsPrefab: {fileID: 2560552905097375886, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+  upgradeCostAbaComentarios: 10
+  upgradeCostAvaliation: 15
+  onUpgradeAbaPatrocinios:
+    m_PersistentCalls:
+      m_Calls: []
+  upgradeCostAbaPatrocinios: 150
+  upgradeCostBlur: 60
+  AbaComentsOn: 0
+  AvaliationsOn: 0
+  listener: {fileID: 0}
+  clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
+  OnSaveGame:
+    m_PersistentCalls:
+      m_Calls: []
+  OnLoadGame:
     m_PersistentCalls:
       m_Calls: []

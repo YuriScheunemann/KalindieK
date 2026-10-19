@@ -9,14 +9,15 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public float moneyAtualizated;  
     public float maxMoneyWin = 100f;
     public float moneyInBank = 0f;
-    public bool NewGame = true;
+    public bool newGame = true;
+    public bool newGameViews = true;
     private void OnEnable()
     {      
-        if (NewGame == true)
+        if (newGame == true)
         {
             moneyAtualizated = 0f;
             moneyInBank = 0f;
-            NewGame = false;
+            newGame = false;
         }
     }
 }

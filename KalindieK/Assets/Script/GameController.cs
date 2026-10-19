@@ -151,7 +151,7 @@ public class GameController : MonoBehaviour
     {
         if (activeConfig == null)
             return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.NewGame = false, moneyValuetxt, moneyShoptxt, postCount);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.newGame = false, moneyValuetxt, moneyShoptxt, postCount);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
@@ -165,7 +165,7 @@ public class GameController : MonoBehaviour
         activeConfig.moneyAtualizated = money.MoneyAtualizated;
         activeConfig.moneyInBank = money.MoneyInBank;
         _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
-        activeConfig.NewGame = money.NewGame;
+        activeConfig.newGame = money.NewGame;
         moneyValuetxt = money.MoneyValueTxt;
         moneyShoptxt = money.MoneyShopTxt;
         postCount = money.postCount;
