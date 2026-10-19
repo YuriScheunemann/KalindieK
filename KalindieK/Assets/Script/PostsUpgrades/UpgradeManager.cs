@@ -59,6 +59,7 @@ public class UpgradeManager : MonoBehaviour
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
         GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
+        LoadGameUpgrades();
     }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
@@ -66,8 +67,8 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend(upgradeCostAbaComentarios))
         {
             spendBtn.ConfirmSpend(upgradeCostAbaComentarios);
-
             AbaComentsOn = true;
+            print("Upgrade de AbaComentários comprado com sucesso!");
         }
     }
 
@@ -77,7 +78,8 @@ public class UpgradeManager : MonoBehaviour
         if (spendBtn.CanSpend(upgradeCostAvaliation))
         {
             spendBtn.ConfirmSpend(upgradeCostAvaliation);            
-            AvaliationsOn = true;          
+            AvaliationsOn = true;   
+            print("Upgrade de Avaliação comprado com sucesso!");
         }
     }
 
