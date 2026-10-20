@@ -1,8 +1,23 @@
+using System.IO;
 using UnityEngine;
 
+public class AtualizateOldUis
+{
+    public bool atualizateOldUis;
+    public AtualizateOldUis(bool atualizateOldUis)
+    {
+        this.atualizateOldUis = atualizateOldUis;
+    }
+    public bool AtualizatedOldUis { get => atualizateOldUis; }
+}
 public class AvaliationOldUisAtualizator : MonoBehaviour
 {
     bool atualizateOldUis = false;
+    private void Start()
+    {
+        GameController.Instance.OnSaveGame.AddListener(SaveAtualizationOldUis);
+        LoadAtualizationOldUis();
+    }
     private void OnEnable()
     {
         if (GameController.Instance.UpgradeManager.AvaliationsOn && !atualizateOldUis)
@@ -13,5 +28,18 @@ public class AvaliationOldUisAtualizator : MonoBehaviour
             StartCoroutine(likeAndDislike.OldDislikesUis());
             atualizateOldUis = true;
         }
+    }
+    void SaveAtualizationOldUis()
+    {
+        AtualizateOldUis atualizatedOldUis = new AtualizateOldUis(atualizateOldUis);
+        string json = JsonUtility.ToJson(atualizatedOldUis);
+        string path = Application.persistentDataPath + "/upgrades.json";
+        File.WriteAllText(path, json);
+    }
+    void LoadAtualizationOldUis()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        AtualizateOldUis atualizatedOldUis = JsonUtility.FromJson<AtualizateOldUis>(json);
+        atualizateOldUis = atualizatedOldUis.AtualizatedOldUis;
     }
 }

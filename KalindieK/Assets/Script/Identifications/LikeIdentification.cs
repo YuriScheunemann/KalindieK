@@ -22,30 +22,9 @@ public class LikeIdentification : MonoBehaviour
     private bool _isAddedToList = false;
 
     void Start()
-    {       
-        if (!_isAddedToList)
-        {
-            LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
-            likeAndDislike.likesIndexList.Add(_likeText);            
-            GameController.Instance.OnSaveGame.AddListener(SaveGameLikeIdentification);
-            GameController.Instance.OnLoadGame.AddListener(LoadGameLikeIdentification);
-            _isAddedToList = true;
-        }
-    }
-
-    private void SaveGameLikeIdentification()
     {
-        LikeInList bought = new LikeInList(_likeText, _isAddedToList);
-        string json = JsonUtility.ToJson(bought);
-        string path = Application.persistentDataPath + "/identificators.json";
-        File.WriteAllText(path, json);
+        LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
+        likeAndDislike.likesIndexList.Add(_likeText);
+        _isAddedToList = true;
     }
-
-    private void LoadGameLikeIdentification()
-    {
-        string json = File.ReadAllText(Application.persistentDataPath + "/identificators.json");
-        LikeInList bought = JsonUtility.FromJson<LikeInList>(json);
-        _likeText = bought.LikeText;
-        _isAddedToList = bought.IsAddedToList;
-    }    
 }

@@ -15,6 +15,10 @@ public class OpenOpenClosePanels : MonoBehaviour
         if (viewSystemActive)
         {
             ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
+            UpgradeManager upgradeManager = GameController.Instance.GetComponent<UpgradeManager>();
+            LikeAndDislike likeAndDislikeSystem = GameController.Instance.GetComponent<LikeAndDislike>();
+            if (upgradeManager.AvaliationsOn == true)
+                StartCoroutine(likeAndDislikeSystem.avaliationValuesAtualization());
             StartCoroutine(viewsSystem.activeViews());
             viewSystemActive = false;
         }           

@@ -6,25 +6,15 @@ using UnityEngine;
 
 public class AvaliationValues
 {
-    public List<TextMeshProUGUI> _likesIndexList = new List<TextMeshProUGUI>();
-    public List<TextMeshProUGUI> _dislikesIndexList = new List<TextMeshProUGUI>();
     public List<float> likeCapIndex = new List<float>();
     public List<float> dislikeCapIndex = new List<float>();
-    public TextMeshProUGUI likesTxt;
-    public TextMeshProUGUI dislikesTxt;
-    public AvaliationValues(List<TextMeshProUGUI> likesIndexList, List<TextMeshProUGUI> dislikesIndexList, List<float> likeCapIndex, List<float> dislikeCapIndex)
+    public AvaliationValues(List<float> likeCapIndex, List<float> dislikeCapIndex)
     {
-        _likesIndexList = likesIndexList;
-        _dislikesIndexList = dislikesIndexList;
         this.likeCapIndex = likeCapIndex;
         this.dislikeCapIndex = dislikeCapIndex;
-        
     }
-    public List<TextMeshProUGUI> likesList { get => _likesIndexList; }
-    public List<TextMeshProUGUI> dislikesList { get => _dislikesIndexList; }
     public List<float> LikeCapIndex { get => likeCapIndex; }
     public List<float> DislikeCapIndex { get => dislikeCapIndex; }
-   
 }
 public class LikeAndDislike : MonoBehaviour
 {
@@ -47,13 +37,16 @@ public class LikeAndDislike : MonoBehaviour
     public List<float> dislikeCapIndex = new List<float>();
 
     [SerializeField] private PostButton postButton;
-    //public UnityEvent<Publish>OnPublish;
-    //public UnityEvent<Classe pura> Evento;
+
     private void Start()
     {
         upgradeManager = GetComponent<UpgradeManager>();
+    }
+    public IEnumerator avaliationValuesAtualization()
+    {
+        yield return new WaitForSeconds(0.1f);
         GameController.Instance.OnSaveGame.AddListener(SaveGameAvaliations);
-        GameController.Instance.OnLoadGame.AddListener(LoadGameAvaliations);
+        LoadGameAvaliations();
     }
     public void ResetAndStartAvaliation(float newLikeCap, float newDislikeCap)
     {
@@ -61,10 +54,10 @@ public class LikeAndDislike : MonoBehaviour
         dislikes = 0;
         likesCap += newLikeCap;
         likes = 0;
+        dislikeCapIndex.Add(dislikesCap);
+        likeCapIndex.Add(likesCap);
         if (upgradeManager.AvaliationsOn == true)
         {
-            dislikeCapIndex.Add(dislikesCap);
-            likeCapIndex.Add(likesCap);
             likesTxt = likesIndexList[likesIndexList.Count - 1];
             dislikesTxt = dislikesIndexList[dislikesIndexList.Count - 1];
             UpdateUi();
@@ -132,7 +125,7 @@ public class LikeAndDislike : MonoBehaviour
     }
     void SaveGameAvaliations()
     {
-        AvaliationValues avaliationValues = new AvaliationValues(likesIndexList, dislikesIndexList, likeCapIndex, dislikeCapIndex);
+        AvaliationValues avaliationValues = new AvaliationValues(likeCapIndex, dislikeCapIndex);
         string json = JsonUtility.ToJson(avaliationValues);
         string path = Application.persistentDataPath + "/upgrades.json";
         File.WriteAllText(path, json);
@@ -142,10 +135,20 @@ public class LikeAndDislike : MonoBehaviour
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
         AvaliationValues avaliationValues = JsonUtility.FromJson<AvaliationValues>(json);
-        likesIndexList = avaliationValues.likesList;
-        dislikesIndexList = avaliationValues.dislikesList;
         likeCapIndex = avaliationValues.LikeCapIndex;
         dislikeCapIndex = avaliationValues.DislikeCapIndex;
+        for (int i = 0; i < likeCapIndex.Count; i++)
+        {
+            TextMeshProUGUI likeText = likesIndexList[i];
+            float likeValueList = likeCapIndex[i];
+            likeText.text = $"Likes: {likeValueList.ToString("F0")}";
+        }
+        for (int i = 0; i < dislikeCapIndex.Count; i++)
+        {
+            TextMeshProUGUI dislikeText = dislikesIndexList[i];
+            float dislikeValueList = dislikeCapIndex[i];
+            dislikeText.text = $"Dislikes: {dislikeValueList.ToString("F0")}";
+        }
         StartCoroutine(OldLikesUis());
         StartCoroutine(OldDislikesUis());
     }
