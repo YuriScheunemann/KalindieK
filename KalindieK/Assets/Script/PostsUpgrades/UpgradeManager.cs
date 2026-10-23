@@ -58,8 +58,7 @@ public class UpgradeManager : MonoBehaviour
     void Start()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
-        GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
-        LoadGameUpgrades();
+        GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);       
     }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {

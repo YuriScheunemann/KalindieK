@@ -68,9 +68,7 @@ public class ViewsSystem : MonoBehaviour
     public IEnumerator activeViews()
     {
         yield return new WaitForSeconds(0.001f);
-
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
-        GameController.Instance.OnLoadGame.AddListener(LoadGameViews);
         LoadGameViews();
         print(gameObjectToActivate.Count + " game objects to activate");
     }
@@ -81,15 +79,15 @@ public class ViewsSystem : MonoBehaviour
         viewsText = viewsList[viewsList.Count - 1];
         isActived = true;
         viewsActivedList.Add(isActived);
-        if (activeConfig.newGameViews)
+        if (activeConfig.newGameViews && GameController.Instance.UpgradeManager.AvaliationsOn)
         {
             viewsCap += novoCap + initialViewsCap;
             firstAfterLoad = false;
             activeConfig.newGameViews = false;
         }
-        if (firstAfterLoad)
+        if (firstAfterLoad && GameController.Instance.UpgradeManager.AvaliationsOn)
             viewsCap += novoCap + initialViewsCap + viewsCapIndex[viewsCapIndex.Count];
-        else
+        else if (!firstAfterLoad && GameController.Instance.UpgradeManager.AvaliationsOn)
         {
             firstAfterLoad = false;
             viewsCap += novoCap;

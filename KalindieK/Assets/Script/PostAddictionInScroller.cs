@@ -5,13 +5,27 @@ public class PostAddictionInScroller : MonoBehaviour
     public static PostAddictionInScroller Instance;
     [SerializeField] private GameObject PostBtn;
     private GameObject newPost;
+    [Header("ViewSystem")]
+    [SerializeField] private bool viewSystemActive = false;
     //RandomImage randomImage;
     //int imageIndex;
     /*private void Awake()
     {
         Instance = this;       
     }*/
-
+    private void Start()
+    {
+        ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
+        UpgradeManager upgradeManager = GameController.Instance.GetComponent<UpgradeManager>();
+        LikeAndDislike likeAndDislikeSystem = GameController.Instance.GetComponent<LikeAndDislike>();
+        if (viewSystemActive)
+        {
+            StartCoroutine(viewsSystem.activeViews());
+            viewSystemActive = false;
+        }
+        if (upgradeManager.AvaliationsOn == true)
+            StartCoroutine(likeAndDislikeSystem.avaliationValuesAtualization());
+    }
     public void AddPostInScroller()
     {
         if (PostBtn == null)
