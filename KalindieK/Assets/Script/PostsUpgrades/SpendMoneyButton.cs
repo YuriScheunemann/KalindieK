@@ -3,12 +3,15 @@ using UnityEngine;
 
 public class AlreadySpended
 {
-    public bool isAlreadySpended;
-    public AlreadySpended(bool isAlreadySpended)
+    public bool isAlreadyAvaliationsSpended;
+    public bool isAlreadyCommentsSpended;
+    public AlreadySpended(bool isAlreadyAvaliationsSpended, bool isAlreadyCommentsSpended)
     {
-        this.isAlreadySpended = isAlreadySpended;
+        this.isAlreadyAvaliationsSpended = isAlreadyAvaliationsSpended;
+        this.isAlreadyCommentsSpended = isAlreadyCommentsSpended;
     }
-    public bool IsAlreadySpendedMethod { get => isAlreadySpended; }
+    public bool IsAlreadyAvaliationsSpended { get => isAlreadyAvaliationsSpended; }
+    public bool IsAlreadyCommentsSpended {  get => isAlreadyCommentsSpended; }
 
 }
 public class SpendMoneyButton : MonoBehaviour
@@ -21,8 +24,10 @@ public class SpendMoneyButton : MonoBehaviour
     [SerializeField] private int timesPlayerPressedButton;
     [SerializeField] private int howManyTimesPlayerCanPressButton;
 
-    public bool isNoMoreMoneySpend = false;
-    private bool isAlreadySpended = false;
+    [Header("Bools")]
+    [SerializeField] private bool isAvaliationUpgradeButton;
+    private bool isAlreadyAvaliationsSpended = false;
+    private bool isAlreadyCommentsSpended = false;
     private void Start()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveSpendBtn);
@@ -43,14 +48,23 @@ public class SpendMoneyButton : MonoBehaviour
             timesPlayerPressedButton += 1;
             if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton)
             {
-                gameObject.SetActive(false);
-                isAlreadySpended = true;
+                if (isAvaliationUpgradeButton)
+                {
+                    isAlreadyAvaliationsSpended = true;
+                    SaveSpendBtn();
+                }
+                else
+                {
+                    isAlreadyCommentsSpended = true;
+                    SaveSpendBtn();
+                }
+                gameObject.SetActive(false);              
             }
         }
     }
     public void SaveSpendBtn()
     {
-        AlreadySpended alreadySpended = new AlreadySpended(isAlreadySpended);
+        AlreadySpended alreadySpended = new AlreadySpended(isAlreadyAvaliationsSpended, isAlreadyCommentsSpended);
         string json = JsonUtility.ToJson(alreadySpended);
         string path = Application.persistentDataPath + "/spendBtns.json";
         File.WriteAllText(path, json);
@@ -61,8 +75,13 @@ public class SpendMoneyButton : MonoBehaviour
             return;
         string json = File.ReadAllText(Application.persistentDataPath + "/spendBtns.json");
         AlreadySpended alreadySpended = JsonUtility.FromJson<AlreadySpended>(json);
-        isAlreadySpended = alreadySpended.IsAlreadySpendedMethod;
-        if (isAlreadySpended)
+        isAlreadyAvaliationsSpended = alreadySpended.isAlreadyAvaliationsSpended;
+        isAlreadyCommentsSpended = alreadySpended.isAlreadyCommentsSpended;
+        if (isAlreadyAvaliationsSpended && isAvaliationUpgradeButton)
+        {
+            gameObject.SetActive(false);
+        }
+        if (!isAvaliationUpgradeButton && isAlreadyCommentsSpended) 
         {
             gameObject.SetActive(false);
         }

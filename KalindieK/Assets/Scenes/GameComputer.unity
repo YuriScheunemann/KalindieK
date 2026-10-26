@@ -896,7 +896,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 0}
   clickSound: {fileID: 0}
-  viewSystemActive: 0
 --- !u!1 &105344020
 GameObject:
   m_ObjectHideFlags: 0
@@ -1184,7 +1183,7 @@ MonoBehaviour:
   upgradeManager: {fileID: 587271068}
   timesPlayerPressedButton: 0
   howManyTimesPlayerCanPressButton: 1
-  isNoMoreMoneySpend: 0
+  isAvaliationUpgradeButton: 1
 --- !u!114 &129406668 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8208107458803895681, guid: 588d2d252d6460940b8c5fc3c732d44d, type: 3}
@@ -1531,7 +1530,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 0}
   clickSound: {fileID: 0}
-  viewSystemActive: 0
 --- !u!1 &171943290
 GameObject:
   m_ObjectHideFlags: 0
@@ -6040,7 +6038,6 @@ MonoBehaviour:
   closePanel: {fileID: 1088543174}
   listener: {fileID: 0}
   clickSound: {fileID: 0}
-  viewSystemActive: 0
 --- !u!1 &350041199
 GameObject:
   m_ObjectHideFlags: 0
@@ -6941,7 +6938,6 @@ MonoBehaviour:
   closePanel: {fileID: 692765366}
   listener: {fileID: 808547407}
   clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
-  viewSystemActive: 0
 --- !u!114 &422605821
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11050,7 +11046,6 @@ MonoBehaviour:
   closePanel: {fileID: 1770090511}
   listener: {fileID: 0}
   clickSound: {fileID: 0}
-  viewSystemActive: 0
 --- !u!114 &780857743
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13234,7 +13229,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 808547407}
   clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
-  viewSystemActive: 1
 --- !u!1 &1011906276
 GameObject:
   m_ObjectHideFlags: 0
@@ -15272,7 +15266,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 0}
   clickSound: {fileID: 0}
-  viewSystemActive: 0
 --- !u!1 &1192988103
 GameObject:
   m_ObjectHideFlags: 0
@@ -17392,7 +17385,6 @@ MonoBehaviour:
   closePanel: {fileID: 165382716}
   listener: {fileID: 0}
   clickSound: {fileID: 0}
-  viewSystemActive: 0
 --- !u!1 &1456645702
 GameObject:
   m_ObjectHideFlags: 0
@@ -17489,7 +17481,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 808547407}
   clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
-  viewSystemActive: 0
 --- !u!1 &1475689152
 GameObject:
   m_ObjectHideFlags: 0
@@ -18235,7 +18226,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 0}
   clickSound: {fileID: 0}
-  viewSystemActive: 0
 --- !u!1 &1570128568
 GameObject:
   m_ObjectHideFlags: 0
@@ -24425,7 +24415,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 808547407}
   clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
-  viewSystemActive: 0
 --- !u!114 &6624910802834750587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -24592,6 +24581,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PostAddictionInScroller
   PostBtn: {fileID: 2560552905097375886, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+  viewSystemActive: 0
 --- !u!1001 &8939888566585039540
 PrefabInstance:
   m_ObjectHideFlags: 0
