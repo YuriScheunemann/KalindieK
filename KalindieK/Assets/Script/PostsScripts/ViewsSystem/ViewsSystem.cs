@@ -79,15 +79,15 @@ public class ViewsSystem : MonoBehaviour
         viewsText = viewsList[viewsList.Count - 1];
         isActived = true;
         viewsActivedList.Add(isActived);
-        if (activeConfig.newGameViews && GameController.Instance.UpgradeManager.AvaliationsOn)
+        if (activeConfig.newGameViews)
         {
             viewsCap += novoCap + initialViewsCap;
             firstAfterLoad = false;
             activeConfig.newGameViews = false;
         }
-        if (firstAfterLoad && GameController.Instance.UpgradeManager.AvaliationsOn)
+        if (firstAfterLoad && !activeConfig.newGameViews)
             viewsCap += novoCap + initialViewsCap + viewsCapIndex[viewsCapIndex.Count];
-        else if (!firstAfterLoad && GameController.Instance.UpgradeManager.AvaliationsOn)
+        else if (!firstAfterLoad)
         {
             firstAfterLoad = false;
             viewsCap += novoCap;
