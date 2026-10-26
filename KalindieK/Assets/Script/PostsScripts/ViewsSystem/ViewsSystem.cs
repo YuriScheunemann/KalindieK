@@ -92,7 +92,7 @@ public class ViewsSystem : MonoBehaviour
             firstAfterLoad = false;
             viewsCap += novoCap;
         }
-
+        activeConfig.newGameViews = false;
         viewsCapIndex.Add(viewsCap);
         views = 0;
         UpdateUi();

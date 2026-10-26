@@ -66,8 +66,7 @@ public class PostButton : MonoBehaviour
     }
 
     public void OnButtonDown()
-    {
-        activeConfig.newGameViews = false;
+    {       
         listener.PlayOneShot(clickSound);
         moneyWinPerButton = 12.5f;
         viewsIdentificator.Posted();
