@@ -1,5 +1,3 @@
-using NUnit.Framework;
-using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 using UnityEngine.Events;
@@ -31,11 +29,7 @@ public class UpgradeManager : MonoBehaviour
 
     [Header("Upgrade AbaPatrocínios")]
     [SerializeField] private UnityEvent onUpgradeAbaPatrocinios;
-    [SerializeField] private float upgradeCostAbaPatrocinios;
-
-    [Header("Upgrade Blur")]
-    internal int upgradeLevelBlur = 0;
-    [SerializeField] private float upgradeCostBlur;
+    [SerializeField] private float upgradeCostAbaPatrocinios;   
 
     [Header("Booleanas")]
     public bool AbaComentsOn;
@@ -58,7 +52,15 @@ public class UpgradeManager : MonoBehaviour
     void Start()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
-        GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);       
+        if (Configuration.newGameUpgrades)
+        {
+            AbaComentsOn = false;
+            AvaliationsOn = false;
+        }
+        else
+        {
+            GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
+        }
     }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
@@ -89,16 +91,6 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend(upgradeCostAbaPatrocinios);          
         }
-    }
-
-    public void UpgradeBlur(SpendMoneyButton spendBtn)
-    {
-        listener.PlayOneShot(clickSound);
-        if (Configuration.moneyAtualizated < upgradeCostBlur)
-            return;
-        Configuration.moneyAtualizated -= upgradeCostBlur;
-        upgradeLevelBlur++;
-        print($"Upgrade de Blur aumentado para o nível {upgradeLevelBlur}");
     }
 
     private void SaveGameUpgrades()
