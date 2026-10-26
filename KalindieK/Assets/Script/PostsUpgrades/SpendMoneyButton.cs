@@ -30,6 +30,11 @@ public class SpendMoneyButton : MonoBehaviour
     private bool isAlreadyCommentsSpended = false;
     private void Start()
     {
+        if (Configuration.newGameUpgrades)
+        {
+            isAlreadyAvaliationsSpended = false;
+            isAlreadyCommentsSpended = false;
+        }
         GameController.Instance.OnSaveGame.AddListener(SaveSpendBtn);
         LoadSpendBtn();
     }
