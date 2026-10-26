@@ -11,26 +11,22 @@ public class Money
     public float _moneyAtualizated;
     public float _moneyInBank;
     public float _moneyWinPerButtonMax;
-    public bool _newGame = true;
-    public TMP_Text moneyValuetxt;
-    public TMP_Text moneyShoptxt;
+    public bool _newGame = true;  
     public int postCount;
-    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, TMP_Text moneyValuetxt, TMP_Text moneyShoptxt, int postCount)
+    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, int postCount)
     {
         _moneyAtualizated = moneyAtualizated;
         _moneyInBank = moneyInBank;
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
         _newGame = newGame;
-        this.moneyValuetxt = moneyValuetxt;
-        this.moneyShoptxt = moneyShoptxt;
+       
         this.postCount = postCount;
     }
     public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyInBank { get => _moneyInBank; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
     public bool NewGame { get => _newGame; }
-    public TMP_Text MoneyValueTxt { get => moneyValuetxt; }
-    public TMP_Text MoneyShopTxt { get => moneyShoptxt; }
+  
    
 }
 
@@ -151,7 +147,7 @@ public class GameController : MonoBehaviour
     {
         if (activeConfig == null)
             return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.newGame = false, moneyValuetxt, moneyShoptxt, postCount);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.newGame = false, postCount);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
@@ -165,9 +161,7 @@ public class GameController : MonoBehaviour
         activeConfig.moneyAtualizated = money.MoneyAtualizated;
         activeConfig.moneyInBank = money.MoneyInBank;
         _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
-        activeConfig.newGame = money.NewGame;
-        moneyValuetxt = money.MoneyValueTxt;
-        moneyShoptxt = money.MoneyShopTxt;
+        activeConfig.newGame = money.NewGame;       
         postCount = money.postCount;
         postAddictionInScroller.LoadPostsInScroller();
         UpdateUI();       
