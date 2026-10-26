@@ -1,3 +1,4 @@
+using System.Collections;
 using System.IO;
 using UnityEngine;
 
@@ -33,10 +34,14 @@ public class SpendMoneyButton : MonoBehaviour
         if (Configuration.newGameUpgrades)
         {
             isAlreadyAvaliationsSpended = false;
-            isAlreadyCommentsSpended = false;
-        }
-        GameController.Instance.OnSaveGame.AddListener(SaveSpendBtn);
-        LoadSpendBtn();
+            isAlreadyCommentsSpended = false;          
+        }       
+        if(!Configuration.newGameUpgrades)
+            LoadSpendBtn();
+
+        GameController.Instance.OnSaveGame.AddListener(SaveSpendBtn);       
+        if(isAvaliationUpgradeButton)
+        Configuration.newGameUpgrades = false;
     }
     public bool CanSpend(float moneySpendPerButton)
     {
