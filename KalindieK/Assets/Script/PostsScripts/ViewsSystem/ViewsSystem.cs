@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using TMPro;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
 
 [System.Serializable]
@@ -62,7 +63,7 @@ public class ViewsSystem : MonoBehaviour
     {
         if (activeConfig.newGameViews)
         {
-            //Perguntar se tem algum comando de resetar x arquivo json.
+            File.Delete(Application.persistentDataPath + "/post.json");
         }
     }
     public IEnumerator activeViews()
@@ -75,21 +76,25 @@ public class ViewsSystem : MonoBehaviour
     public IEnumerator ResetAndStartViews(float novoCap)
     {
         yield return new WaitForSeconds(0.001f);
+        bool newGameViews = activeConfig.newGameViews;
+        bool firstAfterLoadIE = firstAfterLoad;
 
         viewsText = viewsList[viewsList.Count - 1];
         isActived = true;
         viewsActivedList.Add(isActived);
-        if (activeConfig.newGameViews)
+        if (newGameViews)
         {
             viewsCap += novoCap + initialViewsCap;
-            firstAfterLoad = false;
-            activeConfig.newGameViews = false;
+            firstAfterLoadIE = false;
+            newGameViews = false;
+            activeConfig.newGameViews = newGameViews;
         }
         if (firstAfterLoad && !activeConfig.newGameViews)
             viewsCap += novoCap + initialViewsCap + viewsCapIndex[viewsCapIndex.Count];
-        else if (!firstAfterLoad)
+        else if (!firstAfterLoadIE)
         {
-            firstAfterLoad = false;
+            firstAfterLoadIE = false;
+            firstAfterLoad = firstAfterLoadIE;
             viewsCap += novoCap;
         }
         activeConfig.newGameViews = false;
