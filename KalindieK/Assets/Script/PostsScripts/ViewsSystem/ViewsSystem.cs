@@ -89,7 +89,7 @@ public class ViewsSystem : MonoBehaviour
             newGameViews = false;
             activeConfig.newGameViews = newGameViews;
         }
-        if (firstAfterLoad && !activeConfig.newGameViews)
+        if (firstAfterLoadIE && !newGameViews)
             viewsCap += novoCap + initialViewsCap + viewsCapIndex[viewsCapIndex.Count];
         else if (!firstAfterLoadIE)
         {
