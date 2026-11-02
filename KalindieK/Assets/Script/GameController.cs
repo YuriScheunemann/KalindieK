@@ -25,9 +25,7 @@ public class Money
     public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyInBank { get => _moneyInBank; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
-    public bool NewGame { get => _newGame; }
-  
-   
+    public bool NewGame { get => _newGame; }  
 }
 
 public class GameController : MonoBehaviour
@@ -90,6 +88,11 @@ public class GameController : MonoBehaviour
         UpdateUI();
         OnSaveGame.AddListener(SaveMoney);
         OnLoadGame.AddListener(LoadMoney);
+        if (activeConfig.newGame)
+        {
+            File.Delete(Application.persistentDataPath + "/money.json");
+            activeConfig.newGame = false;
+        }
     }
     public void StartUpdating(float moneyWinPerButton)
     {
@@ -147,7 +150,7 @@ public class GameController : MonoBehaviour
     {
         if (activeConfig == null)
             return;
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.newGame = false, postCount);
+        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.newGame, postCount);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
