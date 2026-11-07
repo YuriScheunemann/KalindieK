@@ -8,17 +8,22 @@ public class AvaliationValues
 {
     public List<float> likeCapIndex = new List<float>();
     public List<float> dislikeCapIndex = new List<float>();
-    public AvaliationValues(List<float> likeCapIndex, List<float> dislikeCapIndex)
+    public bool avaliationSave;
+    public bool firstAfterNewGame;
+    public AvaliationValues(List<float> likeCapIndex, List<float> dislikeCapIndex, bool avaliationSave, bool firstAfterNewGame)
     {
         this.likeCapIndex = likeCapIndex;
         this.dislikeCapIndex = dislikeCapIndex;
+        this.avaliationSave = avaliationSave;
+        this.firstAfterNewGame = firstAfterNewGame;
     }
     public List<float> LikeCapIndex { get => likeCapIndex; }
     public List<float> DislikeCapIndex { get => dislikeCapIndex; }
+    public bool AvaliationSave { get => avaliationSave; }
+    public bool FirstAfterNewGame { get => firstAfterNewGame;}
 }
 public class LikeAndDislike : MonoBehaviour
 {
-    private UpgradeManager upgradeManager;
     [Header("Like")]
     private TextMeshProUGUI likesTxt;
     public float likes;
@@ -35,25 +40,52 @@ public class LikeAndDislike : MonoBehaviour
     [Header("DislikeIndex")]
     public List<TextMeshProUGUI> dislikesIndexList = new List<TextMeshProUGUI>();
     public List<float> dislikeCapIndex = new List<float>();
-
+    [Header("OtherScripts")]
+    private UpgradeManager upgradeManager;
     [SerializeField] private PostButton postButton;
+    [SerializeField] private PostsMoneyScriptableObjects _config;
 
+    private bool _isFirstLoaded = true;
+    private bool _firstAfterNewGame = true;
     private void Start()
     {
+        GameController.Instance.OnSaveGame.AddListener(SaveGameAvaliations);
         upgradeManager = GetComponent<UpgradeManager>();
+        if (_config.newGameAvaliation)
+        {
+            File.Delete(Application.persistentDataPath + "/avaliation.json");
+            _config.newGameAvaliation = false;
+        }
+
     }
     public IEnumerator avaliationValuesAtualization()
     {
-        yield return new WaitForSeconds(0.1f);
-        GameController.Instance.OnSaveGame.AddListener(SaveGameAvaliations);
+        yield return new WaitForSeconds(0.1f);       
         LoadGameAvaliations();
     }
     public void ResetAndStartAvaliation(float newLikeCap, float newDislikeCap)
     {
-        dislikesCap += newDislikeCap;
-        dislikes = 0;
-        likesCap += newLikeCap;
-        likes = 0;
+        if(_firstAfterNewGame)
+        {
+            dislikesCap += newDislikeCap;
+            dislikes = 0;
+            likesCap += newLikeCap;
+            likes = 0;
+        }
+        else if (_isFirstLoaded && !_firstAfterNewGame)
+        {
+            dislikesCap += newDislikeCap + dislikeCapIndex[dislikeCapIndex.Count];
+            dislikes = 0;
+            likesCap += newLikeCap + likeCapIndex[likeCapIndex.Count];
+            likes = 0;
+        }
+        else if (!_isFirstLoaded && !_firstAfterNewGame)
+        {
+            dislikesCap += newDislikeCap;
+            dislikes = 0;
+            likesCap += newLikeCap;
+            likes = 0;
+        }
         dislikeCapIndex.Add(dislikesCap);
         likeCapIndex.Add(likesCap);
         if (upgradeManager.AvaliationsOn == true)
@@ -65,11 +97,8 @@ public class LikeAndDislike : MonoBehaviour
             StartCoroutine(LikePerSecond());
             StartCoroutine(DislikePerSecond());
         }
-        else
-        {
-            dislikeCapIndex.Add(dislikesCap);
-            likeCapIndex.Add(likesCap);
-        }
+        _isFirstLoaded = false;
+        _firstAfterNewGame = false;
     }
 
     IEnumerator LikePerSecond()
@@ -125,18 +154,20 @@ public class LikeAndDislike : MonoBehaviour
     }
     void SaveGameAvaliations()
     {
-        AvaliationValues avaliationValues = new AvaliationValues(likeCapIndex, dislikeCapIndex);
+        AvaliationValues avaliationValues = new AvaliationValues(likeCapIndex, dislikeCapIndex, _config.newGameAvaliation, _firstAfterNewGame);
         string json = JsonUtility.ToJson(avaliationValues);
-        string path = Application.persistentDataPath + "/upgrades.json";
+        string path = Application.persistentDataPath + "/avaliation.json";
         File.WriteAllText(path, json);
     }
 
     void LoadGameAvaliations()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/avaliation.json");
         AvaliationValues avaliationValues = JsonUtility.FromJson<AvaliationValues>(json);
         likeCapIndex = avaliationValues.LikeCapIndex;
         dislikeCapIndex = avaliationValues.DislikeCapIndex;
+        _config.newGameAvaliation = avaliationValues.avaliationSave;
+        _firstAfterNewGame = avaliationValues.firstAfterNewGame;
         for (int i = 0; i < likeCapIndex.Count; i++)
         {
             TextMeshProUGUI likeText = likesIndexList[i];

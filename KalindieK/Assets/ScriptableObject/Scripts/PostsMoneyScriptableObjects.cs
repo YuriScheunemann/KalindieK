@@ -13,7 +13,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newGameViews = true;
     public bool newGameUpgrades = true;
     public bool newGameImages = true;
-
+    public bool newGameAvaliation = true;
     private void OnEnable()
     {      
         if (newGame == true)

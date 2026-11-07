@@ -33,12 +33,12 @@ public class AvaliationOldUisAtualizator : MonoBehaviour
     {
         AtualizateOldUis atualizatedOldUis = new AtualizateOldUis(atualizateOldUis);
         string json = JsonUtility.ToJson(atualizatedOldUis);
-        string path = Application.persistentDataPath + "/upgrades.json";
+        string path = Application.persistentDataPath + "/avaliation.json";
         File.WriteAllText(path, json);
     }
     void LoadAtualizationOldUis()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/avaliation.json");
         AtualizateOldUis atualizatedOldUis = JsonUtility.FromJson<AtualizateOldUis>(json);
         atualizateOldUis = atualizatedOldUis.AtualizatedOldUis;
     }

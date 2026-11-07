@@ -15,8 +15,7 @@ public class ViewsIdentificator : MonoBehaviour
         gameObject.SetActive(_isAddedToList);
     }
     public void Posted()
-    {
-       
+    {       
         if (_system.isAddedToList.Count >= 0)
         {
             _system.viewsList.Add(_likeText);

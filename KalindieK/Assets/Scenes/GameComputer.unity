@@ -8311,6 +8311,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 808547407}
     - target: {fileID: 6679787172382137610, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
+      propertyPath: _config
+      value: 
+      objectReference: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+    - target: {fileID: 6679787172382137610, guid: a5621f9914790b642aa69e50d35087f4, type: 3}
       propertyPath: postButton
       value: 
       objectReference: {fileID: 215305146783560642}
