@@ -18,6 +18,7 @@ public class PostAddictionInScroller : MonoBehaviour
         ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         UpgradeManager upgradeManager = GameController.Instance.GetComponent<UpgradeManager>();
         LikeAndDislike likeAndDislikeSystem = GameController.Instance.GetComponent<LikeAndDislike>();
+        LoadPostsInScroller();
         if (viewSystemActive)
         {
             StartCoroutine(viewsSystem.activeViews());
@@ -34,14 +35,15 @@ public class PostAddictionInScroller : MonoBehaviour
             return;
         }
         newPost = Instantiate(PostBtn);
-        newPost.transform.SetParent(transform, false);      
+        newPost.transform.SetParent(transform, false);
         //randomImage = (RandomImage)newPost.GetComponentInChildren(typeof(RandomImage));
         //imageIndex++;
         //randomImage.Index(imageIndex);
-        GameController.Instance.postCount++;
+        print(GameController.Instance.postCount + "     111111111111111111");
+        GameController.Instance.NumberOfPosts(1);
     }
 
-    public void LoadPostsInScroller()
+    private void LoadPostsInScroller()
     {
         for(int i = 0; i < GameController.Instance.postCount; i++)
         {

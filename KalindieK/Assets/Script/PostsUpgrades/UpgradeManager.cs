@@ -5,23 +5,26 @@ using UnityEngine.Events;
 [System.Serializable]
 public class Bought
 {
-    public bool _abaComentsOn;
-    public bool _avaliationsOn;
-    public Bought(bool AbaComentsOn, bool AvaliationsOn)
+    public bool abaComentsOn;
+    public bool avaliationsOn;
+    public bool newGameUpgrades;
+    public Bought(bool AbaComentsOn, bool AvaliationsOn, bool newGameUpgrades)
     {
-        _abaComentsOn = AbaComentsOn;
-        _avaliationsOn = AvaliationsOn;
+        abaComentsOn = AbaComentsOn;
+        avaliationsOn = AvaliationsOn;
+        this.newGameUpgrades = newGameUpgrades;
     }
-    public bool AbaComentsOn { get => _abaComentsOn; }
-    public bool AvaliationsOn { get => _avaliationsOn; }
+    public bool AbaComentsOn { get => abaComentsOn; }
+    public bool AvaliationsOn { get => avaliationsOn; }
+    public bool NewGameUpgrades { get => newGameUpgrades; }
 }
 public class UpgradeManager : MonoBehaviour
 {
-    [SerializeField] private PostsMoneyScriptableObjects Configuration;   
-    public static UpgradeManager Instance;  
+    [SerializeField] private PostsMoneyScriptableObjects Configuration;
+    public static UpgradeManager Instance;
     [SerializeField] private GameObject postsPrefab;
-   
-    [Header("Upgrade AbaComentários")]   
+
+    [Header("Upgrade AbaComentários")]
     public float upgradeCostAbaComentarios;
 
     [Header("Upgrade Avaliation")]
@@ -29,7 +32,7 @@ public class UpgradeManager : MonoBehaviour
 
     [Header("Upgrade AbaPatrocínios")]
     [SerializeField] private UnityEvent onUpgradeAbaPatrocinios;
-    [SerializeField] private float upgradeCostAbaPatrocinios;   
+    [SerializeField] private float upgradeCostAbaPatrocinios;
 
     [Header("Booleanas")]
     public bool AbaComentsOn;
@@ -44,10 +47,12 @@ public class UpgradeManager : MonoBehaviour
     public UnityEvent OnSaveGame;
     public UnityEvent OnLoadGame;
 
-
+    [Header("SpendMoneyBtns")]
+    public bool isAlreadyCommentsSpended = false;
+    public bool isAlreadyAvaliationsSpended = false;
     void Awake()
     {
-        Instance = this;      
+        Instance = this;
     }
     void Start()
     {
@@ -59,8 +64,9 @@ public class UpgradeManager : MonoBehaviour
         }
         else
         {
-            GameController.Instance.OnLoadGame.AddListener(LoadGameUpgrades);
+           LoadGameUpgrades();
         }
+        Configuration.newGameUpgrades = false;
     }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {
@@ -79,7 +85,7 @@ public class UpgradeManager : MonoBehaviour
         listener.PlayOneShot(clickSound);
         if (spendBtn.CanSpend(upgradeCostAvaliation))
         {
-            spendBtn.ConfirmSpend(upgradeCostAvaliation);            
+            spendBtn.ConfirmSpend(upgradeCostAvaliation);
             AvaliationsOn = true;
             SaveGameUpgrades();
             print("Upgrade de Avaliação comprado com sucesso!");
@@ -91,13 +97,13 @@ public class UpgradeManager : MonoBehaviour
         listener.PlayOneShot(clickSound);
         if (spendBtn.CanSpend(upgradeCostAbaPatrocinios))
         {
-            spendBtn.ConfirmSpend(upgradeCostAbaPatrocinios);          
+            spendBtn.ConfirmSpend(upgradeCostAbaPatrocinios);
         }
     }
 
     private void SaveGameUpgrades()
     {
-        Bought bought = new Bought(AbaComentsOn, AvaliationsOn);
+        Bought bought = new Bought(AbaComentsOn, AvaliationsOn, Configuration.newGameUpgrades);
         string json = JsonUtility.ToJson(bought);
         string path = Application.persistentDataPath + "/upgrades.json";
         File.WriteAllText(path, json);
@@ -108,7 +114,8 @@ public class UpgradeManager : MonoBehaviour
         string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
         Bought bought = JsonUtility.FromJson<Bought>(json);
         AbaComentsOn = bought.AbaComentsOn;
-        AvaliationsOn = bought.AvaliationsOn;       
+        AvaliationsOn = bought.AvaliationsOn;
+        Configuration.newGameUpgrades = bought.NewGameUpgrades;
         print("Loaded upgrades: AbaComentsOn = " + AbaComentsOn + ", AvaliationsOn = " + AvaliationsOn);
-    }  
+    }
 }

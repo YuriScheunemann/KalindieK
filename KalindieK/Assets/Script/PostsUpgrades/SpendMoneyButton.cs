@@ -2,21 +2,18 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 
-public class AlreadySpended
+/*public class AlreadySpended
 {
     public bool isAlreadyAvaliationsSpended;
     public bool isAlreadyCommentsSpended;
-    public bool newGameUpgrades;
-    public AlreadySpended(bool isAlreadyAvaliationsSpended, bool isAlreadyCommentsSpended, bool newGameUpgrades)
+    public AlreadySpended(bool isAlreadyAvaliationsSpended, bool isAlreadyCommentsSpended)
     {
         this.isAlreadyAvaliationsSpended = isAlreadyAvaliationsSpended;
-        this.isAlreadyCommentsSpended = isAlreadyCommentsSpended;
-        this.newGameUpgrades = newGameUpgrades;
+        this.isAlreadyCommentsSpended = isAlreadyCommentsSpended;       
     }
     public bool IsAlreadyAvaliationsSpended { get => isAlreadyAvaliationsSpended; }
-    public bool IsAlreadyCommentsSpended { get => isAlreadyCommentsSpended; }
-    public bool NewGameUpgrades { get => newGameUpgrades; }
-}
+    public bool IsAlreadyCommentsSpended { get => isAlreadyCommentsSpended; }    
+}*/
 public class SpendMoneyButton : MonoBehaviour
 {
     [Header("Instances")]
@@ -29,12 +26,12 @@ public class SpendMoneyButton : MonoBehaviour
 
     [Header("Bools")]
     [SerializeField] private bool isAvaliationUpgradeButton;
-    private bool isAlreadyAvaliationsSpended = false;
-    private bool isAlreadyCommentsSpended = false;
+    private bool _isAlreadyAvaliationsSpended = false;
+    private bool _isAlreadyCommentsSpended = false;
     private void Start()
     {
         LoadSpendBtn();
-        GameController.Instance.OnSaveGame.AddListener(SaveSpendBtn);
+       // GameController.Instance.OnSaveGame.AddListener(SaveSpendBtn);
         if (isAvaliationUpgradeButton)
             Configuration.newGameUpgrades = false;
     }
@@ -53,49 +50,48 @@ public class SpendMoneyButton : MonoBehaviour
             timesPlayerPressedButton += 1;
             if (timesPlayerPressedButton >= howManyTimesPlayerCanPressButton)
             {
-                if (isAvaliationUpgradeButton)
+                /*if (isAvaliationUpgradeButton)
                 {
-                    isAlreadyAvaliationsSpended = true;
+                    _isAlreadyAvaliationsSpended = true;
                     SaveSpendBtn();
                 }
                 else
                 {
-                    isAlreadyCommentsSpended = true;
+                    _isAlreadyCommentsSpended = true;
                     SaveSpendBtn();
-                }
+                }*/
                 gameObject.SetActive(false);
             }
         }
     }
-    public void SaveSpendBtn()
+  /*  public void SaveSpendBtn()
     {
-        AlreadySpended alreadySpended = new AlreadySpended(isAlreadyAvaliationsSpended, isAlreadyCommentsSpended, Configuration.newGameUpgrades);
+        AlreadySpended alreadySpended = new AlreadySpended(_isAlreadyAvaliationsSpended, _isAlreadyCommentsSpended);
         string json = JsonUtility.ToJson(alreadySpended);
         string path = Application.persistentDataPath + "/spendBtns.json";
         File.WriteAllText(path, json);
-    }
+    }*/
     private void LoadSpendBtn()
     {
-        if (!File.Exists(Application.persistentDataPath + "/spendBtns.json"))
+       /* if (!File.Exists(Application.persistentDataPath + "/spendBtns.json"))
             return;
         string json = File.ReadAllText(Application.persistentDataPath + "/spendBtns.json");
-        AlreadySpended alreadySpended = JsonUtility.FromJson<AlreadySpended>(json);
-        Configuration.newGameUpgrades = alreadySpended.newGameUpgrades;
-        if (Configuration.newGameUpgrades)
-        {
-            isAlreadyAvaliationsSpended = false;
-            isAlreadyCommentsSpended = false;
-        }
+        AlreadySpended alreadySpended = JsonUtility.FromJson<AlreadySpended>(json);  */     
+        if (upgradeManager.AbaComentsOn)
+            _isAlreadyCommentsSpended = true;  
         else
-        {
-            isAlreadyAvaliationsSpended = alreadySpended.isAlreadyAvaliationsSpended;
-            isAlreadyCommentsSpended = alreadySpended.isAlreadyCommentsSpended;
-        }
-        if (isAlreadyAvaliationsSpended && isAvaliationUpgradeButton)
+            _isAlreadyCommentsSpended = false;
+
+        if (upgradeManager.AvaliationsOn)
+            _isAlreadyAvaliationsSpended = true;
+        else
+            _isAlreadyAvaliationsSpended = false;
+       
+        if (_isAlreadyAvaliationsSpended && isAvaliationUpgradeButton)
         {
             gameObject.SetActive(false);
         }
-        if (!isAvaliationUpgradeButton && isAlreadyCommentsSpended)
+        if (!isAvaliationUpgradeButton && _isAlreadyCommentsSpended)
         {
             gameObject.SetActive(false);
         }
