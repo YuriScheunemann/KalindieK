@@ -88,6 +88,7 @@ public class GameController : MonoBehaviour
         UpdateUI();
         OnSaveGame.AddListener(SaveMoney);
         OnLoadGame.AddListener(LoadMoney);
+        LoadMoney();
         if (activeConfig.newGame)
         {
             File.Delete(Application.persistentDataPath + "/money.json");
