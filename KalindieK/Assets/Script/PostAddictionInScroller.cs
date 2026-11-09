@@ -38,8 +38,7 @@ public class PostAddictionInScroller : MonoBehaviour
         newPost.transform.SetParent(transform, false);
         //randomImage = (RandomImage)newPost.GetComponentInChildren(typeof(RandomImage));
         //imageIndex++;
-        //randomImage.Index(imageIndex);
-        print(GameController.Instance.postCount + "     111111111111111111");
+        //randomImage.Index(imageIndex);       
         GameController.Instance.NumberOfPosts(1);
     }
 

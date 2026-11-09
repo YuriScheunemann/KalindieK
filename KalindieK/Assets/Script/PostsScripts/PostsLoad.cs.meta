@@ -1,2 +1,13 @@
 fileFormatVersion: 2
 guid: 36a1569102c241047bdc163a6ac9a8a7
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - postIndexList: {instanceID: 0}
+  - _congfig: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -25763,6 +25763,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PostsLoad
   postIndexList: {fileID: 8950075604578928879}
+  _congfig: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
 --- !u!114 &8950075604578928879
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -25775,6 +25776,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 88b6c343c7f137e43acb15e00ae5c4da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PostIndexList
+  typeOfPost: 0
   imageList: []
   imageIndexsList: 
   imageScript: []

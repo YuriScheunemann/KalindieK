@@ -3,12 +3,9 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class RandomImage : MonoBehaviour
-{
-    [SerializeField] private TypeOfPost typeOfPost;
-
+{  
     [Header("Sprites")]
     [SerializeField] private Image postImage;
-
     [Header("ArraysSprite")]
     [SerializeField] private Sprite[] _spriteImage;
     [SerializeField] private Sprite[] _spriteVideo;
@@ -16,14 +13,15 @@ public class RandomImage : MonoBehaviour
 
     internal int ImageIndex;
     public bool isImageLoaded = false;
-   
-    IEnumerator Start()
+
+    private void Start()
     {
         PostIndexList.Instance.imageScript.Add(this);
         PostIndexList.Instance.imageList.Add(postImage);
+        PostIndexList.Instance.NewImage();
         print(isImageLoaded);
-        yield return new WaitForSeconds(0.1f);
-        if (isImageLoaded == false)
+        // yield return new WaitForSeconds(0.1f);
+      /*  if (isImageLoaded == false)
         {
             print("saas");
             if (typeOfPost == TypeOfPost.Image)
@@ -52,6 +50,6 @@ public class RandomImage : MonoBehaviour
                 // _imageIndexsList.Add(ImageIndex);
                 isImageLoaded = true;
             }
-        }
+        }*/
     }   
 }
