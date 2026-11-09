@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 public class RandomImage : MonoBehaviour
-{  
+{
     [Header("Sprites")]
     [SerializeField] private Image postImage;
     [Header("ArraysSprite")]
@@ -14,42 +14,48 @@ public class RandomImage : MonoBehaviour
     internal int ImageIndex;
     public bool isImageLoaded = false;
 
-    private void Start()
+    private IEnumerator Start()
     {
-        PostIndexList.Instance.imageScript.Add(this);
-        PostIndexList.Instance.imageList.Add(postImage);
-        PostIndexList.Instance.NewImage();
-        print(isImageLoaded);
-        // yield return new WaitForSeconds(0.1f);
-      /*  if (isImageLoaded == false)
+        yield return new WaitForSeconds(0.1f);
+        print("RandomImage Start: " + isImageLoaded);
+        if (!isImageLoaded)
         {
-            print("saas");
-            if (typeOfPost == TypeOfPost.Image)
-            {
-                ImageIndex = Random.Range(0, _spriteImage.Length);
-                postImage.sprite = _spriteImage[ImageIndex];                
-                PostIndexList.Instance.imageIndexsList.Add(ImageIndex);               
-                //_imageIndexsList.Add(ImageIndex);
-                isImageLoaded = true;
-            }
-            if (typeOfPost == TypeOfPost.Video)
-            {
-                ImageIndex = Random.Range(0, _spriteVideo.Length);
-                postImage.sprite = _spriteVideo[ImageIndex];
-                //PostIndexList.Instance.imageList.Add(postImage);
-                PostIndexList.Instance.imageIndexsList.Add(ImageIndex);                
-                //_imageIndexsList.Add(ImageIndex);
-                isImageLoaded = true;
-            }
-            if (typeOfPost == TypeOfPost.Music)
-            {
-                ImageIndex = Random.Range(0, _spriteMusic.Length);
-                postImage.sprite = _spriteMusic[ImageIndex];
-                //PostIndexList.Instance.imageList.Add(postImage);
-                PostIndexList.Instance.imageIndexsList.Add(ImageIndex);             
-                // _imageIndexsList.Add(ImageIndex);
-                isImageLoaded = true;
-            }
-        }*/
-    }   
+            PostIndexList.Instance.imageScript.Add(this);
+            PostIndexList.Instance.imageList.Add(postImage);
+            PostIndexList.Instance.NewImage();
+            isImageLoaded = true;
+            PostIndexList.Instance.alreadyLoadedImage.Add(isImageLoaded);
+        }
+        // yield return new WaitForSeconds(0.1f);
+        /*  if (isImageLoaded == false)
+          {
+              print("saas");
+              if (typeOfPost == TypeOfPost.Image)
+              {
+                  ImageIndex = Random.Range(0, _spriteImage.Length);
+                  postImage.sprite = _spriteImage[ImageIndex];                
+                  PostIndexList.Instance.imageIndexsList.Add(ImageIndex);               
+                  //_imageIndexsList.Add(ImageIndex);
+                  isImageLoaded = true;
+              }
+              if (typeOfPost == TypeOfPost.Video)
+              {
+                  ImageIndex = Random.Range(0, _spriteVideo.Length);
+                  postImage.sprite = _spriteVideo[ImageIndex];
+                  //PostIndexList.Instance.imageList.Add(postImage);
+                  PostIndexList.Instance.imageIndexsList.Add(ImageIndex);                
+                  //_imageIndexsList.Add(ImageIndex);
+                  isImageLoaded = true;
+              }
+              if (typeOfPost == TypeOfPost.Music)
+              {
+                  ImageIndex = Random.Range(0, _spriteMusic.Length);
+                  postImage.sprite = _spriteMusic[ImageIndex];
+                  //PostIndexList.Instance.imageList.Add(postImage);
+                  PostIndexList.Instance.imageIndexsList.Add(ImageIndex);             
+                  // _imageIndexsList.Add(ImageIndex);
+                  isImageLoaded = true;
+              }
+          }*/
+    }
 }

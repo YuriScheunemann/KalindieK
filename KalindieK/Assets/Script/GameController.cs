@@ -168,8 +168,7 @@ public class GameController : MonoBehaviour
         activeConfig.moneyInBank = money.MoneyInBank;
         _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
         activeConfig.newGame = money.NewGame;       
-        postCount = money.postCount;
-        print(postCount + " POSSSSSSSSSSSSSSSSSSSSSSSSSTTTTTTTTTTTTTT");
+        postCount = money.postCount;      
         UpdateUI();       
     }
     public string GetDay()

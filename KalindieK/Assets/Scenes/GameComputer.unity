@@ -20688,6 +20688,7 @@ MonoBehaviour:
   empregadosNecessarios: 15
   empregado: {fileID: 1801130266}
   moneyManager: {fileID: 1346579021}
+  scriptableObjects: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   botaoFinal: {fileID: 162080675}
   textoDinheiro: {fileID: 1457668017}
   textoEmpregados: {fileID: 9734996}
@@ -25777,6 +25778,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PostIndexList
   typeOfPost: 0
+  alreadyLoadedImage: 
   imageList: []
   imageIndexsList: 
   imageScript: []

@@ -8,6 +8,7 @@ public class PostIndexList : MonoBehaviour
 
     [Header("Image")]
     public static PostIndexList Instance;
+    public List<bool> alreadyLoadedImage = new List<bool>();
     public List<Image> imageList = new List<Image>();
     public List<int> imageIndexsList = new List<int>();
     public List<RandomImage> imageScript = new List<RandomImage>();
@@ -42,5 +43,6 @@ public class PostIndexList : MonoBehaviour
     {
         image.sprite = _spriteImage[indexImage];
         randomImage.isImageLoaded = true;      
+        print(randomImage.isImageLoaded + "  isImageLoaded");
     }  
 }
