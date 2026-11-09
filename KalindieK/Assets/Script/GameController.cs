@@ -127,8 +127,6 @@ public class GameController : MonoBehaviour
             }
         }
     }
-
-
     public void UpdateUI()
     {
         if (moneyValuetxt != null && activeConfig != null)

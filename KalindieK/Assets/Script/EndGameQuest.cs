@@ -13,6 +13,7 @@ public class EndGameQuest : MonoBehaviour
     [Header("Referências")]
     public Empregado empregado;
     public MoneyManager moneyManager;
+    [SerializeField] private PostsMoneyScriptableObjects scriptableObjects;
     public Button botaoFinal;
 
     [Header("Textos de Progresso")]
@@ -41,8 +42,8 @@ public class EndGameQuest : MonoBehaviour
     void Update()
     {
         // valores atuais
-        float dinheiroAtual = moneyManager != null
-            ? moneyManager.moneyData.moneyAtualizated : 0f;
+        float dinheiroAtual = scriptableObjects != null
+            ? scriptableObjects.moneyAtualizated : 0f;
 
         int empregadosAtual = empregado != null
             ? empregado.totalEmployees : 0;
