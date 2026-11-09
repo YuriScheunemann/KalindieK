@@ -36,12 +36,12 @@ public class PostsLoad : MonoBehaviour
     {
         PostThings imagePost = new PostThings(postIndexList.imageIndexsList, postIndexList.postBtns, _congfig.newGameImages);
         string json = JsonUtility.ToJson(imagePost);
-        string path = Application.persistentDataPath + "/post.json";
+        string path = Application.persistentDataPath + "/postLoad.json";
         File.WriteAllText(path, json);
     }
     private void LoadGameImage()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/postLoad.json");
         PostThings imagePost = JsonUtility.FromJson<PostThings>(json);
         _congfig.newGameImages = imagePost.NewGameImages;
         print("LoadGameImage: " + imagePost.imageIndexsList.Count);
