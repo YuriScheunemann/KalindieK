@@ -10,16 +10,22 @@ public class PostThings
 {
     public List<int> imageIndexsList = new List<int>();
     public List<bool> postBtns = new List<bool>();
+    public List<int> commentsIndexList = new List<int>();
+    public List<bool> alreadySavedComments = new List<bool>();
     public bool newGameImages;
    
-    public PostThings(List<int> imageIndexsList, List<bool> postBtns, bool newGameImages)
+    public PostThings(List<int> imageIndexsList, List<bool> postBtns, List<int> commentsIndexList, List<bool> alreadySavedComments, bool newGameImages)
     {
         this.imageIndexsList = imageIndexsList;
         this.postBtns = postBtns;
-        this.newGameImages = newGameImages;
+        this.commentsIndexList = commentsIndexList;
+        this.alreadySavedComments = alreadySavedComments;
+        this.newGameImages = newGameImages;         
     }
     public List<int> indexList { get => imageIndexsList; }
     public List<bool> PostBtns { get => postBtns; }
+    public List<int> CommentsIndexList { get => commentsIndexList; }
+    public List<bool> AlreadySavedComments { get => alreadySavedComments; }
     public bool NewGameImages { get => newGameImages; }
 }
 
@@ -27,26 +33,26 @@ public class PostsLoad : MonoBehaviour
 {
     [SerializeField] private PostIndexList postIndexList;
     [SerializeField] private PostsMoneyScriptableObjects _congfig;
-    public List<TextMeshProUGUI> commentsTxt = new List<TextMeshProUGUI>();
+    [SerializeField]private CommentsSO commentsSO;
     private IEnumerator Start()
     {
-        GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
+        GameController.Instance.OnSaveGame.AddListener(SaveGameImage);      
         yield return new WaitForSeconds(0.01f);
         LoadGameImage();
     }
     private void SaveGameImage()
     {
-        PostThings imagePost = new PostThings(postIndexList.imageIndexsList, postIndexList.postBtns, _congfig.newGameImages);
-        string json = JsonUtility.ToJson(imagePost);
+        PostThings imageAndCommentsPost = new PostThings(postIndexList.imageIndexsList, postIndexList.postBtns, postIndexList._commentsIndexTxtList, postIndexList._alreadySavedComments, _congfig.newGameImages);
+        string json = JsonUtility.ToJson(imageAndCommentsPost);
         string path = Application.persistentDataPath + "/postLoad.json";
         File.WriteAllText(path, json);
     }
     private void LoadGameImage()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/postLoad.json");
-        PostThings imagePost = JsonUtility.FromJson<PostThings>(json);
-        _congfig.newGameImages = imagePost.NewGameImages;
-        print("LoadGameImage: " + imagePost.imageIndexsList.Count);
+        PostThings imageAndCommentsPost = JsonUtility.FromJson<PostThings>(json);
+        _congfig.newGameImages = imageAndCommentsPost.NewGameImages;
+        print("LoadGameImage: " + imageAndCommentsPost.imageIndexsList.Count);
         if (!_congfig.newGameImages)
         {
             for (int i = 0; i < postIndexList.imageIndexsList.Count; i++)
@@ -60,10 +66,16 @@ public class PostsLoad : MonoBehaviour
                 postIndexList.LoadImages(imageSprite, index, randomImage);
 
             }
-            for(int i = 0; i < postIndexList.postBtns.Count; i++)
+            postIndexList._commentsIndexTxtList = imageAndCommentsPost.CommentsIndexList;
+            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
+            for (int i = 0; i < postIndexList.commentsTxt.Count; i++)
             {
-                
+                postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
+                int index = postIndexList._commentsIndexTxtList[i];
+                postIndexList.commentsTxt[i].text = commentsSO.comments[index];
+                print(i + " LoadGameImage: " + postIndexList._commentsIndexTxtList[i]);
             }
+           
         }
         
         _congfig.newGameImages = false;

@@ -540,6 +540,7 @@ GameObject:
   - component: {fileID: 8892336279375310903}
   - component: {fileID: 4724684015956312366}
   - component: {fileID: 4309091901130825030}
+  - component: {fileID: 3382642332839852891}
   m_Layer: 5
   m_Name: ComentariosBnt
   m_TagString: ComentsBnt
@@ -675,6 +676,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ActiveAndDesactivePanels
   listener: {fileID: 0}
   clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
+--- !u!114 &3382642332839852891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4075507007267002382}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 76c9a1d3a06c12e4ab697977147e6a3f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CommentsRandomizer
+  typeOfPost: 0
+  commentsSO: {fileID: 11400000, guid: a23e7643d65c8284e99d88f37629430a, type: 2}
+  commentText: {fileID: 6291091421218133285}
+  alreadySaved: 0
 --- !u!1 &4219901145855128605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1042,7 +1059,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca68d299988c5ea4dacb4162b38a63cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomImage
-  typeOfPost: 0
   postImage: {fileID: 5088116942115957084}
   _spriteImage:
   - {fileID: 21300000, guid: 7d96a06c555598a43932c82f9a25a02b, type: 3}
@@ -1410,7 +1426,6 @@ GameObject:
   - component: {fileID: 3060167452517435901}
   - component: {fileID: 8528521057607119688}
   - component: {fileID: 6291091421218133285}
-  - component: {fileID: 3643253003862118497}
   m_Layer: 5
   m_Name: CommentsTxt
   m_TagString: Untagged
@@ -1537,21 +1552,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &3643253003862118497
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7239358437294181070}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 76c9a1d3a06c12e4ab697977147e6a3f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CommentsRandomizer
-  typeOfPost: 0
-  commentsSO: {fileID: 11400000, guid: a23e7643d65c8284e99d88f37629430a, type: 2}
-  commentText: {fileID: 6291091421218133285}
 --- !u!1 &7431707728339147856
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +19,12 @@ public class PostIndexList : MonoBehaviour
     [Header("Btn")]
     public List<PostButton> postButtonList = new List<PostButton>();
     public List<bool> postBtns = new List<bool>();
+    [Header("Comments")]
+    [SerializeField] private CommentsSO commentsSO;
+    public List<TextMeshProUGUI> commentsTxt = new List<TextMeshProUGUI>();
+    public List<int> _commentsIndexTxtList = new List<int>();
+    public List<bool> _alreadySavedComments = new List<bool>();
+    public List<CommentsRandomizer> _commentsRandomizerList = new List<CommentsRandomizer>();
     private void Awake()
     {
         Instance = this;      
