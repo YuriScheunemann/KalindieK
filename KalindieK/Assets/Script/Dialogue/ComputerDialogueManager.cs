@@ -387,7 +387,8 @@ public class ComputerDialogueManager : MonoBehaviour
         textoBotao1.text = proximo.opcao1.textoBotao;
         textoBotao2.text = proximo.opcao2.textoBotao;
 
-
+        newPost = Instantiate(PostBtn);
+        newPost.transform.SetParent(transform, false);
         botaoOpcao1.gameObject.SetActive(true);
         botaoOpcao2.gameObject.SetActive(true);
 
