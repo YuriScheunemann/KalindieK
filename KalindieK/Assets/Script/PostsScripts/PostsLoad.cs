@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.STP;
 
 [System.Serializable]
 public class PostThings
@@ -11,6 +11,7 @@ public class PostThings
     public List<int> imageIndexsList = new List<int>();
     public List<bool> postBtns = new List<bool>();
     public bool newGameImages;
+   
     public PostThings(List<int> imageIndexsList, List<bool> postBtns, bool newGameImages)
     {
         this.imageIndexsList = imageIndexsList;
@@ -26,6 +27,7 @@ public class PostsLoad : MonoBehaviour
 {
     [SerializeField] private PostIndexList postIndexList;
     [SerializeField] private PostsMoneyScriptableObjects _congfig;
+    public List<TextMeshProUGUI> commentsTxt = new List<TextMeshProUGUI>();
     private IEnumerator Start()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
@@ -58,7 +60,12 @@ public class PostsLoad : MonoBehaviour
                 postIndexList.LoadImages(imageSprite, index, randomImage);
 
             }
+            for(int i = 0; i < postIndexList.postBtns.Count; i++)
+            {
+                
+            }
         }
+        
         _congfig.newGameImages = false;
         for (int i = 0; i < GameController.Instance.postCount; i++)
         {

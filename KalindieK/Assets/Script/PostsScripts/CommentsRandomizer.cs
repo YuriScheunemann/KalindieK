@@ -5,19 +5,14 @@ using UnityEngine;
 [System.Serializable]
 public class CommentString
 {
-    private TextMeshProUGUI commentText;
-
-    public CommentString(TextMeshProUGUI commentTxt)
-    {
-        commentText = commentTxt;
-    }
-    public TextMeshProUGUI CommentText { get => commentText; }
+  
 }
 public class CommentsRandomizer : MonoBehaviour
 {  
     [SerializeField] private TypeOfPost typeOfPost;
     [SerializeField] private CommentsSO commentsSO;
     [SerializeField] private TextMeshProUGUI commentText;
+    private bool _alreadySaved = false;
     void Start()
     {       
         if (typeOfPost == TypeOfPost.Image)
@@ -31,7 +26,7 @@ public class CommentsRandomizer : MonoBehaviour
     }
     private void SaveGameUpgrades()
     {
-        CommentString commentString = new CommentString(commentText);
+        CommentString commentString = new CommentString();
         string json = JsonUtility.ToJson(commentString);
         string path = Application.persistentDataPath + "/upgrades.json";
         File.WriteAllText(path, json);
@@ -40,7 +35,6 @@ public class CommentsRandomizer : MonoBehaviour
     private void LoadGameUpgrades()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/upgrades.json");
-        CommentString commentString = JsonUtility.FromJson<CommentString>(json);
-        commentText = commentString.CommentText;
+        CommentString commentString = JsonUtility.FromJson<CommentString>(json);    
     }
 }
