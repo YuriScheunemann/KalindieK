@@ -36,6 +36,11 @@ public class PostsLoad : MonoBehaviour
     [SerializeField]private CommentsSO commentsSO;
     private IEnumerator Start()
     {
+        if (_congfig.newGameComments)
+        {
+            File.Delete(Application.persistentDataPath + "/postLoad.json");
+            _congfig.newGameComments = false;
+        }
         GameController.Instance.OnSaveGame.AddListener(SaveGameImage);      
         yield return new WaitForSeconds(0.01f);
         LoadGameImage();
@@ -55,26 +60,24 @@ public class PostsLoad : MonoBehaviour
         print("LoadGameImage: " + imageAndCommentsPost.imageIndexsList.Count);
         if (!_congfig.newGameImages)
         {
-            for (int i = 0; i < postIndexList.imageIndexsList.Count; i++)
+            postIndexList._commentsIndexTxtList = imageAndCommentsPost.CommentsIndexList;
+            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
+            print("AlreadySavedCOMENTS: " + postIndexList._alreadySavedComments.Count);
+            for (int i = 0; i < postIndexList.commentsTxt.Count; i++)
             {
-                print(i + " LoadGameImage: " + postIndexList.imageIndexsList[i]);
-                print("AAAAAAAAAAAAAAAAAAAA");
-
+                postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
+                print("LoadGameCOMMENTSBOol: " + postIndexList._alreadySavedComments[i]);
+                int index = postIndexList._commentsIndexTxtList[i];
+                postIndexList.commentsTxt[i].text = commentsSO.comments[index];
+                print(i + " LoadGameCOMMENTSInt: " + postIndexList._commentsIndexTxtList[i]);
+            }
+            for (int i = 0; i < postIndexList.imageIndexsList.Count; i++)
+            {               
                 int index = postIndexList.imageIndexsList[i];
                 Image imageSprite = postIndexList.imageList[i];
                 RandomImage randomImage = postIndexList.imageScript[i];
                 postIndexList.LoadImages(imageSprite, index, randomImage);
-
-            }
-            postIndexList._commentsIndexTxtList = imageAndCommentsPost.CommentsIndexList;
-            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
-            for (int i = 0; i < postIndexList.commentsTxt.Count; i++)
-            {
-                postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
-                int index = postIndexList._commentsIndexTxtList[i];
-                postIndexList.commentsTxt[i].text = commentsSO.comments[index];
-                print(i + " LoadGameImage: " + postIndexList._commentsIndexTxtList[i]);
-            }
+            }     
            
         }
         

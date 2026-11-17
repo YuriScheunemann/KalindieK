@@ -25,6 +25,7 @@ public class PostIndexList : MonoBehaviour
     public List<int> _commentsIndexTxtList = new List<int>();
     public List<bool> _alreadySavedComments = new List<bool>();
     public List<CommentsRandomizer> _commentsRandomizerList = new List<CommentsRandomizer>();
+
     private void Awake()
     {
         Instance = this;      

@@ -115,7 +115,6 @@ public class UpgradeManager : MonoBehaviour
         Bought bought = JsonUtility.FromJson<Bought>(json);
         AbaComentsOn = bought.AbaComentsOn;
         AvaliationsOn = bought.AvaliationsOn;
-        Configuration.newGameUpgrades = bought.NewGameUpgrades;
-        print("Loaded upgrades: AbaComentsOn = " + AbaComentsOn + ", AvaliationsOn = " + AvaliationsOn);
+        Configuration.newGameUpgrades = bought.NewGameUpgrades;       
     }
 }
