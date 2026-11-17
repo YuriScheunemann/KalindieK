@@ -37,12 +37,9 @@ public class PostsLoad : MonoBehaviour
     private IEnumerator Start()
     {
         if (_congfig.newGameComments)
-        {
-            File.Delete(Application.persistentDataPath + "/postLoad.json");
-            _congfig.newGameComments = false;
-        }
-        GameController.Instance.OnSaveGame.AddListener(SaveGameImage);      
+            File.Delete(Application.persistentDataPath + "/postLoad.json");         
         yield return new WaitForSeconds(0.01f);
+        GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
         LoadGameImage();
     }
     private void SaveGameImage()
@@ -58,7 +55,7 @@ public class PostsLoad : MonoBehaviour
         PostThings imageAndCommentsPost = JsonUtility.FromJson<PostThings>(json);
         _congfig.newGameImages = imageAndCommentsPost.NewGameImages;
         print("LoadGameImage: " + imageAndCommentsPost.imageIndexsList.Count);
-        if (!_congfig.newGameImages)
+        if (!_congfig.newGameImages && !_congfig.newGameComments)
         {
             postIndexList._commentsIndexTxtList = imageAndCommentsPost.CommentsIndexList;
             postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
@@ -66,6 +63,7 @@ public class PostsLoad : MonoBehaviour
             for (int i = 0; i < postIndexList.commentsTxt.Count; i++)
             {
                 postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
+                postIndexList._commentsRandomizerList[i].canAddComment = false;
                 print("LoadGameCOMMENTSBOol: " + postIndexList._alreadySavedComments[i]);
                 int index = postIndexList._commentsIndexTxtList[i];
                 postIndexList.commentsTxt[i].text = commentsSO.comments[index];
@@ -80,7 +78,7 @@ public class PostsLoad : MonoBehaviour
             }     
            
         }
-        
+        _congfig.newGameComments = false;
         _congfig.newGameImages = false;
         for (int i = 0; i < GameController.Instance.postCount; i++)
         {

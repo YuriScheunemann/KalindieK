@@ -9,16 +9,21 @@ public class CommentsRandomizer : MonoBehaviour
     [SerializeField] private CommentsSO commentsSO;
     [SerializeField] private TextMeshProUGUI commentText;
     public bool alreadySaved = false;
+    public bool canAddComment = true;
     private PostIndexList _postIndexList;
     private int _commentIndex;
     private IEnumerator Start()
     {
         bool alreadySavedIE;
+        bool canAddCommentIE = canAddComment;
         _postIndexList = PostIndexList.Instance;
-        _postIndexList._commentsRandomizerList.Add(this);
-        _postIndexList._alreadySavedComments.Add(alreadySaved);
-        _postIndexList.commentsTxt.Add(commentText);
-        _postIndexList._commentsIndexTxtList.Add(_commentIndex);      
+        if (canAddCommentIE)
+        {
+            _postIndexList._alreadySavedComments.Add(alreadySaved);
+            _postIndexList._commentsIndexTxtList.Add(_commentIndex);
+        }
+        _postIndexList._commentsRandomizerList.Add(this);       
+        _postIndexList.commentsTxt.Add(commentText);         
         print(alreadySaved + "Before");
         yield return new WaitForSeconds(1f);
         alreadySavedIE = alreadySaved;
