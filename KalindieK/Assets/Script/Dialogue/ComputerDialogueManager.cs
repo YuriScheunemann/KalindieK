@@ -7,47 +7,28 @@ public class ComputerDialogueManager : MonoBehaviour
 {
     [Header("Painel")]
     [SerializeField] private GameObject painelDialogo;
-
-
     [Header("Chat")]
     [SerializeField] private Transform contentChat;
-
     [SerializeField] private GameObject prefabMensagemIA;
-
     [SerializeField] private GameObject prefabMensagemJogador;
-
-
     [Header("Botão 1")]
+    [SerializeField] private GameObject btn1Prefab;
     [SerializeField] private Button botaoOpcao1;
-
     [SerializeField] private TextMeshProUGUI textoBotao1;
-
-
     [Header("Botão 2")]
+    [SerializeField] private GameObject btn2Prefab;
     [SerializeField] private Button botaoOpcao2;
-
     [SerializeField] private TextMeshProUGUI textoBotao2;
-
-
     [Header("Typewriter")]
     [SerializeField] private float velocidadeTexto = 0.03f;
-
-
     [Header("Áudio")]
     [SerializeField] private AudioSource audioSource;
-
     [SerializeField] private AudioClip somLetra;
-
-
     [Header("Scroll")]
     [SerializeField] private ScrollRect scrollRect;
-
-
     private ComputerDialogueSO dialogoAtual;
-
     private Coroutine respostaCoroutine;
-
-
+    private GameObject emailObject;
     private void Start()
     {
         painelDialogo.SetActive(false);
@@ -55,8 +36,6 @@ public class ComputerDialogueManager : MonoBehaviour
         botaoOpcao1.onClick.AddListener(ClicouOpcao1);
         botaoOpcao2.onClick.AddListener(ClicouOpcao2);
     }
-
-
     // =========================================================
     // ABRIR DIÁLOGO
     // =========================================================
@@ -104,7 +83,6 @@ public class ComputerDialogueManager : MonoBehaviour
 
         AtualizarLayout();
     }
-
     private void ClicouOpcao1()
     {
         if (dialogoAtual == null)
@@ -112,12 +90,9 @@ public class ComputerDialogueManager : MonoBehaviour
 
         EscolherOpcao(dialogoAtual.opcao1);
     }
-
-
     // =========================================================
     // BOTÃO 2
     // =========================================================
-
     private void ClicouOpcao2()
     {
         if (dialogoAtual == null)
@@ -125,12 +100,9 @@ public class ComputerDialogueManager : MonoBehaviour
 
         EscolherOpcao(dialogoAtual.opcao2);
     }
-
-
     // =========================================================
     // ESCOLHER OPÇÃO
     // =========================================================
-
     private void EscolherOpcao(ComputerDialogueSO.Opcao opcao)
     {
         if (dialogoAtual == null)
@@ -149,6 +121,11 @@ public class ComputerDialogueManager : MonoBehaviour
         CriarMensagemJogador(opcao.textoBotao);
 
 
+        emailObject = Instantiate(btn2Prefab);
+        emailObject.transform.SetParent(transform, false);
+
+        emailObject = Instantiate(btn1Prefab);
+        emailObject.transform.SetParent(transform, false);
         // Esconde os botões
         botaoOpcao1.gameObject.SetActive(false);
         botaoOpcao2.gameObject.SetActive(false);
@@ -166,12 +143,9 @@ public class ComputerDialogueManager : MonoBehaviour
 
         respostaCoroutine = StartCoroutine(MostrarResposta(opcao));
     }
-
-
     // =========================================================
     // RESPOSTA DA IA
     // =========================================================
-
     private IEnumerator MostrarResposta(ComputerDialogueSO.Opcao opcao)
     {
         // Cria uma nova mensagem vazia da IA
@@ -236,12 +210,9 @@ public class ComputerDialogueManager : MonoBehaviour
             AbrirProximoDialogoSemApagar(opcao.proximoDialogo);
         }
     }
-
-
     // =========================================================
     // CRIAR MENSAGEM IA
     // =========================================================
-
     private TextMeshProUGUI CriarMensagemIA(string texto)
     {
         if (prefabMensagemIA == null)
@@ -334,8 +305,6 @@ public class ComputerDialogueManager : MonoBehaviour
 
         return tmp;
     }
-
-
     private TextMeshProUGUI CriarMensagemJogador(string texto)
     {
         if (prefabMensagemJogador == null)
@@ -387,24 +356,20 @@ public class ComputerDialogueManager : MonoBehaviour
         textoBotao1.text = proximo.opcao1.textoBotao;
         textoBotao2.text = proximo.opcao2.textoBotao;
 
-        newPost = Instantiate(PostBtn);
-        newPost.transform.SetParent(transform, false);
-        botaoOpcao1.gameObject.SetActive(true);
-        botaoOpcao2.gameObject.SetActive(true);
+        emailObject = Instantiate(btn2Prefab);
+        emailObject.transform.SetParent(transform, false);
 
-
-        botaoOpcao1.interactable = true;
+        emailObject = Instantiate(btn1Prefab);
+        emailObject.transform.SetParent(transform, false);
+       botaoOpcao1.interactable = true;
         botaoOpcao2.interactable = true;
 
 
         AtualizarLayout();
     }
-
-
     // =========================================================
     // LIMPAR CHAT
     // =========================================================
-
     private void LimparChat()
     {
         if (contentChat == null)
@@ -416,12 +381,9 @@ public class ComputerDialogueManager : MonoBehaviour
             Destroy(contentChat.GetChild(i).gameObject);
         }
     }
-
-
     // =========================================================
     // ATUALIZAR LAYOUT
     // =========================================================
-
     private void AtualizarLayout()
     {
         if (contentChat == null)
@@ -451,12 +413,9 @@ public class ComputerDialogueManager : MonoBehaviour
             scrollRect.verticalNormalizedPosition = 0f;
         }
     }
-
-
     // =========================================================
     // PRÓXIMO DIÁLOGO PÚBLICO
     // =========================================================
-
     public void ProximoDialogo(ComputerDialogueSO proximo)
     {
         if (proximo == null)
