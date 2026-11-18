@@ -39,10 +39,12 @@ public class PostsLoad : MonoBehaviour
     {
         if (_congfig.newGameComments)
             File.Delete(Application.persistentDataPath + "/postLoad.json");
+        else
+            LoadGameImage();
         yield return new WaitForSeconds(0.01f);
       /*  SaveGameImage();
         GameController.Instance.OnSaveGame.AddListener(SaveGameImage);*/
-        LoadGameImage();
+       
     }
     private void Update()
     {
