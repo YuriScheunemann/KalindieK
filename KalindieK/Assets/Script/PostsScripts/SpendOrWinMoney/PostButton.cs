@@ -40,6 +40,9 @@ public class PostButton : MonoBehaviour
 
     [SerializeField] private ViewsIdentificator viewsIdentificator;
     [SerializeField] private PostsMoneyScriptableObjects activeConfig;
+
+    [SerializeField] private GameObject commentBtn;
+    [SerializeField] private GameObject avaliationObject;
     void Awake() 
     {
         /*GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
@@ -71,12 +74,16 @@ public class PostButton : MonoBehaviour
         moneyWinPerButton = 12.5f;
         viewsIdentificator.Posted();
         GameController.Instance.StartUpdating(moneyWinPerButton);
+        if(upgradeManager.AbaComentsOn)
+            commentBtn.SetActive(true);
+        if(upgradeManager.AvaliationsOn)
+            avaliationObject.SetActive(true);
 
         if (viewsSystem != null)
             viewsSystem.StartCoroutine(viewsSystem.ResetAndStartViews(viewsCap));
 
-        if (likeAndDislike != null)
-            likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);
+       /* if (likeAndDislike != null)
+            likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);*/
 
         actived = false;
         gameObject.SetActive(actived);

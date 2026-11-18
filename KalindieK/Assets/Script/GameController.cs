@@ -85,15 +85,16 @@ public class GameController : MonoBehaviour
 
     private void Start()
     {
-        UpdateUI();
-        OnSaveGame.AddListener(SaveMoney);
-        OnLoadGame.AddListener(LoadMoney);
-        LoadMoney();
         if (activeConfig.newGame)
         {
             File.Delete(Application.persistentDataPath + "/money.json");
             activeConfig.newGame = false;
         }
+        else
+            LoadMoney();
+        UpdateUI();
+        OnSaveGame.AddListener(SaveMoney);
+        OnLoadGame.AddListener(LoadMoney);        
     }
     public void StartUpdating(float moneyWinPerButton)
     {

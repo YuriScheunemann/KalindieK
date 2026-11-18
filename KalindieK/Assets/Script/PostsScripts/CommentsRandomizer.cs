@@ -11,36 +11,32 @@ public class CommentsRandomizer : MonoBehaviour
     public bool alreadySaved = false;
     public bool canAddComment = true;
     private PostIndexList _postIndexList;
-    private int _commentIndex;
-    private IEnumerator Start()
+    private int _commentIndex;   
+    private void Start()
     {
-        bool alreadySavedIE;
-        bool canAddCommentIE = canAddComment;
         _postIndexList = PostIndexList.Instance;
-        if (canAddCommentIE)
+        if (canAddComment)
         {
             _postIndexList._alreadySavedComments.Add(alreadySaved);
             _postIndexList._commentsIndexTxtList.Add(_commentIndex);
         }
         _postIndexList._commentsRandomizerList.Add(this);       
         _postIndexList.commentsTxt.Add(commentText);         
-        print(alreadySaved + "Before");
-        yield return new WaitForSeconds(1f);
-        alreadySavedIE = alreadySaved;
-        if (!alreadySavedIE)
+        print(alreadySaved + "Before");     
+        if (!alreadySaved)
         {
             if (typeOfPost == TypeOfPost.Image)
             {
                 _commentIndex = Random.Range(0, commentsSO.comments.Length);
+                print("Comment Index: " + _commentIndex);
                 commentText.text = commentsSO.comments[_commentIndex];
             }
             /*  if (typeOfPost == TypeOfPost.Video)
                   commentText.text = commentsSO.comments[Random.Range(0, commentsSO.comments.Length)];
               if (typeOfPost == TypeOfPost.Music)
                   commentText.text = commentsSO.comments[Random.Range(0, commentsSO.comments.Length)];*/
-            alreadySavedIE = true;
-            alreadySaved = alreadySavedIE;
+            alreadySaved = true;
         }       
         print(alreadySaved + "After");
-    }
+    }   
 }

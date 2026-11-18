@@ -18,13 +18,10 @@ public class LikeInList
 
 public class LikeIdentification : MonoBehaviour
 {
-    [SerializeField] private TextMeshProUGUI _likeText;
-    private bool _isAddedToList = false;
-
+    [SerializeField] private TextMeshProUGUI _likeText;   
     void Start()
     {
         LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
-        likeAndDislike.likesIndexList.Add(_likeText);
-        _isAddedToList = true;
+        likeAndDislike.likesIndexList.Add(_likeText);        
     }
 }
