@@ -78,13 +78,8 @@ public class PostButton : MonoBehaviour
             commentBtn.SetActive(true);
         if(upgradeManager.AvaliationsOn)
             avaliationObject.SetActive(true);
-
         if (viewsSystem != null)
-            viewsSystem.StartCoroutine(viewsSystem.ResetAndStartViews(viewsCap));
-
-       /* if (likeAndDislike != null)
-            likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);*/
-
+            viewsSystem.StartCoroutine(viewsSystem.ResetAndStartViews(viewsCap));     
         actived = false;
         gameObject.SetActive(actived);
     }

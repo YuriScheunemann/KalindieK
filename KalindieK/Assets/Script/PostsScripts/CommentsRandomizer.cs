@@ -8,6 +8,7 @@ public class CommentsRandomizer : MonoBehaviour
     [SerializeField] private TypeOfPost typeOfPost;
     [SerializeField] private CommentsSO commentsSO;
     [SerializeField] private TextMeshProUGUI commentText;
+    [SerializeField] private PostsMoneyScriptableObjects _config;
     public bool alreadySaved = false;
     public bool canAddComment = true;
     private PostIndexList _postIndexList;
@@ -15,6 +16,7 @@ public class CommentsRandomizer : MonoBehaviour
     private void Start()
     {
         _postIndexList = PostIndexList.Instance;
+        _config.newGameComments = false;
         if (canAddComment)
         {
             _postIndexList._alreadySavedComments.Add(alreadySaved);

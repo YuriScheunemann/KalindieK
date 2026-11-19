@@ -13,20 +13,22 @@ public class PostThings
     public List<int> commentsIndexList = new List<int>();
     public List<bool> alreadySavedComments = new List<bool>();
     public bool newGameImages;
-
-    public PostThings(List<int> imageIndexsList, List<bool> postBtns, List<int> commentsIndexList, List<bool> alreadySavedComments, bool newGameImages)
+    public bool newGameLoadPost;
+    public PostThings(List<int> imageIndexsList, List<bool> postBtns, List<int> commentsIndexList, List<bool> alreadySavedComments, bool newGameImages, bool newGameLoadPost)
     {
         this.imageIndexsList = imageIndexsList;
         this.postBtns = postBtns;
         this.commentsIndexList = commentsIndexList;
         this.alreadySavedComments = alreadySavedComments;
         this.newGameImages = newGameImages;
+        this.newGameLoadPost = newGameLoadPost;
     }
     public List<int> indexList { get => imageIndexsList; }
     public List<bool> PostBtns { get => postBtns; }
     public List<int> CommentsIndexList { get => commentsIndexList; }
     public List<bool> AlreadySavedComments { get => alreadySavedComments; }
     public bool NewGameImages { get => newGameImages; }
+    public bool NewGameLoadPost { get => newGameLoadPost; }
 }
 
 public class PostsLoad : MonoBehaviour
@@ -37,14 +39,34 @@ public class PostsLoad : MonoBehaviour
     bool _canSave;
     private IEnumerator Start()
     {
-        if (_congfig.newGameComments)
+        if (_congfig.newGameLoadPost)
+        {
             File.Delete(Application.persistentDataPath + "/postLoad.json");
+            _congfig.newGameLoadPost = false;/*
+            postIndexList.imageIndexsList.Clear();
+            postIndexList.postBtns.Clear();
+            postIndexList._commentsIndexTxtList.Clear();
+            postIndexList._alreadySavedComments.Clear();*/
+        }
+
         else
-            LoadGameImage();
+        {
+            if (File.Exists(Application.persistentDataPath + "/postLoad.json"))
+            {
+                LoadGameImage();
+                print("Arquivo de post carregado com sucesso!");
+            }
+            else
+            {
+                SaveGameImage();
+                print("Arquivo de post criado com sucesso!");
+            }
+        }
+            
         yield return new WaitForSeconds(0.01f);
-      /*  SaveGameImage();
-        GameController.Instance.OnSaveGame.AddListener(SaveGameImage);*/
-       
+        /*  SaveGameImage();
+          GameController.Instance.OnSaveGame.AddListener(SaveGameImage);*/
+
     }
     private void Update()
     {
@@ -52,11 +74,10 @@ public class PostsLoad : MonoBehaviour
         {
             StartCoroutine(SaveComments());
         }
-
     }
     private void SaveGameImage()
     {
-        PostThings imageAndCommentsPost = new PostThings(postIndexList.imageIndexsList, postIndexList.postBtns, postIndexList._commentsIndexTxtList, postIndexList._alreadySavedComments, _congfig.newGameImages);
+        PostThings imageAndCommentsPost = new PostThings(postIndexList.imageIndexsList, postIndexList.postBtns, postIndexList._commentsIndexTxtList, postIndexList._alreadySavedComments, _congfig.newGameImages, _congfig.newGameLoadPost);
         string json = JsonUtility.ToJson(imageAndCommentsPost);
         string path = Application.persistentDataPath + "/postLoad.json";
         File.WriteAllText(path, json);
@@ -65,9 +86,8 @@ public class PostsLoad : MonoBehaviour
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/postLoad.json");
         PostThings imageAndCommentsPost = JsonUtility.FromJson<PostThings>(json);
-        _congfig.newGameImages = imageAndCommentsPost.NewGameImages;
-        print("LoadGameImage: " + imageAndCommentsPost.imageIndexsList.Count);
-        if (!_congfig.newGameImages && !_congfig.newGameComments)
+        _congfig.newGameLoadPost = imageAndCommentsPost.NewGameLoadPost;       
+        if (!_congfig.newGameComments)
         {
             postIndexList._commentsIndexTxtList = imageAndCommentsPost.CommentsIndexList;
             postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
@@ -81,6 +101,11 @@ public class PostsLoad : MonoBehaviour
                 postIndexList.commentsTxt[i].text = commentsSO.comments[index];
                 print("LoadGameCOMMENTSInt: " + postIndexList._commentsIndexTxtList[i]);
             }
+        }
+        if (!_congfig.newGameImages)
+        {
+            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
+            print("AlreadySavedCOMENTS: " + postIndexList._alreadySavedComments.Count);
             for (int i = 0; i < postIndexList.imageIndexsList.Count; i++)
             {
                 int index = postIndexList.imageIndexsList[i];
@@ -90,11 +115,10 @@ public class PostsLoad : MonoBehaviour
             }
 
         }
-        _congfig.newGameComments = false;
-        _congfig.newGameImages = false;
         for (int i = 0; i < GameController.Instance.postCount; i++)
         {
             postIndexList.postButtonList[i].gameObject.SetActive(postIndexList.postBtns[i]);
+            print("BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBLoadGamePOSTS: " + postIndexList.postBtns[i]);
         }
     }
     private IEnumerator SaveComments()

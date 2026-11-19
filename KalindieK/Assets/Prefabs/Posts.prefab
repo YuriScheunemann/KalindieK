@@ -224,8 +224,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DislikeIdentification
   _dislikeText: {fileID: 4693922118856331400}
-  avaliationLikeCap: 5.5
-  avaliationDislikeCap: 1.5
 --- !u!1 &2560552905097375886
 GameObject:
   m_ObjectHideFlags: 0
@@ -502,6 +500,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4494371166564455489}
+  - component: {fileID: 1136191683481403635}
   m_Layer: 5
   m_Name: Avaliation
   m_TagString: Untagged
@@ -530,6 +529,20 @@ RectTransform:
   m_AnchoredPosition: {x: 194.35866, y: 79.84111}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1136191683481403635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3870941522848039543}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 382326e6d8ff14d41820659348696355, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartTheAvaliation
+  avaliationLikeCap: 5.5
+  avaliationDislikeCap: 1.5
 --- !u!1 &4075507007267002382
 GameObject:
   m_ObjectHideFlags: 0
@@ -694,6 +707,7 @@ MonoBehaviour:
   typeOfPost: 0
   commentsSO: {fileID: 11400000, guid: a23e7643d65c8284e99d88f37629430a, type: 2}
   commentText: {fileID: 6291091421218133285}
+  _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   alreadySaved: 0
   canAddComment: 1
 --- !u!1 &4219901145855128605
@@ -1070,6 +1084,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: e7acb11511dc9ed428637e52825ca40c, type: 3}
   _spriteVideo: []
   _spriteMusic: []
+  _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   isImageLoaded: 0
 --- !u!1 &6273734611161453251
 GameObject:

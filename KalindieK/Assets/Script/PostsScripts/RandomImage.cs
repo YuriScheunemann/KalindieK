@@ -11,6 +11,7 @@ public class RandomImage : MonoBehaviour
     [SerializeField] private Sprite[] _spriteVideo;
     [SerializeField] private Sprite[] _spriteMusic;
 
+    [SerializeField] private PostsMoneyScriptableObjects _config;
     internal int ImageIndex;
     public bool isImageLoaded = false;
 
@@ -20,6 +21,7 @@ public class RandomImage : MonoBehaviour
         print("RandomImage Start: " + isImageLoaded);
         if (!isImageLoaded)
         {
+            _config.newGameImages = false;
             PostIndexList.Instance.imageScript.Add(this);
             PostIndexList.Instance.imageList.Add(postImage);
             PostIndexList.Instance.NewImage();
