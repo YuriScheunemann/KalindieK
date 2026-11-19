@@ -1,34 +1,25 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "NovoDialogoPC", menuName = "Dialogo/Computer Dialogue")]
+[CreateAssetMenu(fileName = "NovoDialogo", menuName = "Computador/Dialogo")]
 public class ComputerDialogueSO : ScriptableObject
 {
-    [Header("Primeira mensagem da IA")]
-    [TextArea(2, 5)]
+    [TextArea(2, 6)]
     public string mensagemInicial;
 
+    public Opcao opcao1;
+    public Opcao opcao2;
 
     [System.Serializable]
     public class Opcao
     {
-        [Header("Texto que aparece no botão")]
-        [TextArea(2, 5)]
         public string textoBotao;
 
-        [Header("Resposta do programa")]
-        [TextArea(2, 5)]
+        [TextArea(2, 6)]
         public string resposta;
 
         public AudioClip audioResposta;
 
-        [Header("Próximo momento")]
+        // Deixe vazio para encerrar a conversa nessa opção
         public ComputerDialogueSO proximoDialogo;
     }
-
-
-    public string nomePessoa;
-
-    public Opcao opcao1;
-
-    public Opcao opcao2;
 }
