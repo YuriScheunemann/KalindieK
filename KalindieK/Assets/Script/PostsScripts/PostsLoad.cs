@@ -114,7 +114,7 @@ public class PostsLoad : MonoBehaviour
                 postIndexList.LoadImages(imageSprite, index, randomImage);
             }
         }
-        StartCoroutine(LoadBTNs());
+        LoadBTNs();
         /*for (int i = 0; i < GameController.Instance.postCount; i++)
         {
             print(GameController.Instance.postCount + " POSTCOUNT");
@@ -125,9 +125,9 @@ public class PostsLoad : MonoBehaviour
             print("BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBLoadGamePOSTS: " + postIndexList.postBtns[i]);
         }*/
     }
-    private IEnumerator LoadBTNs()
+    private void LoadBTNs()
     {
-        yield return new WaitForSeconds(0.1f);
+       // yield return new WaitForSeconds(0.1f);
         for (int i = 0; i < GameController.Instance.postCount; i++)
         {
             print(GameController.Instance.postCount + " POSTCOUNT");

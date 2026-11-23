@@ -14,10 +14,12 @@ public class RandomImage : MonoBehaviour
     [SerializeField] private PostsMoneyScriptableObjects _config;
     internal int ImageIndex;
     public bool isImageLoaded = false;
+    [SerializeField] private GameObject _moneyBtn;
 
-    private IEnumerator Start()
+    private void Start()
     {
-        yield return new WaitForSeconds(0.1f);
+       /* bool _moneyBTN = _moneyBtn;
+        yield return new WaitForSeconds(0.1f);*/
         print("RandomImage Start: " + isImageLoaded);
         if (!isImageLoaded)
         {
@@ -28,6 +30,10 @@ public class RandomImage : MonoBehaviour
             isImageLoaded = true;
             PostIndexList.Instance.alreadyLoadedImage.Add(isImageLoaded);
         }
+        if (_moneyBtn)
+            gameObject.SetActive(false);
+        else
+            gameObject.SetActive(true);
         // yield return new WaitForSeconds(0.1f);
         /*  if (isImageLoaded == false)
           {
