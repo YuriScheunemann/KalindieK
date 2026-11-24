@@ -81,7 +81,7 @@ public class ViewsSystem : MonoBehaviour
         viewsActivedList.Add(isActived);
         if (Configuration.newGameViews)
         {
-            viewsCap += viewsCap += 90 + 50 * GameController.Instance.postCount;
+            viewsCap = 0;
             firstAfterLoad = false;
             //  firstAfterLoad = firstAfterLoadIE;
             Configuration.newGameViews = false;
@@ -89,13 +89,13 @@ public class ViewsSystem : MonoBehaviour
         }
        if (firstAfterLoad && !Configuration.newGameViews)
         {
-            viewsCap += 90 + 50 * GameController.Instance.postCount;
+            viewsCap = 90 + 50 * GameController.Instance.postCount;
             firstAfterLoad = false;
             //  firstAfterLoad = firstAfterLoadIE;
         }
         else if (!firstAfterLoad)
         {
-            viewsCap += 90 + 50 * GameController.Instance.postCount;
+            viewsCap = 90 + 50 * GameController.Instance.postCount;
         }
         activeConfig.newGameViews = false;
         viewsCapIndex = viewsCap;
