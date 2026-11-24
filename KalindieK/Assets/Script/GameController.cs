@@ -76,6 +76,7 @@ public class GameController : MonoBehaviour
     public UpgradeManager UpgradeManager { get => _upgradeManager; }
 
     public int postCount = 0;
+    bool _canSave = true;
     void Awake()
     {
         Instance = this;
@@ -125,7 +126,8 @@ public class GameController : MonoBehaviour
 
     void Update()
     {
-        StartCoroutine(SaveCoroutine());
+        if (_canSave)
+            StartCoroutine(SaveCoroutine());
         if (!isUpdating || activeConfig == null)
             return;
 
@@ -148,8 +150,12 @@ public class GameController : MonoBehaviour
     }
     private IEnumerator SaveCoroutine()
     {
+        bool canSaveIE = false;
+        _canSave = canSaveIE;
         yield return new WaitForSeconds(3);
         SaveMoney();
+        canSaveIE = true;
+        _canSave = canSaveIE;
     }
     public void UpdateUI()
     {
