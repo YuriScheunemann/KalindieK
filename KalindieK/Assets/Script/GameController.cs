@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using TMPro;
@@ -11,7 +12,7 @@ public class Money
     public float _moneyAtualizated;
     public float _moneyInBank;
     public float _moneyWinPerButtonMax;
-    public bool _newGame = true;  
+    public bool _newGame = true;
     public int postCount;
     public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, int postCount)
     {
@@ -19,13 +20,13 @@ public class Money
         _moneyInBank = moneyInBank;
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
         _newGame = newGame;
-       
+
         this.postCount = postCount;
     }
     public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyInBank { get => _moneyInBank; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
-    public bool NewGame { get => _newGame; }  
+    public bool NewGame { get => _newGame; }
 }
 
 public class GameController : MonoBehaviour
@@ -73,11 +74,11 @@ public class GameController : MonoBehaviour
     [Header("GetComponents")]
     public LikeAndDislike LikeAndDislike { get => _likeAndDislike; }
     public UpgradeManager UpgradeManager { get => _upgradeManager; }
-    
+
     public int postCount = 0;
     void Awake()
     {
-       Instance = this;        
+        Instance = this;
 
         _likeAndDislike = GetComponent<LikeAndDislike>();
         _upgradeManager = GetComponent<UpgradeManager>();
@@ -91,7 +92,7 @@ public class GameController : MonoBehaviour
             activeConfig.newGame = false;
             activeConfig.moneyAtualizated = 0f;
             activeConfig.moneyInBank = 0f;
-            _moneyWinPerButtonMax = 0f; 
+            _moneyWinPerButtonMax = 0f;
             postCount = 0;
             SaveMoney();
         }
@@ -109,8 +110,8 @@ public class GameController : MonoBehaviour
                 OnSaveGame.AddListener(SaveMoney);
                 print("Arquivo de dinheiro criado com sucesso!");
             }
-        }           
-        UpdateUI();            
+        }
+        UpdateUI();
     }
     public void StartUpdating(float moneyWinPerButton)
     {
@@ -124,6 +125,7 @@ public class GameController : MonoBehaviour
 
     void Update()
     {
+        StartCoroutine(SaveCoroutine());
         if (!isUpdating || activeConfig == null)
             return;
 
@@ -143,6 +145,11 @@ public class GameController : MonoBehaviour
                 eventInvoked = false;
             }
         }
+    }
+    private IEnumerator SaveCoroutine()
+    {
+        yield return new WaitForSeconds(3);
+        SaveMoney();
     }
     public void UpdateUI()
     {
@@ -184,9 +191,9 @@ public class GameController : MonoBehaviour
         activeConfig.moneyAtualizated = money.MoneyAtualizated;
         activeConfig.moneyInBank = money.MoneyInBank;
         _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
-        activeConfig.newGame = money.NewGame;       
-        postCount = money.postCount;      
-        UpdateUI();       
+        activeConfig.newGame = money.NewGame;
+        postCount = money.postCount;
+        UpdateUI();
     }
     public string GetDay()
     {
