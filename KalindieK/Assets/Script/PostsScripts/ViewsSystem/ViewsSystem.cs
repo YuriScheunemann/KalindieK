@@ -8,13 +8,13 @@ using UnityEngine;
 public class ViewSave
 {
     //  public List<string> viewsListValuestxt = new List<string>();
-    public List<float> viewsCapIndex = new List<float>();
+    public float viewsCapIndex;
     public List<bool> viewsActivedList = new List<bool>();
     public float initialViewsCap;
     public List<bool> isAddedToList = new List<bool>();
     public List<int> viewsCaptureQuantity = new List<int>();
     public bool newGameViews = true;
-    public ViewSave(/*List<string> viewsListValuestxt,*/ List<float> viewsCapIndex, float initialViewsCap, List<bool> viewsActivedList, List<bool> isAddedToList, List<int> viewsCaptureQuantity, bool newGameViews)
+    public ViewSave(/*List<string> viewsListValuestxt,*/float viewsCapIndex, float initialViewsCap, List<bool> viewsActivedList, List<bool> isAddedToList, List<int> viewsCaptureQuantity, bool newGameViews)
     {
         //this.viewsListValuestxt = viewsListValuestxt;
         this.viewsCapIndex = viewsCapIndex;
@@ -25,7 +25,7 @@ public class ViewSave
         this.newGameViews = newGameViews;
     }
     //public List<string> ViewsListValuestxt { get => viewsListValuestxt; }
-    public List<float> ViewsCapIndex { get => viewsCapIndex; }
+    public float ViewsCapIndex { get => viewsCapIndex; }
     public float InitialViewsCap { get => initialViewsCap; }
     public List<bool> ViewsActivedList { get => viewsActivedList; }
     public List<bool> ViewsIsAddedToList { get => isAddedToList; }
@@ -42,11 +42,10 @@ public class ViewsSystem : MonoBehaviour
     public float viewsCap;
     float initialViewsCap = 40f;
     private float viewPertick;
-
-    private bool isCoroutineRunning = false;
+   // private bool isCoroutineRunning = false;
     public List<TextMeshProUGUI> viewsList = new List<TextMeshProUGUI>();
     //  public List<string> viewsListValuestxt = new List<string>();
-    public List<float> viewsCapIndex = new List<float>();
+    private float viewsCapIndex;
     public List<bool> viewsActivedList = new List<bool>();
     public List<bool> isAddedToList = new List<bool>();
     public List<GameObject> gameObjectToActivate = new List<GameObject>();
@@ -84,25 +83,28 @@ public class ViewsSystem : MonoBehaviour
         {
             viewsCap += novoCap + initialViewsCap;
             firstAfterLoadIE = false;
+            firstAfterLoad = firstAfterLoadIE;
             newGameViews = false;
             activeConfig.newGameViews = newGameViews;
         }
         if (firstAfterLoadIE && !newGameViews)
-            viewsCap += novoCap + initialViewsCap + viewsCapIndex[viewsCapIndex.Count];
-        else if (!firstAfterLoadIE)
         {
+            viewsCap += novoCap + viewsCapIndex;
             firstAfterLoadIE = false;
             firstAfterLoad = firstAfterLoadIE;
+        }
+        else if (!firstAfterLoadIE)
+        {
             viewsCap += novoCap;
         }
         activeConfig.newGameViews = false;
-        viewsCapIndex.Add(viewsCap);
+        viewsCapIndex = viewsCap;
         views = 0;
         UpdateUi();
 
         StartCoroutine(ViewsPerSecondRoutine());
         print("Views resetados e coroutine iniciada!");
-        initialViewsCap = 0;
+        initialViewsCap = 0;      
     }
 
     IEnumerator ViewsPerSecondRoutine()
@@ -119,6 +121,7 @@ public class ViewsSystem : MonoBehaviour
             UpdateUi();
             yield return null;
         }
+        SaveGameViews();
         //isCoroutineRunning = false;
     }
 
@@ -129,7 +132,7 @@ public class ViewsSystem : MonoBehaviour
     }
     void SaveGameViews()
     {
-        ViewSave viewSave = new ViewSave(/*viewsListValuestxt,*/ viewsCapIndex, initialViewsCap, viewsActivedList, isAddedToList, viewsCaptureQuantity, activeConfig.newGameViews);
+        ViewSave viewSave = new ViewSave(viewsCapIndex, initialViewsCap, viewsActivedList, isAddedToList, viewsCaptureQuantity, activeConfig.newGameViews);
         string json = JsonUtility.ToJson(viewSave);
         string path = Application.persistentDataPath + "/post.json";
         File.WriteAllText(path, json);
@@ -138,8 +141,7 @@ public class ViewsSystem : MonoBehaviour
     void LoadGameViews()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
-        ViewSave viewSave = JsonUtility.FromJson<ViewSave>(json);
-        // viewsListValuestxt = viewSave.ViewsListValuestxt;
+        ViewSave viewSave = JsonUtility.FromJson<ViewSave>(json);      
         viewsCapIndex = viewSave.ViewsCapIndex;
         isAddedToList = viewSave.isAddedToList;
         viewsActivedList = viewSave.ViewsActivedList;
@@ -148,29 +150,18 @@ public class ViewsSystem : MonoBehaviour
         activeConfig.newGameViews = viewSave.NewGameViews;
         for (int i = 0; i < viewsActivedList.Count; i++) //     GameController.Instance.postCount
         {
-            /* if (isAddedToList.Count <= 0)
-             {
-                 isAddedToList.Add(false);
-             }*/
-            print(postIndexList.postButtonList.Count + " postbutton List");
-            print(i + " i i i");
             gameObjectToActivate[i].SetActive(isAddedToList[i]);
             viewsIdentificators[i].AddTextToValue();
             if (i == viewsActivedList.Count)
             {
-                gameObjectToActivate[i].SetActive(false);
-                print("Btn ativado então view desativada");
+                gameObjectToActivate[i].SetActive(false);               
             }
-
-            print("Ativando views");
-        }
-        // gameObjectToActivate
+        }       
         for (int i = 0; i < viewsList.Count; i++)
         {
             if (viewsList[i] != null)
             {
-                viewsList[i].text = $"Views: {viewsCapIndex[i].ToString("F0")}";
-                print("Atualizando views");
+                viewsList[i].text = $"Views: {viewsCapIndex.ToString("F0")}";               
             }
 
         }

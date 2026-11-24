@@ -5,10 +5,10 @@ using UnityEngine.UI;
 
 public class PostIndexList : MonoBehaviour
 {
+    public static PostIndexList Instance;
     [SerializeField] private TypeOfPost typeOfPost;
 
-    [Header("Image")]
-    public static PostIndexList Instance;
+    [Header("Image")]   
     public List<bool> alreadyLoadedImage = new List<bool>();
     public List<Image> imageList = new List<Image>();
     public List<int> imageIndexsList = new List<int>();
