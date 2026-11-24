@@ -19,6 +19,8 @@ public class PostIndexList : MonoBehaviour
     [Header("Btn")]
     public List<PostButton> postButtonList = new List<PostButton>();
     public List<bool> postBtns = new List<bool>();
+    [Header("Views")]
+    public List<GameObject> viewObject = new List<GameObject>();
     [Header("Comments")]
     [SerializeField] private CommentsSO commentsSO;
     public List<TextMeshProUGUI> commentsTxt = new List<TextMeshProUGUI>();

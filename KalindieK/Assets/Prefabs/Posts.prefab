@@ -2205,5 +2205,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1e20c27987d21814c9edc59c64b137ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ViewsIdentificator
-  _likeText: {fileID: 5256417848609787399}
+  _viewsText: {fileID: 5256417848609787399}
   _gameObjectToActivate: {fileID: 8952261691820413178}
+  _moneyBtn: {fileID: 7644131958340848712}

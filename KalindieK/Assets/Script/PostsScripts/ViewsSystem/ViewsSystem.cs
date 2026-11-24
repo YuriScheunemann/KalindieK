@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -42,7 +43,7 @@ public class ViewsSystem : MonoBehaviour
     public float viewsCap;
     float initialViewsCap = 40f;
     private float viewPertick;
-   // private bool isCoroutineRunning = false;
+    // private bool isCoroutineRunning = false;
     public List<TextMeshProUGUI> viewsList = new List<TextMeshProUGUI>();
     //  public List<string> viewsListValuestxt = new List<string>();
     private float viewsCapIndex;
@@ -63,39 +64,38 @@ public class ViewsSystem : MonoBehaviour
             File.Delete(Application.persistentDataPath + "/post.json");
         }
     }
-    public IEnumerator activeViews()
+    public void activeViews()
     {
-        yield return new WaitForSeconds(0.001f);
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
         LoadGameViews();
         print(gameObjectToActivate.Count + " game objects to activate");
     }
-    public void ResetAndStartViews(float novoCap)
+    public void ResetAndStartViews()
     {
-       /* yield return new WaitForSeconds(0.001f);
-        bool newGameViews = activeConfig.newGameViews;
-        bool firstAfterLoadIE = firstAfterLoad;*/
-        
+        /* yield return new WaitForSeconds(0.001f);
+         bool newGameViews = activeConfig.newGameViews;
+         bool firstAfterLoadIE = firstAfterLoad;*/
+
         viewsText = viewsList[viewsList.Count - 1];
         isActived = true;
         viewsActivedList.Add(isActived);
         if (Configuration.newGameViews)
         {
-            viewsCap += novoCap + initialViewsCap;
+            viewsCap += viewsCap += 90 + 50 * GameController.Instance.postCount;
             firstAfterLoad = false;
             //  firstAfterLoad = firstAfterLoadIE;
             Configuration.newGameViews = false;
             //activeConfig.newGameViews = newGameViews;
         }
-        if (firstAfterLoad && !Configuration.newGameViews)
+       if (firstAfterLoad && !Configuration.newGameViews)
         {
-            viewsCap += novoCap + viewsCapIndex;
+            viewsCap += 90 + 50 * GameController.Instance.postCount;
             firstAfterLoad = false;
-          //  firstAfterLoad = firstAfterLoadIE;
+            //  firstAfterLoad = firstAfterLoadIE;
         }
         else if (!firstAfterLoad)
         {
-            viewsCap += novoCap;
+            viewsCap += 90 + 50 * GameController.Instance.postCount;
         }
         activeConfig.newGameViews = false;
         viewsCapIndex = viewsCap;
@@ -104,7 +104,7 @@ public class ViewsSystem : MonoBehaviour
 
         StartCoroutine(ViewsPerSecondRoutine());
         print("Views resetados e coroutine iniciada!");
-        initialViewsCap = 0;      
+        initialViewsCap = 0;
     }
 
     IEnumerator ViewsPerSecondRoutine()
@@ -141,29 +141,42 @@ public class ViewsSystem : MonoBehaviour
     void LoadGameViews()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
-        ViewSave viewSave = JsonUtility.FromJson<ViewSave>(json);      
+        ViewSave viewSave = JsonUtility.FromJson<ViewSave>(json);
         viewsCapIndex = viewSave.ViewsCapIndex;
         isAddedToList = viewSave.isAddedToList;
         viewsActivedList = viewSave.ViewsActivedList;
         initialViewsCap = viewSave.InitialViewsCap;
         firstAfterLoad = true;
         activeConfig.newGameViews = viewSave.NewGameViews;
-        for (int i = 0; i < viewsActivedList.Count; i++) //     GameController.Instance.postCount
-        {
-            gameObjectToActivate[i].SetActive(isAddedToList[i]);
-            viewsIdentificators[i].AddTextToValue();
-            if (i == viewsActivedList.Count)
-            {
-                gameObjectToActivate[i].SetActive(false);               
-            }
-        }       
-        for (int i = 0; i < viewsList.Count; i++)
-        {
-            if (viewsList[i] != null)
-            {
-                viewsList[i].text = $"Views: {viewsCapIndex.ToString("F0")}";               
-            }
 
+        /* for (int i = 0; i < viewsActivedList.Count; i++) //     GameController.Instance.postCount
+         {
+             gameObjectToActivate[i].SetActive(isAddedToList[i]);
+             viewsIdentificators[i].AddTextToValue();
+             if (i == viewsActivedList.Count)
+             {
+                 gameObjectToActivate[i].SetActive(false);               
+             }
+         }     */
+        /*  for (int i = 0; i < viewsList.Count; i++)
+          {
+              if (viewsList[i] != null)
+              {
+                  viewsList[i].text = $"Views: {viewsCapIndex.ToString("F0")}";               
+              }
+
+          }*/
+
+    }
+    public void AtualizateViewString()
+    {
+        for (int i = 0; i < GameController.Instance.postCount; i++)
+        {
+            int viewCap = 90 + 50 * i;
+            if (viewsList != null)
+            {               
+                viewsList[i].text = $"Views: {viewCap.ToString("F0")}";
+            }           
         }
     }
 }

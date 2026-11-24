@@ -33,10 +33,15 @@ public class PostThings
 
 public class PostsLoad : MonoBehaviour
 {
+    public static PostsLoad Instance;
     [SerializeField] private PostIndexList postIndexList;
     [SerializeField] private PostsMoneyScriptableObjects _congfig;
     [SerializeField] private CommentsSO commentsSO;
     bool _canSave;
+    private void Awake()
+    {
+        Instance = this;
+    }
     private void Start()
     {
         postIndexList = PostIndexList.Instance;
@@ -49,7 +54,6 @@ public class PostsLoad : MonoBehaviour
             postIndexList._commentsIndexTxtList.Clear();
             postIndexList._alreadySavedComments.Clear();*/
         }
-
         else
         {
             if (File.Exists(Application.persistentDataPath + "/postLoad.json"))
@@ -63,10 +67,6 @@ public class PostsLoad : MonoBehaviour
                 print("Arquivo de post criado com sucesso!");
             }
         }
-
-        /*  SaveGameImage();
-          GameController.Instance.OnSaveGame.AddListener(SaveGameImage);*/
-
     }
     private void Update()
     {
@@ -113,28 +113,14 @@ public class PostsLoad : MonoBehaviour
                 RandomImage randomImage = postIndexList.imageScript[i];
                 postIndexList.LoadImages(imageSprite, index, randomImage);
             }
-        }
-        LoadBTNs();
-        /*for (int i = 0; i < GameController.Instance.postCount; i++)
-        {
-            print(GameController.Instance.postCount + " POSTCOUNT");
-            print(postIndexList.postButtonList.Count + " POSTBUTTONLISTCOUNT");
-            print(postIndexList.postBtns.Count + " POSTBTNSCOUNTBOOL");
-            postIndexList.postButtonList[i].gameObject.SetActive(postIndexList.postBtns[i]);
-
-            print("BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBLoadGamePOSTS: " + postIndexList.postBtns[i]);
-        }*/
+        }           
     }
-    private void LoadBTNs()
+    public void LoadBTNs()
     {
-       // yield return new WaitForSeconds(0.1f);
         for (int i = 0; i < GameController.Instance.postCount; i++)
-        {
-            print(GameController.Instance.postCount + " POSTCOUNT");
-            print(postIndexList.postButtonList.Count + " POSTBUTTONLISTCOUNT");
-            print(postIndexList.postBtns.Count + " POSTBTNSCOUNTBOOL");
+        {         
             postIndexList.postButtonList[i].gameObject.SetActive(postIndexList.postBtns[i]);
-            print("BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBLoadGamePOSTS: " + postIndexList.postBtns[i]);
+            postIndexList.viewObject[i].SetActive(!postIndexList.postBtns[i]);
         }
     }
     private IEnumerator SaveComments()

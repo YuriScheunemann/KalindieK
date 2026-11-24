@@ -30,7 +30,7 @@ public class RandomImage : MonoBehaviour
             isImageLoaded = true;
             PostIndexList.Instance.alreadyLoadedImage.Add(isImageLoaded);
         }
-        if (_moneyBtn)
+        if (_moneyBtn.activeSelf)
             gameObject.SetActive(false);
         else
             gameObject.SetActive(true);

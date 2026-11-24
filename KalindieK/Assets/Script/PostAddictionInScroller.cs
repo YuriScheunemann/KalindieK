@@ -21,7 +21,7 @@ public class PostAddictionInScroller : MonoBehaviour
         LoadPostsInScroller();
         if (viewSystemActive)
         {
-            StartCoroutine(viewsSystem.activeViews());
+           viewsSystem.activeViews();
             viewSystemActive = false;
         }
         if (upgradeManager.AvaliationsOn == true)

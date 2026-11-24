@@ -1,23 +1,6 @@
-using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
-using UnityEngine.UI;
-
-/*[System.Serializable]
-public class PostBtn
-{
-  
-    public PostBtn()
-    {
-        
-    }
-   
-}*/
-
 public class PostButton : MonoBehaviour
 {
-    /*[Header("ScriptableObjects")]
-    [SerializeField] private PostsMoneyScriptableObjects Configuration;*/
 
     [Header("OtherCodes")]
     private UpgradeManager upgradeManager;
@@ -43,18 +26,15 @@ public class PostButton : MonoBehaviour
 
     [SerializeField] private GameObject commentBtn;
     [SerializeField] private GameObject avaliationObject;
-    void Awake() 
-    {
-        /*GameController.Instance.OnSaveGame.AddListener(SaveGameImage);
-        GameController.Instance.OnSaveGame.AddListener(LoadGameImage);*/
-    }
+ 
     private void Start()
-    {
+    {      
         cam = Camera.main;
         listener = cam.GetComponent<AudioSource>();
         viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         PostIndexList.Instance.postButtonList.Add(this);
         PostIndexList.Instance.postBtns.Add(actived);
+        PostsLoad.Instance.LoadBTNs();
         if (viewsSystem == null)
             return;
 
@@ -64,8 +44,7 @@ public class PostButton : MonoBehaviour
 
         upgradeManager = GameController.Instance.GetComponent<UpgradeManager>();
         if (upgradeManager == null)
-            return;
-        //LoadGameImage();       
+            return;          
     }
 
     public void OnButtonDown()
@@ -79,26 +58,8 @@ public class PostButton : MonoBehaviour
         if(upgradeManager.AvaliationsOn)
             avaliationObject.SetActive(true);
         if (viewsSystem != null)
-            viewsSystem.ResetAndStartViews(viewsCap);     
+            viewsSystem.ResetAndStartViews();     
         actived = false;
         gameObject.SetActive(actived);
-    }
-   /* private void SaveGameImage()
-    {
-        PostBtn postBtn = new PostBtn(postBtns);
-        string json = JsonUtility.ToJson(postBtn);
-        string path = Application.persistentDataPath + "/post.json";
-        File.WriteAllText(path, json);
-    }
-
-    private void LoadGameImage()
-    {
-        string json = File.ReadAllText(Application.persistentDataPath + "/post.json");
-        PostBtn postBtn = JsonUtility.FromJson<PostBtn>(json);
-        postBtns = postBtn.PostBtns;
-        for (int i = 0; i < postBtn.PostBtns.Count; i++)
-        {
-            
-        }       
-    }*/
+    }  
 }
