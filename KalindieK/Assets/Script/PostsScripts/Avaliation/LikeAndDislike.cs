@@ -56,7 +56,6 @@ public class LikeAndDislike : MonoBehaviour
             File.Delete(Application.persistentDataPath + "/avaliation.json");
             _config.newGameAvaliation = false;
         }
-
     }
     public IEnumerator avaliationValuesAtualization()
     {
@@ -90,8 +89,8 @@ public class LikeAndDislike : MonoBehaviour
         likeCapIndex.Add(likesCap);
         if (upgradeManager.AvaliationsOn == true)
         {
-            likesTxt = likesIndexList[likesIndexList.Count-1];
-            dislikesTxt = dislikesIndexList[dislikesIndexList.Count-1];
+            likesTxt = likesIndexList[likesIndexList.Count];
+            dislikesTxt = dislikesIndexList[dislikesIndexList.Count];
             UpdateUi();
 
             StartCoroutine(LikePerSecond());

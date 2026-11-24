@@ -18,10 +18,15 @@ public class LikeInList
 
 public class LikeIdentification : MonoBehaviour
 {
+    [SerializeField] private float avaliationLikeCap = 5.5f;
+    [SerializeField] private float avaliationDislikeCap = 1.5f;
     [SerializeField] private TextMeshProUGUI _likeText;   
     void Start()
-    {
+    { 
+        
         LikeAndDislike likeAndDislike = GameController.Instance.GetComponent<LikeAndDislike>();
-        likeAndDislike.likesIndexList.Add(_likeText);        
+        likeAndDislike.likesIndexList.Add(_likeText);
+        if (likeAndDislike != null)
+            likeAndDislike.ResetAndStartAvaliation(avaliationLikeCap, avaliationDislikeCap);
     }
 }
