@@ -79,7 +79,7 @@ public class PostButton : MonoBehaviour
         if(upgradeManager.AvaliationsOn)
             avaliationObject.SetActive(true);
         if (viewsSystem != null)
-            viewsSystem.StartCoroutine(viewsSystem.ResetAndStartViews(viewsCap));     
+            viewsSystem.ResetAndStartViews(viewsCap);     
         actived = false;
         gameObject.SetActive(actived);
     }

@@ -70,30 +70,30 @@ public class ViewsSystem : MonoBehaviour
         LoadGameViews();
         print(gameObjectToActivate.Count + " game objects to activate");
     }
-    public IEnumerator ResetAndStartViews(float novoCap)
+    public void ResetAndStartViews(float novoCap)
     {
-        yield return new WaitForSeconds(0.001f);
+       /* yield return new WaitForSeconds(0.001f);
         bool newGameViews = activeConfig.newGameViews;
-        bool firstAfterLoadIE = firstAfterLoad;
-
+        bool firstAfterLoadIE = firstAfterLoad;*/
+        
         viewsText = viewsList[viewsList.Count - 1];
         isActived = true;
         viewsActivedList.Add(isActived);
-        if (newGameViews)
+        if (Configuration.newGameViews)
         {
             viewsCap += novoCap + initialViewsCap;
-            firstAfterLoadIE = false;
-            firstAfterLoad = firstAfterLoadIE;
-            newGameViews = false;
-            activeConfig.newGameViews = newGameViews;
+            firstAfterLoad = false;
+            //  firstAfterLoad = firstAfterLoadIE;
+            Configuration.newGameViews = false;
+            //activeConfig.newGameViews = newGameViews;
         }
-        if (firstAfterLoadIE && !newGameViews)
+        if (firstAfterLoad && !Configuration.newGameViews)
         {
             viewsCap += novoCap + viewsCapIndex;
-            firstAfterLoadIE = false;
-            firstAfterLoad = firstAfterLoadIE;
+            firstAfterLoad = false;
+          //  firstAfterLoad = firstAfterLoadIE;
         }
-        else if (!firstAfterLoadIE)
+        else if (!firstAfterLoad)
         {
             viewsCap += novoCap;
         }
