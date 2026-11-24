@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bddd4bac3d1d49e43ba2dde301a88043, type: 3}
   m_Name: a
   m_EditorClassIdentifier: Assembly-CSharp::ComputerDialogueSO
-  nomePessoa: Peter
+  mensagemInicial: 1231231
   opcao1:
     textoBotao: A
     resposta: B

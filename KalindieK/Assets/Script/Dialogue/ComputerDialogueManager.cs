@@ -54,10 +54,15 @@ public class ComputerDialogueManager : MonoBehaviour
     {
         if (listenersConfigurados) return;
 
+        // Remove listeners do Inspector e de testes antigos pra não rodar duas vezes
+        botaoOpcao1.onClick.RemoveAllListeners();
+        botaoOpcao2.onClick.RemoveAllListeners();
+
         botaoOpcao1.onClick.AddListener(ClicouOpcao1);
         botaoOpcao2.onClick.AddListener(ClicouOpcao2);
 
         listenersConfigurados = true;
+        Debug.Log("Botões de opção configurados");
     }
 
     // =========================================================
@@ -146,6 +151,17 @@ public class ComputerDialogueManager : MonoBehaviour
 
         botaoOpcao1.interactable = true;
         botaoOpcao2.interactable = true;
+
+        // Garante que o clique consegue chegar nos botões
+        if (botaoOpcao1.targetGraphic != null) botaoOpcao1.targetGraphic.raycastTarget = true;
+        if (botaoOpcao2.targetGraphic != null) botaoOpcao2.targetGraphic.raycastTarget = true;
+
+        // Garante que os botões ficam na frente de tudo dentro do painel
+        botaoOpcao1.transform.SetAsLastSibling();
+        botaoOpcao2.transform.SetAsLastSibling();
+
+        if (UnityEngine.EventSystems.EventSystem.current == null)
+            Debug.LogError("Não existe EventSystem na cena! Sem ele nenhum botão recebe clique.");
     }
 
     // =========================================================
@@ -153,13 +169,23 @@ public class ComputerDialogueManager : MonoBehaviour
     // =========================================================
     private void ClicouOpcao1()
     {
-        if (dialogoAtual == null) return;
+        Debug.Log("CLICOU OPCAO 1");
+        if (dialogoAtual == null)
+        {
+            Debug.LogError("dialogoAtual é NULL: o AbrirDialogo nunca foi chamado (ou foi chamado sem diálogo). Confira o PainelEmailAbrir no PanelEmail.");
+            return;
+        }
         EscolherOpcao(dialogoAtual.opcao1);
     }
 
     private void ClicouOpcao2()
     {
-        if (dialogoAtual == null) return;
+        Debug.Log("CLICOU OPCAO 2");
+        if (dialogoAtual == null)
+        {
+            Debug.LogError("dialogoAtual é NULL: o AbrirDialogo nunca foi chamado (ou foi chamado sem diálogo). Confira o PainelEmailAbrir no PanelEmail.");
+            return;
+        }
         EscolherOpcao(dialogoAtual.opcao2);
     }
 
@@ -169,6 +195,8 @@ public class ComputerDialogueManager : MonoBehaviour
     private void EscolherOpcao(ComputerDialogueSO.Opcao opcao)
     {
         if (dialogoAtual == null) return;
+
+        Debug.Log("ESCOLHEU -> botao: '" + opcao.textoBotao + "' | resposta: '" + opcao.resposta + "'");
 
         botaoOpcao1.interactable = false;
         botaoOpcao2.interactable = false;
@@ -201,8 +229,9 @@ public class ComputerDialogueManager : MonoBehaviour
             audioSource.PlayOneShot(opcao.audioResposta);
 
         int contador = 0;
+        string resposta = opcao.resposta ?? "";
 
-        foreach (char letra in opcao.resposta)
+        foreach (char letra in resposta)
         {
             textoIA.text += letra;
 
@@ -282,6 +311,8 @@ public class ComputerDialogueManager : MonoBehaviour
 
         AtualizarLayout();
 
+        Debug.Log("MSG IA criada. Filhos no ContentChat: " + contentChat.childCount);
+
         return tmp;
     }
 
@@ -315,6 +346,8 @@ public class ComputerDialogueManager : MonoBehaviour
         tmp.text = texto;
 
         AtualizarLayout();
+
+        Debug.Log("MSG JOGADOR criada: '" + texto + "' | Filhos no ContentChat: " + contentChat.childCount);
 
         return tmp;
     }
