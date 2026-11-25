@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,6 +19,21 @@ public class ComputerDialogueManager : MonoBehaviour
     [SerializeField] private Transform contentChat;
     [SerializeField] private GameObject prefabMensagemIA;
     [SerializeField] private GameObject prefabMensagemJogador;
+
+    [Header("Nomes nos balões")]
+    [SerializeField] private string nomeJogador = "You";
+    [SerializeField] private string nomeIA = "Pete";
+
+    // CORRIGIDO: posicionamento manual dos balões (sem Layout Group)
+    [Header("Tamanho e posição dos balões")]
+    [Tooltip("Tamanho do Rect Transform do prefab (sem contar o Scale). O Peter(Clone) tinha 489.874 x 63.324")]
+    [SerializeField] private float larguraBalao = 490f;
+    [SerializeField] private float alturaBalao = 63f;
+    [SerializeField] private float margemLateral = 10f;
+    [SerializeField] private float margemTopo = 10f;
+    [SerializeField] private float espacamento = 10f;
+    [Tooltip("Marcado: You fica na direita e Pete na esquerda. Desmarcado: os dois na esquerda.")]
+    [SerializeField] private bool jogadorADireita = true;
 
     [Header("Botão 1")]
     [SerializeField] private Button botaoOpcao1;
@@ -43,10 +59,20 @@ public class ComputerDialogueManager : MonoBehaviour
     private GameObject email2;
     private bool listenersConfigurados;
 
+    // CORRIGIDO: controle da posição dos balões
+    private readonly List<GameObject> balloes = new List<GameObject>();
+    private float proximoY;
+
     private void Start()
     {
         ConfigurarBotoes();
         painelDialogo.SetActive(false);
+    }
+
+    // Um único lugar que define onde as mensagens nascem
+    private Transform PaiMensagens()
+    {
+        return paiDoEmail != null ? paiDoEmail : contentChat;
     }
 
     // Garante que os botões funcionem mesmo se o Start ainda não rodou
@@ -76,21 +102,24 @@ public class ComputerDialogueManager : MonoBehaviour
             return;
         }
 
-        if (contentChat == null || prefabMensagemIA == null)
+        if (PaiMensagens() == null || prefabMensagemIA == null)
         {
-            Debug.LogError("ComputerDialogueManager: Content Chat ou Prefab Mensagem IA não foi atribuído!");
+            Debug.LogError("ComputerDialogueManager: Pai das mensagens (Content Chat / Pai Do Email) ou Prefab Mensagem IA não foi atribuído!");
             return;
         }
 
+        Debug.Log($"SO: {dialogo.name} | msgInicial: '{dialogo.mensagemInicial}' | op1: '{dialogo.opcao1.textoBotao}' | op2: '{dialogo.opcao2.textoBotao}'");
+
         ConfigurarBotoes();
-        //GarantirLayoutDoContent();
+        PrepararPai();        // CORRIGIDO
+        LimparMensagens();    // CORRIGIDO: evita balões duplicados ao reabrir
 
         dialogoAtual = dialogo;
 
         painelDialogo.SetActive(true);
 
         // Cria o email assim que o painel abre
-        CriarEmail();
+        CriarEmail(dialogo);
 
         CriarMensagemIA(dialogo.mensagemInicial);
         MostrarOpcoes(dialogo);
@@ -101,7 +130,7 @@ public class ComputerDialogueManager : MonoBehaviour
     // =========================================================
     // EMAIL (prefabs que aparecem ao abrir o painel)
     // =========================================================
-    private void CriarEmail()
+    private void CriarEmail(ComputerDialogueSO dialogo)
     {
         // Evita duplicar se abrir o painel mais de uma vez
         DestruirEmail();
@@ -111,8 +140,11 @@ public class ComputerDialogueManager : MonoBehaviour
         if (btn2Prefab != null)
         {
             email2 = Instantiate(btn2Prefab, pai);
-            //email2.transform.localScale = Vector3.one;
             email2.SetActive(true);
+            PosicionarBalao(email2, false, false); // CORRIGIDO: mantém o tamanho do prefab
+
+            // Troque o campo do SO pelo que deve aparecer no email
+            PreencherEmail(email2, dialogo.opcao2.textoBotao);
         }
         else
         {
@@ -122,13 +154,30 @@ public class ComputerDialogueManager : MonoBehaviour
         if (btn1Prefab != null)
         {
             email1 = Instantiate(btn1Prefab, pai);
-          //  email1.transform.localScale = Vector3.one;
             email1.SetActive(true);
+            PosicionarBalao(email1, false, false); // CORRIGIDO: mantém o tamanho do prefab
+
+            // Troque o campo do SO pelo que deve aparecer no email
+            PreencherEmail(email1, dialogo.opcao1.textoBotao);
         }
         else
         {
             Debug.LogWarning("Btn1 Prefab não foi atribuído no Inspector.");
         }
+
+        AtualizarAlturaDoContent();
+    }
+
+    private void PreencherEmail(GameObject email, string texto)
+    {
+        TextMeshProUGUI[] textos = email.GetComponentsInChildren<TextMeshProUGUI>(true);
+
+        Debug.Log($"Email '{email.name}' tem {textos.Length} TMP(s)");
+        for (int i = 0; i < textos.Length; i++)
+            Debug.Log($"  TMP[{i}] = {textos[i].name}");
+
+        if (textos.Length > 0)
+            textos[0].text = texto;
     }
 
     private void DestruirEmail()
@@ -279,23 +328,26 @@ public class ComputerDialogueManager : MonoBehaviour
     // =========================================================
     private TextMeshProUGUI CriarMensagemIA(string texto)
     {
-        if (prefabMensagemIA == null || contentChat == null)
+        Transform pai = PaiMensagens();
+
+        if (prefabMensagemIA == null || pai == null)
         {
             return null;
         }
 
-        GameObject objeto = Instantiate(prefabMensagemIA/*, contentChat/*, false*/);
-       // objeto.transform.localScale = Vector3.one;
+        GameObject objeto = Instantiate(prefabMensagemIA, pai, false);
         objeto.SetActive(true);
-        objeto.transform.SetParent(paiDoEmail, false);
 
-        TextMeshProUGUI tmp = objeto.GetComponentInChildren<TextMeshProUGUI>(true);
+        TextMeshProUGUI tmp = PegarTextoDaMensagem(objeto, nomeIA);
 
         if (tmp == null)
         {
             Destroy(objeto);
             return null;
         }
+
+        PosicionarBalao(objeto, false, true); // CORRIGIDO: IA sempre na esquerda
+        balloes.Add(objeto);
 
         PrepararMensagem(objeto, tmp);
 
@@ -315,23 +367,26 @@ public class ComputerDialogueManager : MonoBehaviour
     // =========================================================
     private TextMeshProUGUI CriarMensagemJogador(string texto)
     {
-        if (prefabMensagemJogador == null || contentChat == null)
+        Transform pai = PaiMensagens();
+
+        if (prefabMensagemJogador == null || pai == null)
         {
             return null;
         }
 
-        GameObject objeto = Instantiate(prefabMensagemJogador/*, contentChat/*, false*/);
-       // objeto.transform.localScale = Vector3.one;
-        objeto.SetActive(true);      
-        objeto.transform.SetParent(paiDoEmail, false);
+        GameObject objeto = Instantiate(prefabMensagemJogador, pai, false);
+        objeto.SetActive(true);
 
-        TextMeshProUGUI tmp = objeto.GetComponentInChildren<TextMeshProUGUI>(true);
+        TextMeshProUGUI tmp = PegarTextoDaMensagem(objeto, nomeJogador);
 
         if (tmp == null)
         {
             Destroy(objeto);
             return null;
         }
+
+        PosicionarBalao(objeto, jogadorADireita, true); // CORRIGIDO
+        balloes.Add(objeto);
 
         PrepararMensagem(objeto, tmp);
 
@@ -341,63 +396,112 @@ public class ComputerDialogueManager : MonoBehaviour
         return tmp;
     }
 
-    // =========================================================
-    // GARANTE QUE O CONTENT TEM LAYOUT (mensagens empilham e crescem)
-    // =========================================================
-    private void GarantirLayoutDoContent()
+    // Acha o TMP da mensagem dentro do balão.
+    // Se o prefab tem mais de um TMP: o primeiro é o rótulo (nome) e o último é a mensagem.
+    private TextMeshProUGUI PegarTextoDaMensagem(GameObject objeto, string nome)
     {
-        if (contentChat == null) return;
+        TextMeshProUGUI[] todos = objeto.GetComponentsInChildren<TextMeshProUGUI>(true);
 
-        if (contentChat.GetComponent<LayoutGroup>() == null)
+        if (todos.Length == 0) return null;
+
+        string lista = "";
+        for (int i = 0; i < todos.Length; i++)
+            lista += $"[{i}] {todos[i].name}  ";
+        Debug.Log($"Balão '{objeto.name}' TMPs: {lista}");
+
+        if (todos.Length > 1)
         {
-            VerticalLayoutGroup vlg = contentChat.gameObject.AddComponent<VerticalLayoutGroup>();
-            vlg.childControlWidth = true;
-            vlg.childControlHeight = true;
-            vlg.childForceExpandWidth = true;
-            vlg.childForceExpandHeight = false;
-            vlg.spacing = 10;
-            vlg.padding = new RectOffset(10, 10, 10, 10);
-
-            RectTransform rt = contentChat as RectTransform;
-            if (rt != null)
-            {
-                rt.anchorMin = new Vector2(0, 1);
-                rt.anchorMax = new Vector2(1, 1);
-                rt.pivot = new Vector2(0.5f, 1);
-            }
+            todos[0].text = nome;
+            return todos[todos.Length - 1];
         }
 
-        if (contentChat.GetComponent<ContentSizeFitter>() == null)
-        {
-            ContentSizeFitter csf = contentChat.gameObject.AddComponent<ContentSizeFitter>();
-            csf.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
-        }
+        return todos[0];
     }
 
     // =========================================================
-    // GARANTE QUE A MENSAGEM TEM TAMANHO (senão fica altura 0)
+    // CORRIGIDO: NOVO. Posiciona o balão manualmente.
+    // - Âncora no canto superior esquerdo ou direito
+    // - Tamanho fixo (sem ninguém redimensionar por dentro)
+    // - Mantém o Scale do prefab (0.5)
     // =========================================================
-    private void PrepararMensagem(GameObject objeto, TextMeshProUGUI tmp)
+    private void PosicionarBalao(GameObject objeto, bool direita, bool forcarTamanho)
     {
-       // objeto.transform.localScale = Vector3.one;
+        RectTransform rt = objeto.transform as RectTransform;
+        if (rt == null) return;
 
-        tmp.textWrappingMode = TextWrappingModes.Normal;
+        float x = direita ? 1f : 0f;
 
-        // Se o texto está dentro de um balão (filho), o balão passa a medir o texto
-       /* if (tmp.gameObject != objeto && objeto.GetComponent<LayoutGroup>() == null)
+        rt.anchorMin = new Vector2(x, 1f);
+        rt.anchorMax = new Vector2(x, 1f);
+        rt.pivot = new Vector2(x, 1f);
+
+        float altura;
+        if (forcarTamanho)
         {
-            VerticalLayoutGroup vlg = objeto.AddComponent<VerticalLayoutGroup>();
-            vlg.childControlWidth = true;
-            vlg.childControlHeight = true;
-            vlg.childForceExpandWidth = true;
-            vlg.childForceExpandHeight = false;
-            vlg.padding = new RectOffset(10, 10, 5, 5);
+            rt.sizeDelta = new Vector2(larguraBalao, alturaBalao);
+            altura = alturaBalao;
+        }
+        else
+        {
+            // email: mantém o tamanho do prefab
+            altura = rt.sizeDelta.y > 1f ? rt.sizeDelta.y : alturaBalao;
         }
 
-        // Altura mínima, pra nunca ficar invisível
-        LayoutElement le = objeto.GetComponent<LayoutElement>();
-        if (le == null) le = objeto.AddComponent<LayoutElement>();
-        if (le.minHeight < 40f) le.minHeight = 40f;*/
+        float margem = direita ? -margemLateral : margemLateral;
+        rt.anchoredPosition = new Vector2(margem, -proximoY);
+
+        float escala = Mathf.Abs(rt.localScale.y) > 0.001f ? rt.localScale.y : 1f;
+        proximoY += altura * escala + espacamento;
+
+        AtualizarAlturaDoContent();
+    }
+
+    // =========================================================
+    // CORRIGIDO: prepara o pai (desliga layouts que brigariam com o posicionamento manual)
+    // =========================================================
+    private void PrepararPai()
+    {
+        Transform pai = PaiMensagens();
+        if (pai == null) return;
+
+        LayoutGroup lg = pai.GetComponent<LayoutGroup>();
+        if (lg != null) lg.enabled = false;
+
+        ContentSizeFitter csf = pai.GetComponent<ContentSizeFitter>();
+        if (csf != null) csf.enabled = false;
+
+        // Âncora no topo, esticada na largura, pra o conteúdo crescer pra baixo
+        RectTransform rt = pai as RectTransform;
+        if (rt != null)
+        {
+            rt.anchorMin = new Vector2(0, 1);
+            rt.anchorMax = new Vector2(1, 1);
+            rt.pivot = new Vector2(0.5f, 1);
+        }
+    }
+
+    private void LimparMensagens()
+    {
+        for (int i = 0; i < balloes.Count; i++)
+            if (balloes[i] != null) Destroy(balloes[i]);
+
+        balloes.Clear();
+        proximoY = margemTopo;
+    }
+
+    // Se o pai for o Content do ScrollRect, ajusta a altura pra rolagem funcionar
+    private void AtualizarAlturaDoContent()
+    {
+        RectTransform rt = PaiMensagens() as RectTransform;
+        if (rt == null || scrollRect == null || scrollRect.content != rt) return;
+
+        rt.sizeDelta = new Vector2(rt.sizeDelta.x, proximoY + margemTopo);
+    }
+
+    // Só ajusta a quebra de linha, não mexe no visual do prefab
+    private void PrepararMensagem(GameObject objeto, TextMeshProUGUI tmp)
+    {
+        tmp.textWrappingMode = TextWrappingModes.Normal;
     }
 
     // =========================================================
@@ -405,6 +509,8 @@ public class ComputerDialogueManager : MonoBehaviour
     // =========================================================
     public void LimparChat()
     {
+        LimparMensagens();
+
         if (contentChat == null) return;
 
         for (int i = contentChat.childCount - 1; i >= 0; i--)
@@ -416,14 +522,6 @@ public class ComputerDialogueManager : MonoBehaviour
     // =========================================================
     private void AtualizarLayout()
     {
-        if (contentChat == null) return;
-
-        Canvas.ForceUpdateCanvases();
-
-        RectTransform contentRect = contentChat as RectTransform;
-        if (contentRect != null)
-            LayoutRebuilder.ForceRebuildLayoutImmediate(contentRect);
-
         Canvas.ForceUpdateCanvases();
 
         if (scrollRect != null)
