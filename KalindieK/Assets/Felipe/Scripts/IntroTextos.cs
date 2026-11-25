@@ -4,6 +4,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.Video;
+using TMPro;
 
 public class SequenciaTextos : MonoBehaviour
 {
@@ -11,32 +12,34 @@ public class SequenciaTextos : MonoBehaviour
     public class TextoDoVideo
     {
         public CanvasGroup texto;
-        [Tooltip("Segundo do vídeo em que o texto começa a aparecer")]
+        [Tooltip("Segundo do vï¿½deo em que o texto comeï¿½a a aparecer")]
         public float tempoDeInicio;
     }
 
-    [Header("Textos ANTES do vídeo (com CanvasGroup)")]
+    [Header("Textos ANTES do vï¿½deo (com CanvasGroup)")]
     public List<CanvasGroup> textosIntro;
 
-    [Header("Vídeo")]
+    [Header("Vï¿½deo")]
     public VideoPlayer videoPlayer;
-    [Tooltip("RawImage ou objeto que mostra o vídeo. Fica desativado até o vídeo começar")]
+    [Tooltip("RawImage ou objeto que mostra o vï¿½deo. Fica desativado atï¿½ o vï¿½deo comeï¿½ar")]
     public GameObject telaDoVideo;
 
-    [Header("Textos DURANTE o vídeo (em ordem crescente de tempo)")]
+    [Header("Textos DURANTE o vï¿½deo (em ordem crescente de tempo)")]
     public List<TextoDoVideo> textosDoVideo;
 
-    [Header("Créditos")]
-    [Tooltip("Painel com fundo preto que contém o texto dos créditos. Só aparece depois que o vídeo acabar e sumir")]
+    [Header("Crï¿½ditos")]
+    [Tooltip("Painel com fundo preto que contï¿½m o texto dos crï¿½ditos. Sï¿½ aparece depois que o vï¿½deo acabar e sumir")]
     public GameObject painelCreditos;
-    [Tooltip("RectTransform do texto dos créditos (pivot e anchor no centro)")]
+    [Tooltip("RectTransform do texto dos crï¿½ditos (pivot e anchor no centro)")]
     public RectTransform textoCreditos;
     public float velocidadeCreditos = 80f;   // pixels por segundo
     public float duracaoCreditos = 20f;      // tempo total da rolagem, em segundos
     public bool creditosDescem = false;      // false = sobe (cinema), true = desce
     public float pausaAntesDeSair = 1.0f;    // espera depois que o texto sai da tela
+    [Tooltip("Aproxima o inÃ­cio da tela. Positivo = comeÃ§a mais perto, negativo = mais longe (em pixels)")]
+    public float ajusteInicio = 0f;
 
-    [Header("Configurações de Tempo (em segundos)")]
+    [Header("Configuraï¿½ï¿½es de Tempo (em segundos)")]
     public float tempoParaAparecer = 1.5f;
     public float tempoNaTela = 2.0f;
     public float tempoParaDesaparecer = 1.5f;
@@ -50,7 +53,7 @@ public class SequenciaTextos : MonoBehaviour
 
     void Start()
     {
-        // Esconde tudo no começo
+        // Esconde tudo no comeï¿½o
         foreach (CanvasGroup t in textosIntro)
         {
             if (t != null) { t.alpha = 0f; t.gameObject.SetActive(false); }
@@ -64,11 +67,11 @@ public class SequenciaTextos : MonoBehaviour
         if (telaDoVideo != null) telaDoVideo.SetActive(false);
         if (painelCreditos != null) painelCreditos.SetActive(false);
 
-        // Configura o vídeo
+        // Configura o vï¿½deo
         videoPlayer.playOnAwake = false;
         videoPlayer.isLooping = false;
         videoPlayer.loopPointReached += AoTerminarVideo;
-        videoPlayer.Prepare(); // já vai carregando enquanto os textos rolam
+        videoPlayer.Prepare(); // jï¿½ vai carregando enquanto os textos rolam
 
         StartCoroutine(ExecutarCutscene());
     }
@@ -85,7 +88,7 @@ public class SequenciaTextos : MonoBehaviour
 
     IEnumerator ExecutarCutscene()
     {
-        // ---------- FASE 1: textos de introdução (um por vez) ----------
+        // ---------- FASE 1: textos de introduï¿½ï¿½o (um por vez) ----------
         foreach (CanvasGroup textoAtual in textosIntro)
         {
             if (textoAtual == null) continue;
@@ -93,109 +96,124 @@ public class SequenciaTextos : MonoBehaviour
             yield return new WaitForSeconds(intervaloEntreTextos);
         }
 
-        // ---------- FASE 2: vídeo ----------
+        // ---------- FASE 2: vï¿½deo ----------
         while (!videoPlayer.isPrepared)
             yield return null;
 
         if (telaDoVideo != null) telaDoVideo.SetActive(true);
         videoPlayer.Play();
 
-        // Textos do vídeo, um por vez
+        // Textos do vï¿½deo, um por vez
         StartCoroutine(SequenciaTextosDoVideo());
 
-        // Espera o vídeo terminar de verdade
+        // Espera o vï¿½deo terminar de verdade
         while (!videoAcabou)
             yield return null;
 
-        // ---------- O VÍDEO SOME ----------
+        // ---------- O Vï¿½DEO SOME ----------
         cutsceneEmAndamento = false;
         videoPlayer.Stop();
         videoPlayer.enabled = false;
         if (telaDoVideo != null) telaDoVideo.SetActive(false);
 
-        // Espera 1 frame pra garantir que o vídeo sumiu antes dos créditos
+        // Espera 1 frame pra garantir que o vï¿½deo sumiu antes dos crï¿½ditos
         yield return null;
 
-        // ---------- FASE 3: créditos (só agora aparecem) ----------
+        // ---------- FASE 3: crï¿½ditos (sï¿½ agora aparecem) ----------
         yield return StartCoroutine(RolarCreditos());
 
         // ---------- FIM: volta pro menu ----------
         SceneManager.LoadScene(nomeCenaMenu);
     }
 
-    // Mostra os textos do vídeo um por vez, em ordem
+    // Mostra os textos do vï¿½deo um por vez, em ordem
     IEnumerator SequenciaTextosDoVideo()
     {
         foreach (TextoDoVideo item in textosDoVideo)
         {
             if (item.texto == null) continue;
 
-            // Espera o vídeo chegar no tempo desse texto
+            // Espera o vï¿½deo chegar no tempo desse texto
             while (videoPlayer.time < item.tempoDeInicio)
             {
-                // Se o vídeo acabou antes, para tudo
+                // Se o vï¿½deo acabou antes, para tudo
                 if (!cutsceneEmAndamento || videoAcabou) yield break;
                 yield return null;
             }
 
             if (!cutsceneEmAndamento || videoAcabou) yield break;
 
-            // Só segue quando o texto terminar (fade in, fica, fade out)
+            // Sï¿½ segue quando o texto terminar (fade in, fica, fade out)
             yield return StartCoroutine(MostrarTexto(item.texto));
         }
     }
 
-    // Créditos rolando como no cinema
-    // Créditos rolando como no cinema, até a última linha sair da tela
-    // Créditos rolando como no cinema, durante o tempo definido
+    // CrÃ©ditos rolando sem parar durante "duracaoCreditos" segundos
     IEnumerator RolarCreditos()
     {
         if (painelCreditos == null || textoCreditos == null) yield break;
 
         painelCreditos.SetActive(true);
 
-        // Espera 1 frame pro TextMeshPro/Layout calcular o tamanho real do texto
+        // Anchor no centro e PIVOT NO TOPO: a posiÃ§Ã£o Y passa a ser a do topo do texto
+        textoCreditos.anchorMin = new Vector2(0.5f, 0.5f);
+        textoCreditos.anchorMax = new Vector2(0.5f, 0.5f);
+        textoCreditos.pivot = new Vector2(0.5f, 1f);
+
+        // Texto alinhado no topo, pra nÃ£o ter espaÃ§o vazio antes da primeira linha
+        TMP_Text tmp = textoCreditos.GetComponent<TMP_Text>();
+        if (tmp != null)
+        {
+            tmp.verticalAlignment = VerticalAlignmentOptions.Top;
+            tmp.ForceMeshUpdate();
+        }
+
+        // Espera 1 frame pro layout calcular o tamanho real
         yield return null;
         Canvas.ForceUpdateCanvases();
         LayoutRebuilder.ForceRebuildLayoutImmediate(textoCreditos);
 
-        // Altura real do texto (inclui todas as linhas)
-        float alturaTexto = LayoutUtility.GetPreferredHeight(textoCreditos);
-        if (alturaTexto < textoCreditos.rect.height) alturaTexto = textoCreditos.rect.height;
+        // Altura real do texto (sÃ³ o que ele ocupa)
+        float alturaTexto = tmp != null ? tmp.preferredHeight : LayoutUtility.GetPreferredHeight(textoCreditos);
+        if (alturaTexto <= 0f) alturaTexto = textoCreditos.rect.height;
         textoCreditos.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, alturaTexto);
 
-        // Altura da tela (do painel dos créditos)
         float alturaTela = ((RectTransform)painelCreditos.transform).rect.height;
 
-        // Fora da tela embaixo e fora da tela em cima
-        float yBaixo = -(alturaTela / 2f + alturaTexto / 2f);
-        float yCima = (alturaTela / 2f + alturaTexto / 2f);
+        // Sobe: topo do texto comeÃ§a na borda de baixo da tela
+        //       e termina quando o fim do texto passa da borda de cima
+        float yBaixo = -alturaTela / 2f + ajusteInicio;
+        float yCima = alturaTela / 2f + alturaTexto;
 
         float yInicial = creditosDescem ? yCima : yBaixo;
         float yFinal = creditosDescem ? yBaixo : yCima;
+        float direcao = Mathf.Sign(yFinal - yInicial);
 
         Vector2 pos = textoCreditos.anchoredPosition;
+        pos.x = 0f;
         pos.y = yInicial;
         textoCreditos.anchoredPosition = pos;
 
-        // Desliza do início ao fim em "duracaoCreditos" segundos
-        float tempo = 0f;
-        while (tempo < duracaoCreditos)
+        float tempoTotal = 0f;
+
+        // Roda sem parar atÃ© completar o tempo total
+        while (tempoTotal < duracaoCreditos)
         {
-            tempo += Time.unscaledDeltaTime;
-            pos.y = Mathf.Lerp(yInicial, yFinal, tempo / duracaoCreditos);
+            float dt = Time.unscaledDeltaTime;
+            tempoTotal += dt;
+
+            pos.y += direcao * velocidadeCreditos * dt;
+
+            // Se o texto saiu da tela antes do tempo acabar, recomeÃ§a do inÃ­cio
+            if ((direcao > 0 && pos.y >= yFinal) || (direcao < 0 && pos.y <= yFinal))
+                pos.y = yInicial;
+
             textoCreditos.anchoredPosition = pos;
             yield return null;
         }
 
-        // Garante a posição final exata
-        pos.y = yFinal;
-        textoCreditos.anchoredPosition = pos;
-
         yield return new WaitForSeconds(pausaAntesDeSair);
     }
-
-    // Fade in -> espera -> fade out -> desativa
     IEnumerator MostrarTexto(CanvasGroup texto)
     {
         texto.gameObject.SetActive(true);
