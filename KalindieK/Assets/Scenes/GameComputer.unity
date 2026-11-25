@@ -20650,7 +20650,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Empregado
   totalEmployees: 0
   busyEmployees: 0
-  employeePrice: -50
+  employeePrice: 30
   priceMultiplier: 1.2
   moneyManager: {fileID: 1346579021}
   employeeText: {fileID: 2137969398}
@@ -20713,7 +20713,7 @@ MonoBehaviour:
   textoPosts: {fileID: 1905156496}
   corIncompleto: {r: 1, g: 1, b: 1, a: 1}
   corCompleto: {r: 0, g: 1, b: 0, a: 1}
-  nomeCenaCutscene: Cutscene
+  nomeCenaCutscene: Sala
 --- !u!4 &1804309926
 Transform:
   m_ObjectHideFlags: 0
@@ -21637,7 +21637,7 @@ PrefabInstance:
     - target: {fileID: 5947531020080694469, guid: 97b46d8032cdf0f41835170ec93bd88e, type: 3}
       propertyPath: sistemaSeguroPanel
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1945387241}
     - target: {fileID: 5947531020080694469, guid: 97b46d8032cdf0f41835170ec93bd88e, type: 3}
       propertyPath: 'cells.Array.data[0]'
       value: 
