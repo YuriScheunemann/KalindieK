@@ -83,7 +83,7 @@ public class ComputerDialogueManager : MonoBehaviour
         }
 
         ConfigurarBotoes();
-        GarantirLayoutDoContent();
+        //GarantirLayoutDoContent();
 
         dialogoAtual = dialogo;
 
@@ -110,8 +110,8 @@ public class ComputerDialogueManager : MonoBehaviour
 
         if (btn2Prefab != null)
         {
-            email2 = Instantiate(btn2Prefab, pai, false);
-            email2.transform.localScale = Vector3.one;
+            email2 = Instantiate(btn2Prefab, pai);
+            //email2.transform.localScale = Vector3.one;
             email2.SetActive(true);
         }
         else
@@ -121,8 +121,8 @@ public class ComputerDialogueManager : MonoBehaviour
 
         if (btn1Prefab != null)
         {
-            email1 = Instantiate(btn1Prefab, pai, false);
-            email1.transform.localScale = Vector3.one;
+            email1 = Instantiate(btn1Prefab, pai);
+          //  email1.transform.localScale = Vector3.one;
             email1.SetActive(true);
         }
         else
@@ -221,7 +221,6 @@ public class ComputerDialogueManager : MonoBehaviour
 
         if (textoIA == null)
         {
-            Debug.LogError("CHAT: Não encontrou o TMP da mensagem IA!");
             yield break;
         }
 
@@ -282,20 +281,18 @@ public class ComputerDialogueManager : MonoBehaviour
     {
         if (prefabMensagemIA == null || contentChat == null)
         {
-            Debug.LogError("Prefab Mensagem IA ou Content Chat está NULL!");
             return null;
         }
 
-        GameObject objeto = Instantiate(prefabMensagemIA, contentChat, false);
-        objeto.transform.localScale = Vector3.one;
+        GameObject objeto = Instantiate(prefabMensagemIA/*, contentChat/*, false*/);
+       // objeto.transform.localScale = Vector3.one;
         objeto.SetActive(true);
-        objeto.transform.SetAsLastSibling();
+        objeto.transform.SetParent(paiDoEmail, false);
 
         TextMeshProUGUI tmp = objeto.GetComponentInChildren<TextMeshProUGUI>(true);
 
         if (tmp == null)
         {
-            Debug.LogError("O prefab da mensagem IA não possui TextMeshProUGUI!");
             Destroy(objeto);
             return null;
         }
@@ -310,9 +307,6 @@ public class ComputerDialogueManager : MonoBehaviour
         tmp.color = cor;
 
         AtualizarLayout();
-
-        Debug.Log("MSG IA criada. Filhos no ContentChat: " + contentChat.childCount);
-
         return tmp;
     }
 
@@ -323,20 +317,18 @@ public class ComputerDialogueManager : MonoBehaviour
     {
         if (prefabMensagemJogador == null || contentChat == null)
         {
-            Debug.LogError("Prefab Mensagem Jogador ou Content Chat está NULL!");
             return null;
         }
 
-        GameObject objeto = Instantiate(prefabMensagemJogador, contentChat, false);
-        objeto.transform.localScale = Vector3.one;
-        objeto.SetActive(true);
-        objeto.transform.SetAsLastSibling();
+        GameObject objeto = Instantiate(prefabMensagemJogador/*, contentChat/*, false*/);
+       // objeto.transform.localScale = Vector3.one;
+        objeto.SetActive(true);      
+        objeto.transform.SetParent(paiDoEmail, false);
 
         TextMeshProUGUI tmp = objeto.GetComponentInChildren<TextMeshProUGUI>(true);
 
         if (tmp == null)
         {
-            Debug.LogError("O prefab do jogador não possui TextMeshProUGUI!");
             Destroy(objeto);
             return null;
         }
@@ -346,9 +338,6 @@ public class ComputerDialogueManager : MonoBehaviour
         tmp.text = texto;
 
         AtualizarLayout();
-
-        Debug.Log("MSG JOGADOR criada: '" + texto + "' | Filhos no ContentChat: " + contentChat.childCount);
-
         return tmp;
     }
 
@@ -390,12 +379,12 @@ public class ComputerDialogueManager : MonoBehaviour
     // =========================================================
     private void PrepararMensagem(GameObject objeto, TextMeshProUGUI tmp)
     {
-        objeto.transform.localScale = Vector3.one;
+       // objeto.transform.localScale = Vector3.one;
 
         tmp.textWrappingMode = TextWrappingModes.Normal;
 
         // Se o texto está dentro de um balão (filho), o balão passa a medir o texto
-        if (tmp.gameObject != objeto && objeto.GetComponent<LayoutGroup>() == null)
+       /* if (tmp.gameObject != objeto && objeto.GetComponent<LayoutGroup>() == null)
         {
             VerticalLayoutGroup vlg = objeto.AddComponent<VerticalLayoutGroup>();
             vlg.childControlWidth = true;
@@ -408,7 +397,7 @@ public class ComputerDialogueManager : MonoBehaviour
         // Altura mínima, pra nunca ficar invisível
         LayoutElement le = objeto.GetComponent<LayoutElement>();
         if (le == null) le = objeto.AddComponent<LayoutElement>();
-        if (le.minHeight < 40f) le.minHeight = 40f;
+        if (le.minHeight < 40f) le.minHeight = 40f;*/
     }
 
     // =========================================================
