@@ -91,21 +91,18 @@ public class PostsLoad : MonoBehaviour
         {
             postIndexList._commentsIndexTxtList = imageAndCommentsPost.CommentsIndexList;
             postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
-            print("AlreadySavedCOMENTS: " + postIndexList._alreadySavedComments.Count);
             for (int i = 0; i < postIndexList.commentsTxt.Count; i++)
             {
-                postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
                 postIndexList._commentsRandomizerList[i].canAddComment = false;
-                print("LoadGameCOMMENTSBOol: " + postIndexList._alreadySavedComments[i]);
+                postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
                 int index = postIndexList._commentsIndexTxtList[i];
                 postIndexList.commentsTxt[i].text = commentsSO.comments[index];
-                print("LoadGameCOMMENTSInt: " + postIndexList._commentsIndexTxtList[i]);
+
             }
         }
         if (!_congfig.newGameImages)
         {
-            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
-            print("AlreadySavedCOMENTS: " + postIndexList._alreadySavedComments.Count);
+            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;           
             for (int i = 0; i < postIndexList.imageIndexsList.Count; i++)
             {
                 int index = postIndexList.imageIndexsList[i];

@@ -15,15 +15,15 @@ public class CommentsRandomizer : MonoBehaviour
     private int _commentIndex;   
     private void Start()
     {
-        _postIndexList = PostIndexList.Instance;
+       // _postIndexList = PostIndexList.Instance;
+        PostIndexList.Instance._commentsRandomizerList.Add(this);
+        PostIndexList.Instance.commentsTxt.Add(commentText);
         _config.newGameComments = false;
         if (canAddComment)
         {
-            _postIndexList._alreadySavedComments.Add(alreadySaved);
-            _postIndexList._commentsIndexTxtList.Add(_commentIndex);
-        }
-        _postIndexList._commentsRandomizerList.Add(this);       
-        _postIndexList.commentsTxt.Add(commentText);         
+            PostIndexList.Instance._alreadySavedComments.Add(alreadySaved);
+            PostIndexList.Instance._commentsIndexTxtList.Add(_commentIndex);
+        }           
         print(alreadySaved + "Before");     
         if (!alreadySaved)
         {
