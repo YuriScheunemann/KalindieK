@@ -6,11 +6,11 @@ using TMPro;
 public class EndGameQuest : MonoBehaviour
 {
     [Header("Requisitos")]
-    public int postsNecessarios = 10;       
+    public int postsNecessarios = 10;
     public float dinheiroNecessario = 1500f;
     public int empregadosNecessarios = 15;
 
-    [Header("Referências")]
+    [Header("Referï¿½ncias")]
     public Empregado empregado;
     public MoneyManager moneyManager;
     [SerializeField] private PostsMoneyScriptableObjects scriptableObjects;
@@ -42,8 +42,8 @@ public class EndGameQuest : MonoBehaviour
     void Update()
     {
         // valores atuais
-        float dinheiroAtual = scriptableObjects != null
-            ? scriptableObjects.moneyAtualizated : 0f;
+        float dinheiroAtual = (moneyManager != null && moneyManager.moneyData != null)
+        ? moneyManager.moneyData.moneyAtualizated : 0f;
 
         int empregadosAtual = empregado != null
             ? empregado.totalEmployees : 0;
@@ -63,19 +63,19 @@ public class EndGameQuest : MonoBehaviour
             $"{postsAtual}/{postsNecessarios}",
             postsAtual >= postsNecessarios);
 
-        // libera o botão
+        // libera o botï¿½o
         if (liberado) return;
 
         if (dinheiroAtual >= dinheiroNecessario &&
             empregadosAtual >= empregadosNecessarios &&
             postsAtual >= postsNecessarios)
         {
-            liberado = true; // trava: o botão não some se o player gastar dinheiro depois
+            liberado = true; // trava: o botï¿½o nï¿½o some se o player gastar dinheiro depois
 
             if (botaoFinal != null)
                 botaoFinal.gameObject.SetActive(true);
 
-            Debug.Log("Condições do final cumpridas!");
+            Debug.Log("Condiï¿½ï¿½es do final cumpridas!");
         }
     }
 

@@ -1,0 +1,116 @@
+using UnityEngine;
+using TMPro;
+using System.Collections;
+using UnityEngine.UI;
+
+public class MissaoNotificacao : MonoBehaviour
+{
+    [Header("Referências")]
+    public Empregado empregado;
+    public MoneyManager moneyManager;
+
+    [Header("UI da Notificação")]
+    public GameObject painelNotificacao;
+    public Button botaoEntregar;
+    public TextMeshProUGUI textoNotificacao;
+
+    [Header("Feedback")]
+    public TextMeshProUGUI feedbackText;
+    public float feedbackDuration = 2f;
+
+    [Header("Tempos")]
+    public float intervaloNotificacao = 20f;   // a cada quantos segundos aparece
+    public float tempoMissao = 10f;            // tempo até o empregado voltar e pagar
+    public float tempoParaAceitar = 8f;        // tempo que a notificação fica na tela (0 = infinito)
+
+    [Header("Recompensa")]
+    public float recompensa = 150f;
+
+    private bool notificacaoAtiva = false;
+    private Coroutine rotinaExpirar;
+
+    void Start()
+    {
+        painelNotificacao.SetActive(false);
+        botaoEntregar.onClick.AddListener(AoClicarEntregar);
+
+        StartCoroutine(LoopNotificacoes());
+    }
+
+    IEnumerator LoopNotificacoes()
+    {
+        while (true)
+        {
+            yield return new WaitForSeconds(intervaloNotificacao);
+
+            // Não empilha notificações
+            if (!notificacaoAtiva)
+                MostrarNotificacao();
+        }
+    }
+
+    void MostrarNotificacao()
+    {
+        notificacaoAtiva = true;
+        painelNotificacao.SetActive(true);
+
+        if (textoNotificacao != null)
+            textoNotificacao.text = $"Nova missão! Envie 1 empregado ({tempoMissao:F0}s) e ganhe ${recompensa:F0}";
+
+        if (tempoParaAceitar > 0)
+            rotinaExpirar = StartCoroutine(ExpirarNotificacao());
+    }
+
+    IEnumerator ExpirarNotificacao()
+    {
+        yield return new WaitForSeconds(tempoParaAceitar);
+        FecharNotificacao();
+    }
+
+    void FecharNotificacao()
+    {
+        if (rotinaExpirar != null)
+        {
+            StopCoroutine(rotinaExpirar);
+            rotinaExpirar = null;
+        }
+
+        painelNotificacao.SetActive(false);
+        notificacaoAtiva = false;
+    }
+
+    void AoClicarEntregar()
+    {
+        // Só fecha o painel se conseguiu pegar um empregado livre
+        if (empregado.TryUseEmployee())
+        {
+            FecharNotificacao();
+            StartCoroutine(MissaoRoutine());
+        }
+        // Se não tinha empregado livre, o Empregado já mostra "Sem empregados livres!"
+        // e o painel continua aberto até expirar.
+    }
+
+    IEnumerator MissaoRoutine()
+    {
+        yield return new WaitForSeconds(tempoMissao);
+
+        empregado.ReleaseEmployee();
+        moneyManager.AddMoney(recompensa);
+
+        ShowFeedback($"Missão concluída! +${recompensa:F0}");
+    }
+
+    void ShowFeedback(string msg)
+    {
+        if (feedbackText != null)
+            StartCoroutine(FeedbackRoutine(msg));
+    }
+
+    IEnumerator FeedbackRoutine(string msg)
+    {
+        feedbackText.text = msg;
+        yield return new WaitForSeconds(feedbackDuration);
+        feedbackText.text = "";
+    }
+}
