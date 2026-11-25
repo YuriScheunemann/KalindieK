@@ -113,12 +113,16 @@ public class PostsLoad : MonoBehaviour
                 RandomImage randomImage = postIndexList.imageScript[i];
                 postIndexList.LoadImages(imageSprite, index, randomImage);
             }
-        }           
+        }
     }
     public void LoadBTNs()
     {
         for (int i = 0; i < GameController.Instance.postCount; i++)
-        {         
+        {
+            if (postIndexList.postBtns.Count <= i)
+            {
+                return;
+            }
             postIndexList.postButtonList[i].gameObject.SetActive(postIndexList.postBtns[i]);
             postIndexList.viewObject[i].SetActive(!postIndexList.postBtns[i]);
         }

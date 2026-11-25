@@ -89,8 +89,8 @@ public class LikeAndDislike : MonoBehaviour
         likeCapIndex.Add(likesCap);
         if (upgradeManager.AvaliationsOn == true)
         {
-            likesTxt = likesIndexList[likesIndexList.Count];
-            dislikesTxt = dislikesIndexList[dislikesIndexList.Count];
+            likesTxt = likesIndexList[likesIndexList.Count-1];
+            dislikesTxt = dislikesIndexList[dislikesIndexList.Count-1];
             UpdateUi();
 
             StartCoroutine(LikePerSecond());
