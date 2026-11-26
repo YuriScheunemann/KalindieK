@@ -256,7 +256,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1026315736551111888}
   m_HandleRect: {fileID: 5783000908603946122}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -821,7 +821,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6114479935947354906}
-  - {fileID: 3496354778515262043}
+  - {fileID: 245598499644810056}
   m_Father: {fileID: 3158057929109241277}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -992,6 +992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PostAddictionInScroller
   PostBtn: {fileID: 5731951291003510881, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+  viewSystemActive: 0
 --- !u!1 &9085563614254505180
 GameObject:
   m_ObjectHideFlags: 0
@@ -1222,12 +1223,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Money
-  Configuration: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
-  moneyWinPerButton: 15.1
   viewsPerButton: 0
-  avaliationPerButton: 0
-  viewsSystem: {fileID: 0}
+  moneyWinPerButton: 15.1
   viewsCap: 586
+  avaliationLikeCap: 5.5
+  avaliationDislikeCap: 1.5
+  listener: {fileID: 0}
+  clickSound: {fileID: 0}
+  viewsIdentificator: {fileID: 0}
+  activeConfig: {fileID: 0}
+  commentBtn: {fileID: 0}
+  avaliationObject: {fileID: 0}
 --- !u!1001 &5010664549985130694
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1236,6 +1242,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4703618794206580193}
     m_Modifications:
+    - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5731951291003510881, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
       propertyPath: m_Name
       value: Posts
@@ -1343,25 +1365,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 8434389953854952093, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-      insertIndex: 2
+    - targetCorrespondingSourceObject: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+      insertIndex: -1
       addedObject: {fileID: 7623348699995926192}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
---- !u!114 &215305146907511346 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 5149195745093341940, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-  m_PrefabInstance: {fileID: 5010664549985130694}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 714c7704ffd024b4d99c650b72daeabf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Money
---- !u!224 &3496354778515262043 stripped
+--- !u!224 &245598499644810056 stripped
 RectTransform:
-  m_CorrespondingSourceObject: {fileID: 8434389953854952093, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
+  m_CorrespondingSourceObject: {fileID: 5107643091531283342, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
   m_PrefabInstance: {fileID: 5010664549985130694}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &9183647223572892408
@@ -1370,16 +1381,12 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 3496354778515262043}
+    m_TransformParent: {fileID: 245598499644810056}
     m_Modifications:
     - target: {fileID: 1182731108487583949, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
       propertyPath: ViewsCap
       value: 265
       objectReference: {fileID: 0}
-    - target: {fileID: 1182731108487583949, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
-      propertyPath: postButton
-      value: 
-      objectReference: {fileID: 215305146907511346}
     - target: {fileID: 1182731108487583949, guid: 7b7cf51b35057204f9fd9cffd984a11f, type: 3}
       propertyPath: viewPertick
       value: 3
