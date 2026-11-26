@@ -19,6 +19,9 @@ public class PCButton : MonoBehaviour
     [Header("UI do Menu")]
     [SerializeField] private GameObject menuUIGroup;
 
+    [Header("Painel de Botões")]
+    [SerializeField] private GameObject painelBotoes; // painel com Play + Sair
+
     [Header("Créditos")]
     [SerializeField] private GameObject creditsPanel;
     [SerializeField] private float tempoMostrandoCreditos = 4f;
@@ -40,6 +43,9 @@ public class PCButton : MonoBehaviour
             fadeCanvasGroup.blocksRaycasts = false;
         }
 
+        if (painelBotoes != null)
+            painelBotoes.SetActive(false);
+
         if (creditsPanel != null)
             creditsPanel.SetActive(false);
 
@@ -54,10 +60,11 @@ public class PCButton : MonoBehaviour
 
         if (Input.anyKeyDown)
         {
-            jaIniciou = true;
             podeApertarTecla = false;
 
-            StartCoroutine(SequenciaDeInicio());
+            // Em vez de iniciar direto, só mostra o painel
+            if (painelBotoes != null)
+                painelBotoes.SetActive(true);
         }
     }
 
@@ -74,7 +81,30 @@ public class PCButton : MonoBehaviour
     public void DesativarCanvas()
     {
         podeApertarTecla = false;
+
+        if (painelBotoes != null)
+            painelBotoes.SetActive(false);
     }
+
+
+    public void BotaoPlay()
+    {
+        if (jaIniciou)
+            return;
+
+        jaIniciou = true;
+
+        if (painelBotoes != null)
+            painelBotoes.SetActive(false);
+
+        StartCoroutine(SequenciaDeInicio());
+    }
+
+    public void BotaoSave()
+    {
+        
+    }
+
 
     private IEnumerator EsperarSoltarInput()
     {
