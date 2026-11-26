@@ -1,7 +1,24 @@
 using UnityEngine;
 using TMPro;
 using System.Collections;
+using System.IO;
 
+[System.Serializable]
+public class Advertising
+{
+    public int totalEmployees;
+    public int busyEmployees;    
+    public bool _newGame = true;
+    public Advertising(int totalEmployees, int busyEmployees, bool newGame)
+    {
+        this.totalEmployees = totalEmployees;
+        this.busyEmployees = busyEmployees;        
+        _newGame = newGame;
+    }
+    public int TotalEmployees { get => totalEmployees; }
+    public int BusyEmployees { get => busyEmployees; }  
+    public bool NewGame { get => _newGame; }
+}
 public class Empregado : MonoBehaviour
 {
     private bool virusTriggered = false;
@@ -22,6 +39,8 @@ public class Empregado : MonoBehaviour
     [Header("Feedback")]
     public TextMeshProUGUI feedbackText;
     public float feedbackDuration = 2f;
+
+    [SerializeField] private PostsMoneyScriptableObjects _config;
 
     void Start()
     {
@@ -127,7 +146,7 @@ public class Empregado : MonoBehaviour
         if (employeeText != null)
         {
             employeeText.text =
-                $"Propagandas: {totalEmployees} ({busyEmployees} sites lançados)";
+                $"Propagandas: {totalEmployees} ({busyEmployees} propagandas lançados)";
         }
 
         if (priceText != null)
@@ -156,5 +175,17 @@ public class Empregado : MonoBehaviour
         );
 
         feedbackText.text = "";
+    }
+    void SaveAdvertising()
+    {
+        Advertising advertising = new Advertising(totalEmployees, busyEmployees, _config.newGame);
+        string json = JsonUtility.ToJson(advertising);
+        string path = Application.persistentDataPath + "/money.json";
+        File.WriteAllText(path, json);
+    }
+    void LoadAdvertising()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/money.json");
+        Advertising advertising = JsonUtility.FromJson<Advertising>(json);
     }
 }
