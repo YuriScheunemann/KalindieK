@@ -17,23 +17,21 @@ public class RandomImage : MonoBehaviour
     [SerializeField] private GameObject _moneyBtn;
 
     private void Start()
-    {
-       /* bool _moneyBTN = _moneyBtn;
-        yield return new WaitForSeconds(0.1f);*/
-        print("RandomImage Start: " + isImageLoaded);
+    {      
         if (!isImageLoaded)
         {
             _config.newGameImages = false;
             PostIndexList.Instance.imageScript.Add(this);
             PostIndexList.Instance.imageList.Add(postImage);
+            PostIndexList.Instance.imageGameObject.Add(gameObject);
             PostIndexList.Instance.NewImage();
             isImageLoaded = true;
             PostIndexList.Instance.alreadyLoadedImage.Add(isImageLoaded);
         }
-        if (_moneyBtn.activeSelf)
+      /*  if (_moneyBtn.activeSelf)
             gameObject.SetActive(false);
         else
-            gameObject.SetActive(true);
+            gameObject.SetActive(true);*/
         // yield return new WaitForSeconds(0.1f);
         /*  if (isImageLoaded == false)
           {
