@@ -6,8 +6,6 @@ using UnityEngine.UI;
 public class PostIndexList : MonoBehaviour
 {
     public static PostIndexList Instance;
-    [SerializeField] private TypeOfPost typeOfPost;
-
     [Header("Image")]
     public List<bool> alreadyLoadedImage = new List<bool>();
     public List<Image> imageList = new List<Image>();
@@ -34,23 +32,7 @@ public class PostIndexList : MonoBehaviour
     {
         Instance = this;
     }
-    public void NewImage()
-    {
-        typeOfPost = (TypeOfPost)Random.Range(0, 1);
-        if (typeOfPost == TypeOfPost.Image)
-        {
-            imageList[imageList.Count - 1].sprite = _spriteImage[Random.Range(0, _spriteImage.Length)];
-            print(imageList[imageList.Count - 1].sprite.name + "  Sprite");
-        }
-        if (typeOfPost == TypeOfPost.Video)
-        {
-            imageList[imageList.Count - 1].sprite = _spriteVideo[Random.Range(0, _spriteVideo.Length)];
-        }
-        if (typeOfPost == TypeOfPost.Music)
-        {
-            imageList[imageList.Count - 1].sprite = _spriteMusic[Random.Range(0, _spriteMusic.Length)];
-        }
-    }
+   
     public void LoadImages(Image image, int indexImage, RandomImage randomImage)
     {
         print(postButtonList.Count + " POSTBUTTONLISTCOUNT");

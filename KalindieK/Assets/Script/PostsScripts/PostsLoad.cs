@@ -76,8 +76,7 @@ public class PostsLoad : MonoBehaviour
             {
                 if (postIndexList._commentsRandomizerList.Count <= postIndexList._alreadySavedComments.Count)
                 {
-                    postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
-                    Debug.LogWarning(postIndexList._alreadySavedComments[i] + " ALREADYSAVECOMMENTS");
+                    postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];                    
                     if (postIndexList._alreadySavedComments[i] == true)
                     {
                         int index = postIndexList._commentsIndexTxtList[i];
@@ -96,6 +95,7 @@ public class PostsLoad : MonoBehaviour
         _congfig.newGameLoadPost = imageAndCommentsPost.NewGameLoadPost;
         if (!_congfig.newGameImages)
         {
+            postIndexList.imageIndexsList = imageAndCommentsPost.imageIndexsList;
             postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
             for (int i = 0; i < postIndexList.imageIndexsList.Count; i++)
             {
