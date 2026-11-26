@@ -16,6 +16,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newGameAvaliation = true;
     public bool newGameComments = true;
     public bool newGameLoadPost = true;
+    public bool newGameQuest = true;
     private void OnEnable()
     {      
         if (newGame == true)

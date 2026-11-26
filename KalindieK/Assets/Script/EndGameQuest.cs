@@ -3,6 +3,29 @@ using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
 using DG.Tweening;
+using System.IO;
+using System.Collections.Generic;
+using System.Collections;
+
+[System.Serializable]
+public class LastQuest
+{
+    public float dinheiroAtual;
+    public int empregadosAtual;
+    public int postsAtual;
+    public bool _newGame = true;
+    public LastQuest(float dinheiroAtual, int empregadosAtual, int postsAtual, bool newGame)
+    {
+        this.dinheiroAtual = dinheiroAtual;
+        this.empregadosAtual = empregadosAtual;
+        this.postsAtual = postsAtual;
+        _newGame = newGame;
+    }
+    public float MoneyAtualizated { get => dinheiroAtual; }
+    public int MoneyInBank { get => empregadosAtual; }
+    public int MoneyWinPerButtonMax { get => postsAtual; }
+    public bool NewGame { get => _newGame; }
+}
 
 public class EndGameQuest : MonoBehaviour
 {
@@ -19,7 +42,7 @@ public class EndGameQuest : MonoBehaviour
     [Header("Referências")]
     public Empregado empregado;
     public MoneyManager moneyManager;
-    [SerializeField] private PostsMoneyScriptableObjects scriptableObjects;
+    [SerializeField] private PostsMoneyScriptableObjects _config;
     public Button botaoFinal;
 
     [Header("Painel")]
@@ -49,8 +72,18 @@ public class EndGameQuest : MonoBehaviour
     private Vector2 posicaoFechada;
     private Tween tweenPainel;
 
+    [Header("ActualValues")]
+    float dinheiroAtual;
+    int empregadosAtual;
+    int postsAtual;
+    bool _canSave;
     void Start()
     {
+        if (!_config.newGameQuest)
+            LoadQuest();
+        else
+            _config.newGameQuest = false;
+
         if (botaoFinal != null)
         {
             botaoFinal.gameObject.SetActive(false);
@@ -164,22 +197,25 @@ public class EndGameQuest : MonoBehaviour
     void Update()
     {
         // só roda depois que os diálogos terminarem
+        if (_canSave)
+            StartCoroutine(saveCooldown());
+
         if (!questAtiva) return;
 
-        float dinheiroAtual = (moneyManager != null && moneyManager.moneyData != null)
-            ? moneyManager.moneyData.moneyAtualizated : 0f;
+        dinheiroAtual = (moneyManager != null && moneyManager.moneyData != null)
+           ? moneyManager.moneyData.moneyAtualizated : 0f;
 
-        int empregadosAtual = empregado != null
-            ? empregado.totalEmployees : 0;
+        empregadosAtual = empregado != null
+           ? empregado.totalEmployees : 0;
 
-        int postsAtual = GameController.Instance != null
-            ? GameController.Instance.postCount : 0;
+        postsAtual = GameController.Instance != null
+           ? GameController.Instance.postCount : 0;
 
         AtualizarTexto(textoDinheiro, "Dinheiro",
             $"${dinheiroAtual:F0}/{dinheiroNecessario:F0}",
             dinheiroAtual >= dinheiroNecessario);
 
-        AtualizarTexto(textoEmpregados, "Empregados",
+        AtualizarTexto(textoEmpregados, "Propagandas",
             $"{empregadosAtual}/{empregadosNecessarios}",
             empregadosAtual >= empregadosNecessarios);
 
@@ -213,5 +249,29 @@ public class EndGameQuest : MonoBehaviour
     void IrParaCutscene()
     {
         SceneManager.LoadScene(nomeCenaCutscene);
+    }
+    private void SaveQuest()
+    {
+        LastQuest lastQuest = new LastQuest(dinheiroAtual, empregadosAtual, postsAtual, _config.newGame);
+        string json = JsonUtility.ToJson(lastQuest);
+        string path = Application.persistentDataPath + "/quest.json";
+        File.WriteAllText(path, json);
+    }
+    private void LoadQuest()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/quest.json");
+        LastQuest lastQuest = JsonUtility.FromJson<LastQuest>(json);
+        dinheiroAtual = lastQuest.dinheiroAtual;
+        empregadosAtual = lastQuest.empregadosAtual;
+        postsAtual = lastQuest.postsAtual;
+    }
+    private IEnumerator saveCooldown()
+    {
+        bool _canSavewIE = false;
+        _canSave = _canSavewIE;
+        SaveQuest();
+        yield return new WaitForSeconds(5f);
+        _canSavewIE = true;
+        _canSave = _canSavewIE;
     }
 }
