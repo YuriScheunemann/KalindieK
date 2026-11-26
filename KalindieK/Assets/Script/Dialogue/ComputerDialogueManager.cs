@@ -1,4 +1,3 @@
-
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -7,6 +6,10 @@ using UnityEngine.UI;
 
 public class ComputerDialogueManager : MonoBehaviour
 {
+    // Disparado quando um diálogo termina (última resposta, sem próximo diálogo)
+    public event System.Action OnDialogoConcluido;
+    public bool PainelAberto => painelDialogo != null && painelDialogo.activeSelf;
+
     [Header("Painel")]
     [SerializeField] private GameObject painelDialogo;
 
@@ -276,6 +279,11 @@ public class ComputerDialogueManager : MonoBehaviour
         {
             yield return new WaitForSeconds(0.3f);
             AbrirProximoDialogoSemApagar(opcao.proximoDialogo);
+        }
+        else
+        {
+            // não tem próximo diálogo: esse diálogo terminou
+            OnDialogoConcluido?.Invoke();
         }
     }
 

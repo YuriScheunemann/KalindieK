@@ -8,10 +8,12 @@ public class MissaoNotificacao : MonoBehaviour
     [Header("Referências")]
     public Empregado empregado;
     public MoneyManager moneyManager;
+    public ComputerDialogueManager dialogueManager;   // pra saber se o email está aberto
 
     [Header("UI da Notificação")]
     public GameObject painelNotificacao;
     public Button botaoEntregar;
+    public Button botaoFechar;
     public TextMeshProUGUI textoNotificacao;
 
     [Header("Feedback")]
@@ -29,12 +31,24 @@ public class MissaoNotificacao : MonoBehaviour
     private bool notificacaoAtiva = false;
     private Coroutine rotinaExpirar;
 
+    private bool EmailAberto => dialogueManager != null && dialogueManager.PainelAberto;
+
     void Start()
     {
         painelNotificacao.SetActive(false);
         botaoEntregar.onClick.AddListener(AoClicarEntregar);
 
+        if (botaoFechar != null)
+            botaoFechar.onClick.AddListener(FecharNotificacao);
+
         StartCoroutine(LoopNotificacoes());
+    }
+
+    void Update()
+    {
+        // se o player abrir o email com a notificação na tela, ela some
+        if (notificacaoAtiva && EmailAberto)
+            FecharNotificacao();
     }
 
     IEnumerator LoopNotificacoes()
@@ -42,6 +56,10 @@ public class MissaoNotificacao : MonoBehaviour
         while (true)
         {
             yield return new WaitForSeconds(intervaloNotificacao);
+
+            // espera o player sair do email antes de mostrar
+            while (EmailAberto)
+                yield return null;
 
             // Não empilha notificações
             if (!notificacaoAtiva)
@@ -51,6 +69,8 @@ public class MissaoNotificacao : MonoBehaviour
 
     void MostrarNotificacao()
     {
+        if (EmailAberto) return;
+
         notificacaoAtiva = true;
         painelNotificacao.SetActive(true);
 
@@ -67,7 +87,7 @@ public class MissaoNotificacao : MonoBehaviour
         FecharNotificacao();
     }
 
-    void FecharNotificacao()
+    public void FecharNotificacao()
     {
         if (rotinaExpirar != null)
         {
