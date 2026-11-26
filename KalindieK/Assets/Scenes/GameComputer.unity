@@ -26177,6 +26177,7 @@ MonoBehaviour:
   _commentsIndexTxtList: 
   _alreadySavedComments: 
   _commentsRandomizerList: []
+  _postLoad: {fileID: 8950075604578928878}
 --- !u!1001 &8964227601394585409
 PrefabInstance:
   m_ObjectHideFlags: 0

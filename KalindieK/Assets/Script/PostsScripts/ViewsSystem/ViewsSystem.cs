@@ -172,11 +172,14 @@ public class ViewsSystem : MonoBehaviour
     {
         for (int i = 0; i < GameController.Instance.postCount; i++)
         {
+            if (GameController.Instance.postCount <= viewsList.Count) 
+            { 
             int viewCap = 90 + 50 * i;
             if (viewsList != null)
-            {               
+            {
                 viewsList[i].text = $"Views: {viewCap.ToString("F0")}";
-            }           
+            }
+        }
         }
     }
 }
