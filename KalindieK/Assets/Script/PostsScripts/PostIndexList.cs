@@ -8,7 +8,7 @@ public class PostIndexList : MonoBehaviour
     public static PostIndexList Instance;
     [SerializeField] private TypeOfPost typeOfPost;
 
-    [Header("Image")]   
+    [Header("Image")]
     public List<bool> alreadyLoadedImage = new List<bool>();
     public List<Image> imageList = new List<Image>();
     public List<int> imageIndexsList = new List<int>();
@@ -28,25 +28,26 @@ public class PostIndexList : MonoBehaviour
     public List<bool> _alreadySavedComments = new List<bool>();
     public List<CommentsRandomizer> _commentsRandomizerList = new List<CommentsRandomizer>();
 
+    [SerializeField] private PostsLoad _postLoad;
     private void Awake()
     {
-        Instance = this;      
-    }   
+        Instance = this;
+    }
     public void NewImage()
     {
         typeOfPost = (TypeOfPost)Random.Range(0, 1);
         if (typeOfPost == TypeOfPost.Image)
         {
-            imageList[imageList.Count-1].sprite = _spriteImage[Random.Range(0, _spriteImage.Length)];  
+            imageList[imageList.Count - 1].sprite = _spriteImage[Random.Range(0, _spriteImage.Length)];
             print(imageList[imageList.Count - 1].sprite.name + "  Sprite");
         }
         if (typeOfPost == TypeOfPost.Video)
         {
-            imageList[imageList.Count - 1].sprite = _spriteVideo[Random.Range(0, _spriteVideo.Length)];       
+            imageList[imageList.Count - 1].sprite = _spriteVideo[Random.Range(0, _spriteVideo.Length)];
         }
         if (typeOfPost == TypeOfPost.Music)
         {
-            imageList[imageList.Count - 1].sprite = _spriteMusic[Random.Range(0, _spriteMusic.Length)];       
+            imageList[imageList.Count - 1].sprite = _spriteMusic[Random.Range(0, _spriteMusic.Length)];
         }
     }
     public void LoadImages(Image image, int indexImage, RandomImage randomImage)
@@ -54,7 +55,19 @@ public class PostIndexList : MonoBehaviour
         print(postButtonList.Count + " POSTBUTTONLISTCOUNT");
         print(postBtns.Count + " IMAGELISTCOUNT");
         image.sprite = _spriteImage[indexImage];
-        randomImage.isImageLoaded = true;      
+        randomImage.isImageLoaded = true;
         print(randomImage.isImageLoaded + "  isImageLoaded");
-    }  
+    }
+    public void PostLoadComments()
+    {
+        _postLoad.LoadGameComments();
+    }
+    public void PostLoadImages()
+    {
+        _postLoad.LoadImages();
+    }
+    public void PostSave()
+    {
+        _postLoad.SaveGamePostThings();
+    }
 }

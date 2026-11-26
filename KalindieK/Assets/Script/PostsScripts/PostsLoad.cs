@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
+using System.Xml.Serialization;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -48,41 +49,21 @@ public class PostsLoad : MonoBehaviour
         if (_congfig.newGameLoadPost)
         {
             File.Delete(Application.persistentDataPath + "/postLoad.json");
-            _congfig.newGameLoadPost = false;/*
-            postIndexList.imageIndexsList.Clear();
-            postIndexList.postBtns.Clear();
-            postIndexList._commentsIndexTxtList.Clear();
-            postIndexList._alreadySavedComments.Clear();*/
-        }
-        else
-        {
-            if (File.Exists(Application.persistentDataPath + "/postLoad.json"))
-            {
-                LoadGameImage();
-                print("Arquivo de post carregado com sucesso!");
-            }
-            else
-            {
-                SaveGameImage();
-                print("Arquivo de post criado com sucesso!");
-            }
+            /*
+              postIndexList.imageIndexsList.Clear();
+              postIndexList.postBtns.Clear();
+              postIndexList._commentsIndexTxtList.Clear();
+              postIndexList._alreadySavedComments.Clear();*/
         }
     }
-    private void Update()
-    {
-        if (_canSave)
-        {
-            StartCoroutine(SaveComments());
-        }
-    }
-    private void SaveGameImage()
+    public void SaveGamePostThings()
     {
         PostThings imageAndCommentsPost = new PostThings(postIndexList.imageIndexsList, postIndexList.postBtns, postIndexList._commentsIndexTxtList, postIndexList._alreadySavedComments, _congfig.newGameImages, _congfig.newGameLoadPost);
         string json = JsonUtility.ToJson(imageAndCommentsPost);
         string path = Application.persistentDataPath + "/postLoad.json";
         File.WriteAllText(path, json);
     }
-    private void LoadGameImage()
+    public void LoadGameComments()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/postLoad.json");
         PostThings imageAndCommentsPost = JsonUtility.FromJson<PostThings>(json);
@@ -93,16 +74,29 @@ public class PostsLoad : MonoBehaviour
             postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
             for (int i = 0; i < postIndexList.commentsTxt.Count; i++)
             {
-                postIndexList._commentsRandomizerList[i].canAddComment = false;
-                postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
-                int index = postIndexList._commentsIndexTxtList[i];
-                postIndexList.commentsTxt[i].text = commentsSO.comments[index];
+                if (postIndexList._commentsRandomizerList.Count <= postIndexList._alreadySavedComments.Count)
+                {
+                    postIndexList._commentsRandomizerList[i].alreadySaved = postIndexList._alreadySavedComments[i];
+                    Debug.LogWarning(postIndexList._alreadySavedComments[i] + " ALREADYSAVECOMMENTS");
+                    if (postIndexList._alreadySavedComments[i] == true)
+                    {
+                        int index = postIndexList._commentsIndexTxtList[i];
+                        postIndexList.commentsTxt[i].text = commentsSO.comments[index];
+                    }
+                }
 
             }
         }
+
+    }
+    public void LoadImages()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/postLoad.json");
+        PostThings imageAndCommentsPost = JsonUtility.FromJson<PostThings>(json);
+        _congfig.newGameLoadPost = imageAndCommentsPost.NewGameLoadPost;
         if (!_congfig.newGameImages)
         {
-            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;           
+            postIndexList._alreadySavedComments = imageAndCommentsPost.AlreadySavedComments;
             for (int i = 0; i < postIndexList.imageIndexsList.Count; i++)
             {
                 int index = postIndexList.imageIndexsList[i];
@@ -123,12 +117,5 @@ public class PostsLoad : MonoBehaviour
             postIndexList.postButtonList[i].gameObject.SetActive(postIndexList.postBtns[i]);
             postIndexList.viewObject[i].SetActive(!postIndexList.postBtns[i]);
         }
-    }
-    private IEnumerator SaveComments()
-    {
-        _canSave = false;
-        SaveGameImage();
-        yield return new WaitForSeconds(3f);
-        _canSave = true;
     }
 }
