@@ -16,10 +16,10 @@ public class ViewsIdentificator : MonoBehaviour
         gameObject.SetActive(_isAddedToList);
         _system.viewsList.Add(_viewsText);
         _system.AtualizateViewString();
-        /*if ( _moneyBtn.activeSelf)
+       if ( _moneyBtn.activeSelf)
             gameObject.SetActive(false);
         else 
-            gameObject.SetActive(true);*/
+            gameObject.SetActive(true);
     }
     public void Posted()
     {       
