@@ -11,6 +11,7 @@ public class PostIndexList : MonoBehaviour
     [Header("Image")]
     public List<bool> alreadyLoadedImage = new List<bool>();
     public List<Image> imageList = new List<Image>();
+    public List<GameObject> imageGameObject = new List<GameObject>();
     public List<int> imageIndexsList = new List<int>();
     public List<RandomImage> imageScript = new List<RandomImage>();
     [SerializeField] private Sprite[] _spriteImage;
