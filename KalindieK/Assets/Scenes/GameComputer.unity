@@ -21226,7 +21226,7 @@ MonoBehaviour:
   priceText: {fileID: 926552117}
   feedbackText: {fileID: 0}
   feedbackDuration: 2
-  _config: {fileID: 0}
+  _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
 --- !u!4 &1801130267
 Transform:
   m_ObjectHideFlags: 0

@@ -41,15 +41,24 @@ public class Empregado : MonoBehaviour
     public float feedbackDuration = 2f;
 
     [SerializeField] private PostsMoneyScriptableObjects _config;
+    private bool _canSave = true;
 
     void Start()
     {
-        UpdateUI();
+        if(!_config.newAdvertising)
+            LoadAdvertising();
+        else
+            _config.newAdvertising = true;
+            UpdateUI();
 
         if (feedbackText != null)
             feedbackText.text = "";
     }
-
+    private void Update()
+    {
+        if (_canSave)
+            StartCoroutine(SaveIE());
+    }
     public bool HasFreeEmployee()
     {
         return busyEmployees < totalEmployees;
@@ -176,9 +185,18 @@ public class Empregado : MonoBehaviour
 
         feedbackText.text = "";
     }
+    IEnumerator SaveIE()
+    {
+        bool _canSaveIE = false;
+        _canSave = _canSaveIE;
+        SaveAdvertising();
+        yield return new WaitForSeconds(10f);
+        _canSaveIE = true;
+        _canSave = _canSaveIE;
+    }
     void SaveAdvertising()
     {
-        Advertising advertising = new Advertising(totalEmployees, busyEmployees, _config.newGame);
+        Advertising advertising = new Advertising(totalEmployees, busyEmployees, _config.newAdvertising);
         string json = JsonUtility.ToJson(advertising);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
