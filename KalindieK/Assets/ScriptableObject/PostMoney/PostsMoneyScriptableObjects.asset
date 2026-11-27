@@ -23,3 +23,6 @@ MonoBehaviour:
   newGameAvaliation: 0
   newGameComments: 0
   newGameLoadPost: 0
+  newGameQuest: 1
+  newAdvertising: 1
+  newGameCutscene: 0

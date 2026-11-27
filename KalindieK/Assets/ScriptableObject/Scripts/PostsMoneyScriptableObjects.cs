@@ -18,6 +18,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newGameLoadPost = true;
     public bool newGameQuest = true;
     public bool newAdvertising = true;
+    public bool newGameCutscene = true;
     private void OnEnable()
     {
         if (newGame == true)
@@ -39,5 +40,6 @@ public class PostsMoneyScriptableObjects : ScriptableObject
         newGameLoadPost = true;
         newGameQuest = true;
         newAdvertising = true;
+        newGameCutscene = true;
     }
 }
