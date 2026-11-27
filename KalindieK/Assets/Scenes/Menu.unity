@@ -2435,6 +2435,7 @@ MonoBehaviour:
   creditsPanel: {fileID: 880436138}
   tempoMostrandoCreditos: 4
   gameSceneName: GameBedroom
+  _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
 --- !u!1 &870204873
 GameObject:
   m_ObjectHideFlags: 0
@@ -2861,7 +2862,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Save
+  m_text: Novo jogo
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -3993,7 +3994,7 @@ GameObject:
   - component: {fileID: 1145804901}
   - component: {fileID: 1145804900}
   m_Layer: 5
-  m_Name: Start
+  m_Name: ContinueBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4170,7 +4171,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Play
+  m_text: Continuar
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -5108,7 +5109,7 @@ GameObject:
   - component: {fileID: 1858837551}
   - component: {fileID: 1858837550}
   m_Layer: 5
-  m_Name: Save
+  m_Name: NewGameBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5177,7 +5178,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1858837551}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 816580868}
+        m_TargetAssemblyTypeName: PCButton, Assembly-CSharp
+        m_MethodName: BtnNewGame
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1858837551
 MonoBehaviour:
   m_ObjectHideFlags: 0

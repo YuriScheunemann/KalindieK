@@ -32,6 +32,7 @@ public class PCButton : MonoBehaviour
     private bool podeApertarTecla;
     private bool jaIniciou;
 
+    [SerializeField] private PostsMoneyScriptableObjects _config;
     private void Start()
     {
         podeApertarTecla = false;
@@ -87,22 +88,25 @@ public class PCButton : MonoBehaviour
     }
 
 
-    public void BotaoPlay()
+    public void BtnContinue()
     {
-        if (jaIniciou)
-            return;
+        if (!_config.newGame)
+        {
+            if (jaIniciou)
+                return;
 
-        jaIniciou = true;
+            jaIniciou = true;
 
-        if (painelBotoes != null)
-            painelBotoes.SetActive(false);
+            if (painelBotoes != null)
+                painelBotoes.SetActive(false);
 
-        StartCoroutine(SequenciaDeInicio());
+            StartCoroutine(SequenciaDeInicio());
+        }
     }
 
-    public void BotaoSave()
+    public void BtnNewGame()
     {
-        
+        _config.NewGameBtn();     
     }
 
 
