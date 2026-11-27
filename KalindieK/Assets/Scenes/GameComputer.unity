@@ -21226,6 +21226,7 @@ MonoBehaviour:
   priceText: {fileID: 926552117}
   feedbackText: {fileID: 0}
   feedbackDuration: 2
+  _config: {fileID: 0}
 --- !u!4 &1801130267
 Transform:
   m_ObjectHideFlags: 0
@@ -21277,7 +21278,7 @@ MonoBehaviour:
   dialogosNecessarios: 1
   empregado: {fileID: 1801130266}
   moneyManager: {fileID: 1346579021}
-  scriptableObjects: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   botaoFinal: {fileID: 162080675}
   painel: {fileID: 900391376}
   painelCanvasGroup: {fileID: 900391379}
