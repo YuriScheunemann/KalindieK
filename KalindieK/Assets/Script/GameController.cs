@@ -18,13 +18,13 @@ public class Money
         _moneyInBank = moneyInBank;
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
         _newGame = newGame;
-
         this.postCount = postCount;
     }
     public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyInBank { get => _moneyInBank; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
     public bool NewGame { get => _newGame; }
+    public int PostCount {  get => postCount; }
 }
 
 public class GameController : MonoBehaviour

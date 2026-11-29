@@ -18,7 +18,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newGameQuest = true;
     public bool newAdvertising = true;
     public bool newGameCutscene = true;
-    private void OnEnable()
+   /* private void OnEnable()
     {
         if (newGame == true)
         {
@@ -27,7 +27,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
             newGame = false;
            Debug.Log("NEWGAMEFALSE");
         }
-    }
+    }*/
 
     public void NewGameBtn()
     {
