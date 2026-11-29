@@ -252,7 +252,7 @@ public class EndGameQuest : MonoBehaviour
     }
     private void SaveQuest()
     {
-        LastQuest lastQuest = new LastQuest(dinheiroAtual, empregadosAtual, postsAtual, _config.newGame);
+        LastQuest lastQuest = new LastQuest(dinheiroAtual, empregadosAtual, postsAtual, _config.newGameQuest);
         string json = JsonUtility.ToJson(lastQuest);
         string path = Application.persistentDataPath + "/quest.json";
         File.WriteAllText(path, json);
@@ -264,6 +264,7 @@ public class EndGameQuest : MonoBehaviour
         dinheiroAtual = lastQuest.dinheiroAtual;
         empregadosAtual = lastQuest.empregadosAtual;
         postsAtual = lastQuest.postsAtual;
+        _config.newGameQuest = lastQuest._newGame;
     }
     private IEnumerator saveCooldown()
     {
