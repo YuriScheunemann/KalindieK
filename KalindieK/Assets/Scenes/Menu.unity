@@ -4066,7 +4066,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 816580868}
         m_TargetAssemblyTypeName: PCButton, Assembly-CSharp
-        m_MethodName: BotaoPlay
+        m_MethodName: BtnContinue
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

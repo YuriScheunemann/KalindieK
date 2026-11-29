@@ -16,35 +16,39 @@ public class CutsceneActivationAndNoActivation : MonoBehaviour
 {
     [SerializeField] private PostsMoneyScriptableObjects _config;
     [SerializeField] private GameObject[] _gameObjects;
-
+    [SerializeField] private TelephoneEvent telephoneEvent;
     void Start()
-    {
-        if (File.ReadAllText(Application.persistentDataPath + "/cutscene.json") != null)
+    {       
+        if (File.Exists(Application.persistentDataPath + "/cutscene.json"))
+        {
             LoadCutscene();
-
-        if (_config.newGameCutscene)
+            if (!_config.newGameCutscene)
+            {
+                telephoneEvent.PararTelefone();
+                for (int i = 0; i < _gameObjects.Length; i++)
+                {
+                    _gameObjects[i].SetActive(false);
+                    print("Load " + i);
+                }
+            }
+        }
+        else if (_config.newGameCutscene)
         {
             for (int i = 0; i < _gameObjects.Length; i++)
             {
                 _gameObjects[i].SetActive(true);
             }
             _config.newGameCutscene = false;
+            print("NEWCUTSCENE");
             SaveCutscene();
         }
-        else
-        {
-            for (int i = 0; i < _gameObjects.Length; i++)
-            {
-                _gameObjects[i].SetActive(false);
-            }
-        }
-
     }
     void SaveCutscene()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/cutscene.json");
-        CutsceneActivedSave cutsceneActivedSave = JsonUtility.FromJson<CutsceneActivedSave>(json);
-        _config.newGameQuest = cutsceneActivedSave.NewGameCutscene;
+        CutsceneActivedSave cutsceneActivedSave = new CutsceneActivedSave(_config.newGameCutscene);
+        string json = JsonUtility.ToJson(cutsceneActivedSave);
+        string path = Application.persistentDataPath + "/cutscene.json";
+        File.WriteAllText(path, json);
     }
     void LoadCutscene()
     {

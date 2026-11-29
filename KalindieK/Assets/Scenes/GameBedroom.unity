@@ -5181,6 +5181,13 @@ MonoBehaviour:
   - {fileID: 68647451}
   - {fileID: 580543798}
   - {fileID: 25396610}
+  - {fileID: 207758600}
+  - {fileID: 1689360178}
+  - {fileID: 1299313085}
+  - {fileID: 68647451}
+  - {fileID: 243701379}
+  - {fileID: 580543798}
+  telephoneEvent: {fileID: 700558429}
 --- !u!1 &1145478418
 GameObject:
   m_ObjectHideFlags: 0

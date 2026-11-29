@@ -31,8 +31,7 @@ public class PostIndexList : MonoBehaviour
     private void Awake()
     {
         Instance = this;
-    }
-   
+    }   
     public void LoadImages(Image image, int indexImage, RandomImage randomImage)
     {
         image.sprite = _spriteImage[indexImage];

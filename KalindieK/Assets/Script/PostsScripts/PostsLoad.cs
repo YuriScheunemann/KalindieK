@@ -43,6 +43,7 @@ public class PostsLoad : MonoBehaviour
     private void Start()
     {
         postIndexList = PostIndexList.Instance;
+        _congfig.newGame = false;
         if (_congfig.newGameLoadPost)
         {
             File.Delete(Application.persistentDataPath + "/postLoad.json");

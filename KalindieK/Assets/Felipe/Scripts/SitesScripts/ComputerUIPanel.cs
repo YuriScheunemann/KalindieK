@@ -36,14 +36,14 @@ public class ComputerPanelUI : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-       IEnumerator ShowTutorial()
-{
-    yield return StartCoroutine(Fade(0, 1, fadeTime));
+    IEnumerator ShowTutorial()
+    {
+        yield return StartCoroutine(Fade(0, 1, fadeTime));
 
-    yield return new WaitForSecondsRealtime(duration); // ⬅️ importante
+        yield return new WaitForSecondsRealtime(duration); // ⬅️ importante
 
-    yield return StartCoroutine(Fade(1, 0, fadeTime));
-}
+        yield return StartCoroutine(Fade(1, 0, fadeTime));
+    }
 
 
     IEnumerator Fade(float start, float end, float time)
@@ -65,8 +65,8 @@ public class ComputerPanelUI : MonoBehaviour
             tutorialGroup.blocksRaycasts = false;
     }
     public void OnClick()
-{
-    transform.SetAsLastSibling();
-}
+    {
+        transform.SetAsLastSibling();
+    }
 
 }

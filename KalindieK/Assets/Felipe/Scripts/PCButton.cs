@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using Unity.Cinemachine;
 using System.Collections;
+using System.IO;
 
 public class PCButton : MonoBehaviour
 {
@@ -100,13 +101,15 @@ public class PCButton : MonoBehaviour
             if (painelBotoes != null)
                 painelBotoes.SetActive(false);
 
-            StartCoroutine(SequenciaDeInicio());
+            SceneManager.LoadScene(gameSceneName);
         }
     }
 
     public void BtnNewGame()
     {
-        _config.NewGameBtn();     
+        _config.NewGameBtn();
+        File.Delete(Application.persistentDataPath + "/cutscene.json");
+        SceneManager.LoadScene(gameSceneName);
     }
 
 
