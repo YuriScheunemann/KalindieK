@@ -707,7 +707,6 @@ MonoBehaviour:
   commentText: {fileID: 6291091421218133285}
   _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   alreadySaved: 0
-  canAddComment: 1
 --- !u!1 &4219901145855128605
 GameObject:
   m_ObjectHideFlags: 0
@@ -1090,11 +1089,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca68d299988c5ea4dacb4162b38a63cb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RandomImage
+  typeOfPost: 0
   postImage: {fileID: 5088116942115957084}
   _spriteImage:
-  - {fileID: 21300000, guid: 7d96a06c555598a43932c82f9a25a02b, type: 3}
-  - {fileID: 21300000, guid: 9e97654f8e31db44e8b2dc810b8fc458, type: 3}
-  - {fileID: 21300000, guid: e7acb11511dc9ed428637e52825ca40c, type: 3}
+  - {fileID: 21300000, guid: be78aa19856f54f4a983b9d2df88d438, type: 3}
+  - {fileID: 21300000, guid: 59f19bba8f5a30841bf3af7941219292, type: 3}
+  - {fileID: 21300000, guid: 898a817b5b50ae740a38760cbde12f7b, type: 3}
+  - {fileID: 21300000, guid: f86271692776c9c478bf50bc9a682c37, type: 3}
+  - {fileID: 21300000, guid: 832c623197ab7f84ba70367d4e0d6861, type: 3}
+  - {fileID: 21300000, guid: 13fe9192470498246ab6a133e833a43b, type: 3}
   _spriteVideo: []
   _spriteMusic: []
   _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
