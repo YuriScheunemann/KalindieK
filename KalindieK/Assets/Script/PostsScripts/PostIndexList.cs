@@ -35,11 +35,8 @@ public class PostIndexList : MonoBehaviour
    
     public void LoadImages(Image image, int indexImage, RandomImage randomImage)
     {
-        print(postButtonList.Count + " POSTBUTTONLISTCOUNT");
-        print(postBtns.Count + " IMAGELISTCOUNT");
         image.sprite = _spriteImage[indexImage];
-        randomImage.isImageLoaded = true;
-        print(randomImage.isImageLoaded + "  isImageLoaded");
+        randomImage.isImageLoaded = true;       
     }
     public void PostLoadComments()
     {

@@ -93,18 +93,13 @@ public class ComputerDialogueManager : MonoBehaviour
     {
         if (dialogo == null)
         {
-            Debug.LogError("ComputerDialogueManager: dialogo está NULL!");
             return;
         }
 
         if (PaiMensagens() == null || prefabMensagemIA == null)
-        {
-            Debug.LogError("ComputerDialogueManager: Pai das mensagens ou Prefab Mensagem IA não foi atribuído!");
+        {           
             return;
         }
-
-        Debug.Log($"SO: {dialogo.name} | msgInicial: '{dialogo.mensagemInicial}' | op1: '{dialogo.opcao1.textoBotao}'");
-
         ConfigurarBotoes();
         PrepararPai();
         LimparMensagens();
@@ -156,8 +151,8 @@ public class ComputerDialogueManager : MonoBehaviour
 
         Debug.Log($"Email '{email.name}' tem {textos.Length} TMP(s)");
 
-        for (int i = 0; i < textos.Length; i++)
-            Debug.Log($"TMP[{i}] = {textos[i].name}");
+      /*  for (int i = 0; i < textos.Length; i++)
+            Debug.Log($"TMP[{i}] = {textos[i].name}");*/
 
         if (textos.Length > 0)
             textos[0].text = texto;
@@ -187,8 +182,8 @@ public class ComputerDialogueManager : MonoBehaviour
 
         botaoOpcao1.transform.SetAsLastSibling();
 
-        if (UnityEngine.EventSystems.EventSystem.current == null)
-            Debug.LogError("Não existe EventSystem na cena!");
+       /* if (UnityEngine.EventSystems.EventSystem.current == null)
+            Debug.LogError("Não existe EventSystem na cena!");*/
     }
 
     // =========================================================
@@ -201,7 +196,7 @@ public class ComputerDialogueManager : MonoBehaviour
 
         if (dialogoAtual == null)
         {
-            Debug.LogError("dialogoAtual é NULL: confira se AbrirDialogo foi chamado.");
+          //  Debug.LogError("dialogoAtual é NULL: confira se AbrirDialogo foi chamado.");
             return;
         }
 
@@ -216,7 +211,7 @@ public class ComputerDialogueManager : MonoBehaviour
     {
         if (dialogoAtual == null) return;
 
-        Debug.Log("ESCOLHEU -> botao: '" + opcao.textoBotao + "' | resposta: '" + opcao.resposta + "'");
+       // Debug.Log("ESCOLHEU -> botao: '" + opcao.textoBotao + "' | resposta: '" + opcao.resposta + "'");
 
         botaoOpcao1.interactable = false;
 

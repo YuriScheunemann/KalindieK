@@ -67,8 +67,7 @@ public class ViewsSystem : MonoBehaviour
     public void activeViews()
     {
         GameController.Instance.OnSaveGame.AddListener(SaveGameViews);
-        LoadGameViews();
-        print(gameObjectToActivate.Count + " game objects to activate");
+        LoadGameViews();      
     }
     public void ResetAndStartViews()
     {
@@ -102,8 +101,7 @@ public class ViewsSystem : MonoBehaviour
         views = 0;
         UpdateUi();
 
-        StartCoroutine(ViewsPerSecondRoutine());
-        print("Views resetados e coroutine iniciada!");
+        StartCoroutine(ViewsPerSecondRoutine());      
         initialViewsCap = 0;
     }
 

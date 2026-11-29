@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PostsMoneyScriptableObjects", menuName = "ScriptableObjects/PostsMoneyScriptableObjects", order = 1)]
@@ -26,6 +27,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
             moneyAtualizated = 0f;
             moneyInBank = 0f;
             newGame = false;
+           Debug.Log("NEWGAMEFALSE");
         }
     }
 

@@ -76,7 +76,7 @@ public class EndGameQuest : MonoBehaviour
     float dinheiroAtual;
     int empregadosAtual;
     int postsAtual;
-    bool _canSave;
+    bool _canSave = true;
     void Start()
     {
         if (!_config.newGameQuest)

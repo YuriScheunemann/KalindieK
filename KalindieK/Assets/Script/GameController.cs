@@ -93,6 +93,7 @@ public class GameController : MonoBehaviour
             activeConfig.moneyInBank = 0f;
             _moneyWinPerButtonMax = 0f;
             postCount = 0;
+            print("NEWGAME");
             SaveMoney();
         }
         else
@@ -179,8 +180,6 @@ public class GameController : MonoBehaviour
 
     private void SaveMoney()
     {
-        if (activeConfig == null)
-            return;
         Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.newGame, postCount);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";

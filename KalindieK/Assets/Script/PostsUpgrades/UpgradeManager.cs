@@ -75,8 +75,7 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend(upgradeCostAbaComentarios);
             AbaComentsOn = true;
-            SaveGameUpgrades();
-            print("Upgrade de AbaComentários comprado com sucesso!");
+            SaveGameUpgrades();           
         }
     }
 
@@ -87,8 +86,7 @@ public class UpgradeManager : MonoBehaviour
         {
             spendBtn.ConfirmSpend(upgradeCostAvaliation);
             AvaliationsOn = true;
-            SaveGameUpgrades();
-            print("Upgrade de Avaliação comprado com sucesso!");
+            SaveGameUpgrades();           
         }
     }
 

@@ -78,13 +78,13 @@ public class VirusController : MonoBehaviour
             );
         }
 
-        Debug.Log(
+     /*   Debug.Log(
             "VIRUS | Infecção: " +
             infection +
             " | Alpha: " +
             alpha255 +
             "/255"
-        );
+        );*/
     }
 
     // =========================================
