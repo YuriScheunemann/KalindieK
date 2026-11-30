@@ -15,10 +15,7 @@ public class PostButton : MonoBehaviour
     [SerializeField] private float viewsCap = 50f;
     [SerializeField] private float avaliationLikeCap = 5.5f;
     [SerializeField] private float avaliationDislikeCap = 1.5f;
-
-    [Header("Sounds")]
-    [SerializeField] private AudioSource listener;
-    [SerializeField] private AudioClip clickSound;
+   
     private Camera cam;
 
     [SerializeField] private ViewsIdentificator viewsIdentificator;
@@ -29,8 +26,7 @@ public class PostButton : MonoBehaviour
  
     private void Start()
     {      
-        cam = Camera.main;
-        listener = cam.GetComponent<AudioSource>();
+        cam = Camera.main;       
         viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         PostIndexList.Instance.postButtonList.Add(this);
         PostIndexList.Instance.postBtns.Add(actived);
@@ -48,8 +44,7 @@ public class PostButton : MonoBehaviour
     }
 
     public void OnButtonDown()
-    {       
-        listener.PlayOneShot(clickSound);
+    { 
         moneyWinPerButton = 12.5f;
         viewsIdentificator.Posted();
         GameController.Instance.StartUpdating(moneyWinPerButton);

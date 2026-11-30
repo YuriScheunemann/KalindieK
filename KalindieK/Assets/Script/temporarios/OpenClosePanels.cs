@@ -8,14 +8,12 @@ public class OpenOpenClosePanels : MonoBehaviour
     [SerializeField] private AudioClip clickSound;
    
     public void BtnPressedOpen()
-    {
-        listener.PlayOneShot(clickSound);
+    {        
         Openpanel.SetActive(true);       
     }
 
     public void BtnPressedClose() 
     {
-        listener.PlayOneShot(clickSound);
         closePanel.SetActive(false);    
     }
 }

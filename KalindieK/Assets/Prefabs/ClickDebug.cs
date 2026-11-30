@@ -4,10 +4,13 @@ using UnityEngine.EventSystems;
 
 public class ClickDebug : MonoBehaviour
 {
+    [SerializeField] private AudioSource listener;
+    [SerializeField] private AudioClip clickSound;
     private void Update()
     {
         if (!Input.GetMouseButtonDown(0)) return;
-
+        listener.PlayOneShot(clickSound);
+      
         if (EventSystem.current == null)
         {
             //Debug.LogError("CLICKDEBUG: não existe EventSystem na cena!");
