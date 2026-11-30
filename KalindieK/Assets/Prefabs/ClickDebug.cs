@@ -10,7 +10,7 @@ public class ClickDebug : MonoBehaviour
 
         if (EventSystem.current == null)
         {
-            Debug.LogError("CLICKDEBUG: não existe EventSystem na cena!");
+            //Debug.LogError("CLICKDEBUG: não existe EventSystem na cena!");
             return;
         }
 
@@ -20,9 +20,9 @@ public class ClickDebug : MonoBehaviour
         List<RaycastResult> resultados = new List<RaycastResult>();
         EventSystem.current.RaycastAll(dados, resultados);
 
-        Debug.Log("CLICKDEBUG: cursor=" + Cursor.lockState + " | objetos sob o mouse: " + resultados.Count);
+      //  Debug.Log("CLICKDEBUG: cursor=" + Cursor.lockState + " | objetos sob o mouse: " + resultados.Count);
 
-        for (int i = 0; i < resultados.Count; i++)
-            Debug.Log("CLICKDEBUG [" + i + "] " + resultados[i].gameObject.name);
+       /* for (int i = 0; i < resultados.Count; i++)
+            Debug.Log("CLICKDEBUG [" + i + "] " + resultados[i].gameObject.name);*/
     }
 }

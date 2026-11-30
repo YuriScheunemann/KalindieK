@@ -59,9 +59,9 @@ public class VirusPopup : MonoBehaviour
 
                 connected = true;
 
-                Debug.Log(
+               /* Debug.Log(
                     "VIRUS POPUP: conectado ao VirusEventManager!"
-                );
+                );*/
 
                 // Caso o vírus já tenha começado
                 // antes do popup conseguir se conectar

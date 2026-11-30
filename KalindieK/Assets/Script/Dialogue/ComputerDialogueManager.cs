@@ -82,7 +82,7 @@ public class ComputerDialogueManager : MonoBehaviour
         botaoOpcao1.onClick.AddListener(ClicouOpcao1);
 
         listenersConfigurados = true;
-        Debug.Log("Botão de opção configurado");
+      //  Debug.Log("Botão de opção configurado");
     }
 
     // =========================================================
@@ -139,7 +139,7 @@ public class ComputerDialogueManager : MonoBehaviour
         }
         else
         {
-            Debug.LogWarning("Btn1 Prefab não foi atribuído no Inspector.");
+           // Debug.LogWarning("Btn1 Prefab não foi atribuído no Inspector.");
         }
 
         AtualizarAlturaDoContent();
@@ -149,7 +149,7 @@ public class ComputerDialogueManager : MonoBehaviour
     {
         TextMeshProUGUI[] textos = email.GetComponentsInChildren<TextMeshProUGUI>(true);
 
-        Debug.Log($"Email '{email.name}' tem {textos.Length} TMP(s)");
+      //  Debug.Log($"Email '{email.name}' tem {textos.Length} TMP(s)");
 
       /*  for (int i = 0; i < textos.Length; i++)
             Debug.Log($"TMP[{i}] = {textos[i].name}");*/

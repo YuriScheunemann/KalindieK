@@ -7,16 +7,19 @@ using System.IO;
 public class Advertising
 {
     public int totalEmployees;
-    public int busyEmployees;    
+    public int busyEmployees;
+    public float employeePrice;
     public bool _newGame = true;
-    public Advertising(int totalEmployees, int busyEmployees, bool newGame)
+    public Advertising(int totalEmployees, int busyEmployees, float employeePrice, bool newGame)
     {
         this.totalEmployees = totalEmployees;
-        this.busyEmployees = busyEmployees;        
+        this.busyEmployees = busyEmployees;
+        this.employeePrice = employeePrice;
         _newGame = newGame;
     }
     public int TotalEmployees { get => totalEmployees; }
-    public int BusyEmployees { get => busyEmployees; }  
+    public int BusyEmployees { get => busyEmployees; }
+    public float EmployeePrice { get => employeePrice; }
     public bool NewGame { get => _newGame; }
 }
 public class Empregado : MonoBehaviour
@@ -45,20 +48,23 @@ public class Empregado : MonoBehaviour
 
     void Start()
     {
-        if(!_config.newAdvertising)
+        if (!_config.newAdvertising)
             LoadAdvertising();
         else
-            _config.newAdvertising = true;
-            UpdateUI();
+        {
+            File.Delete(Application.persistentDataPath + "/advertising.json");
+            _config.newAdvertising = false;
+        }
+        UpdateUI();
 
         if (feedbackText != null)
             feedbackText.text = "";
     }
-    private void Update()
+   /* private void Update()
     {
         if (_canSave)
             StartCoroutine(SaveIE());
-    }
+    }*/
     public bool HasFreeEmployee()
     {
         return busyEmployees < totalEmployees;
@@ -82,21 +88,29 @@ public class Empregado : MonoBehaviour
 
     public void ReleaseEmployee()
     {
-        busyEmployees--;
 
         if (busyEmployees < 0)
             busyEmployees = 0;
+
+        if (busyEmployees < totalEmployees)
+        {
+            busyEmployees++;
+            SaveAdvertising();
+        }           
+
+        else if (busyEmployees > totalEmployees)
+            busyEmployees = totalEmployees;
 
         UpdateUI();
     }
 
     public void BuyEmployee()
     {
-        if (!moneyManager.HasMoney(employeePrice))
+        if (_config.moneyAtualizated < employeePrice)
         {
             ShowFeedback("Dinheiro insuficiente!");
 
-            Debug.Log("Dinheiro insuficiente!");
+            //Debug.Log("Dinheiro insuficiente!");
 
             return;
         }
@@ -105,14 +119,13 @@ public class Empregado : MonoBehaviour
         // COMPRA DO EMPREGADO
         // =====================================================
 
-        moneyManager.SpendMoney(employeePrice);
+        // moneyManager.SpendMoney(employeePrice);
+        GameController.Instance.SpendMoney(employeePrice);
 
         totalEmployees++;
-
-        employeePrice *= priceMultiplier;
-
+        employeePrice *= priceMultiplier;       
         UpdateUI();
-
+        SaveAdvertising();
         ShowFeedback(
             "Você comprou um empregado!"
         );
@@ -149,7 +162,6 @@ public class Empregado : MonoBehaviour
             }
         }
     }
-
     void UpdateUI()
     {
         if (employeeText != null)
@@ -185,7 +197,7 @@ public class Empregado : MonoBehaviour
 
         feedbackText.text = "";
     }
-    IEnumerator SaveIE()
+   /* IEnumerator SaveIE()
     {
         bool _canSaveIE = false;
         _canSave = _canSaveIE;
@@ -193,17 +205,22 @@ public class Empregado : MonoBehaviour
         yield return new WaitForSeconds(10f);
         _canSaveIE = true;
         _canSave = _canSaveIE;
-    }
+    }*/
     void SaveAdvertising()
     {
-        Advertising advertising = new Advertising(totalEmployees, busyEmployees, _config.newAdvertising);
+        Advertising advertising = new Advertising(totalEmployees, busyEmployees, employeePrice, _config.newAdvertising);
         string json = JsonUtility.ToJson(advertising);
-        string path = Application.persistentDataPath + "/money.json";
+        string path = Application.persistentDataPath + "/advertising.json";
         File.WriteAllText(path, json);
     }
     void LoadAdvertising()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/money.json");
+        string json = File.ReadAllText(Application.persistentDataPath + "/advertising.json");
         Advertising advertising = JsonUtility.FromJson<Advertising>(json);
+        totalEmployees = advertising.totalEmployees;
+        busyEmployees = advertising.busyEmployees;
+        employeePrice = advertising.employeePrice;
+        _config.newAdvertising = advertising._newGame;
+        UpdateUI();
     }
 }

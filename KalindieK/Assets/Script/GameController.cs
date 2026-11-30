@@ -153,7 +153,6 @@ public class GameController : MonoBehaviour
         _canSave = canSaveIE;
         yield return new WaitForSeconds(3);
         SaveMoney();
-        Debug.LogWarning("SAVEDGAMEMONEY");
         canSaveIE = true;
         _canSave = canSaveIE;
     }

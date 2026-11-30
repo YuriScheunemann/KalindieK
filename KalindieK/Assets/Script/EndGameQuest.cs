@@ -202,8 +202,7 @@ public class EndGameQuest : MonoBehaviour
 
         if (!questAtiva) return;
 
-        dinheiroAtual = (moneyManager != null && moneyManager.moneyData != null)
-           ? moneyManager.moneyData.moneyAtualizated : 0f;
+        dinheiroAtual = _config.moneyAtualizated;
 
         empregadosAtual = empregado != null
            ? empregado.totalEmployees : 0;
