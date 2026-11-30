@@ -4,18 +4,20 @@ using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+
 public class DialogueEmail
-{    
+{
     public bool newGame = true;
     public int emailCount;
-    public DialogueEmail( bool newGame, int emailCount)
-    {       
+    public DialogueEmail(bool newGame, int emailCount)
+    {
         this.newGame = newGame;
         this.emailCount = emailCount;
     }
     public bool NewGame { get => newGame; }
     public int PostCount { get => emailCount; }
 }
+
 public class ComputerDialogueManager : MonoBehaviour
 {
     // Disparado quando um diálogo termina (última resposta, sem próximo diálogo)
@@ -25,6 +27,11 @@ public class ComputerDialogueManager : MonoBehaviour
     [Header("SaveSystem")]
     [SerializeField] private PostsMoneyScriptableObjects _config;
     private int emailCount;
+
+    [Header("Load")]
+    [Tooltip("Primeiro diálogo da cadeia (o mesmo que você passa no AbrirDialogo na 1ª vez).")]
+    [SerializeField] private ComputerDialogueSO dialogoInicial;
+
     [Header("Painel")]
     [SerializeField] private GameObject painelDialogo;
 
@@ -75,6 +82,10 @@ public class ComputerDialogueManager : MonoBehaviour
     private GameObject email1;
     private bool listenersConfigurados;
 
+    // Controle do estado restaurado pelo Load
+    private bool estadoRestaurado;
+    private ComputerDialogueSO raizRestaurada;
+
     private readonly List<GameObject> balloes = new List<GameObject>();
     private float proximoY;
 
@@ -97,7 +108,6 @@ public class ComputerDialogueManager : MonoBehaviour
         botaoOpcao1.onClick.AddListener(ClicouOpcao1);
 
         listenersConfigurados = true;
-      //  Debug.Log("Botão de opção configurado");
     }
 
     // =========================================================
@@ -112,9 +122,19 @@ public class ComputerDialogueManager : MonoBehaviour
         }
 
         if (PaiMensagens() == null || prefabMensagemIA == null)
-        {           
+        {
             return;
         }
+
+        // Já foi restaurado pelo Load: só mostra o painel, sem apagar nada
+        if (estadoRestaurado && dialogo == raizRestaurada)
+        {
+            painelDialogo.SetActive(true);
+            AtualizarLayout();
+            return;
+        }
+        estadoRestaurado = false;
+
         ConfigurarBotoes();
         PrepararPai();
         LimparMensagens();
@@ -152,21 +172,12 @@ public class ComputerDialogueManager : MonoBehaviour
 
             PreencherEmail(email1, dialogo.opcao1.textoBotao);
         }
-        else
-        {
-           // Debug.LogWarning("Btn1 Prefab não foi atribuído no Inspector.");
-        }      
         AtualizarAlturaDoContent();
     }
 
     private void PreencherEmail(GameObject email, string texto)
     {
         TextMeshProUGUI[] textos = email.GetComponentsInChildren<TextMeshProUGUI>(true);
-
-      //  Debug.Log($"Email '{email.name}' tem {textos.Length} TMP(s)");
-
-      /*  for (int i = 0; i < textos.Length; i++)
-            Debug.Log($"TMP[{i}] = {textos[i].name}");*/
 
         if (textos.Length > 0)
             textos[0].text = texto;
@@ -195,9 +206,6 @@ public class ComputerDialogueManager : MonoBehaviour
             botaoOpcao1.targetGraphic.raycastTarget = true;
 
         botaoOpcao1.transform.SetAsLastSibling();
-
-       /* if (UnityEngine.EventSystems.EventSystem.current == null)
-            Debug.LogError("Não existe EventSystem na cena!");*/
     }
 
     // =========================================================
@@ -210,7 +218,6 @@ public class ComputerDialogueManager : MonoBehaviour
 
         if (dialogoAtual == null)
         {
-          //  Debug.LogError("dialogoAtual é NULL: confira se AbrirDialogo foi chamado.");
             return;
         }
 
@@ -226,7 +233,6 @@ public class ComputerDialogueManager : MonoBehaviour
         if (dialogoAtual == null) return;
         emailCount++;
         SaveEmail();
-        // Debug.Log("ESCOLHEU -> botao: '" + opcao.textoBotao + "' | resposta: '" + opcao.resposta + "'");
 
         botaoOpcao1.interactable = false;
 
@@ -460,11 +466,6 @@ public class ComputerDialogueManager : MonoBehaviour
         if (todos.Length == 0)
             return null;
 
-        string lista = "";
-
-        for (int i = 0; i < todos.Length; i++)
-            lista += $"[{i}] {todos[i].name}  ";       
-
         if (todos.Length > 1)
         {
             todos[0].text = nome;
@@ -626,6 +627,10 @@ public class ComputerDialogueManager : MonoBehaviour
         painelDialogo.SetActive(false);
     }
 
+    // =========================================================
+    // SAVE / LOAD
+    // =========================================================
+
     private void SaveEmail()
     {
         DialogueEmail dialogueEmail = new DialogueEmail(_config.newGame, emailCount);
@@ -636,16 +641,82 @@ public class ComputerDialogueManager : MonoBehaviour
 
     public void LoadEmail()
     {
-        string json = File.ReadAllText(Application.persistentDataPath + "/email.json");
+        LoadEmail(dialogoInicial);
+    }
+
+    public void LoadEmail(ComputerDialogueSO inicial)
+    {
+        string path = Application.persistentDataPath + "/email.json";
+
+        if (!File.Exists(path)) return;
+
+        string json = File.ReadAllText(path);
         DialogueEmail dialogueEmail = JsonUtility.FromJson<DialogueEmail>(json);
+
         _config.newGameEmail = dialogueEmail.newGame;
         emailCount = dialogueEmail.emailCount;
-        for(int i = 0; i < emailCount; i++)
+
+        // Nenhum email respondido ainda: o AbrirDialogo normal cuida de tudo
+        if (emailCount <= 0 || inicial == null) return;
+
+        RestaurarDialogos(inicial, emailCount);
+    }
+
+    private void RestaurarDialogos(ComputerDialogueSO inicial, int quantidade)
+    {
+        if (PaiMensagens() == null || prefabMensagemIA == null) return;
+
+        ConfigurarBotoes();
+        PrepararPai();
+        LimparMensagens();
+        DestruirEmail();
+
+        dialogoAtual = inicial;
+
+        // Começo da conversa (igual ao AbrirDialogo)
+        CriarEmail(inicial);
+        CriarMensagemIA(inicial.mensagemInicial);
+        CriarImagemPete(inicial.imagemInicial);
+
+        bool concluido = false;
+
+        // Reproduz instantaneamente cada resposta já dada
+        for (int i = 0; i < quantidade; i++)
         {
-            AtualizarAlturaDoContent();
-            CriarEmail(dialogoAtual);
-            PosicionarBalao(email1, false, false);
-            PreencherEmail(email1, dialogoAtual.opcao1.textoBotao);
+            ComputerDialogueSO.Opcao opcao = dialogoAtual.opcao1;
+
+            CriarMensagemJogador(opcao.textoBotao);      // balão do jogador
+            CriarMensagemIA(opcao.resposta ?? "");       // resposta completa, sem typewriter
+            CriarImagemPete(opcao.imagemResposta);       // ignora se for null
+
+            if (opcao.proximoDialogo != null)
+            {
+                dialogoAtual = opcao.proximoDialogo;
+
+                CriarMensagemIA(dialogoAtual.mensagemInicial);
+                CriarImagemPete(dialogoAtual.imagemInicial);
+            }
+            else
+            {
+                // a cadeia acabou aqui
+                concluido = true;
+                break;
+            }
         }
+
+        if (concluido)
+        {
+            botaoOpcao1.gameObject.SetActive(false);
+        }
+        else
+        {
+            // parou num diálogo que ainda precisa de resposta: mostra o botão
+            MostrarOpcoes(dialogoAtual);
+        }
+
+        estadoRestaurado = true;
+        raizRestaurada = inicial;
+
+        AtualizarLayout();
     }
 }
