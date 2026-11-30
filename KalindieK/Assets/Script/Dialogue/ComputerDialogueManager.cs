@@ -680,14 +680,13 @@ public class ComputerDialogueManager : MonoBehaviour
 
         bool concluido = false;
 
-        // Reproduz instantaneamente cada resposta já dada
         for (int i = 0; i < quantidade; i++)
         {
             ComputerDialogueSO.Opcao opcao = dialogoAtual.opcao1;
 
-            CriarMensagemJogador(opcao.textoBotao);      // balão do jogador
-            CriarMensagemIA(opcao.resposta ?? "");       // resposta completa, sem typewriter
-            CriarImagemPete(opcao.imagemResposta);       // ignora se for null
+            CriarMensagemJogador(opcao.textoBotao);       
+            CriarMensagemIA(opcao.resposta ?? "");        
+            CriarImagemPete(opcao.imagemResposta);        
 
             if (opcao.proximoDialogo != null)
             {
@@ -698,7 +697,6 @@ public class ComputerDialogueManager : MonoBehaviour
             }
             else
             {
-                // a cadeia acabou aqui
                 concluido = true;
                 break;
             }
@@ -710,7 +708,6 @@ public class ComputerDialogueManager : MonoBehaviour
         }
         else
         {
-            // parou num diálogo que ainda precisa de resposta: mostra o botão
             MostrarOpcoes(dialogoAtual);
         }
 

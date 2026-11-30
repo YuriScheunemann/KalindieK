@@ -8712,6 +8712,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerDialogueManager
   _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  dialogoInicial: {fileID: 11400000, guid: 36ffbf290a7ffe84393c76512ce92b7b, type: 2}
   painelDialogo: {fileID: 692765366}
   btn1Prefab: {fileID: 0}
   paiDoEmail: {fileID: 122889118}
