@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 
 public class ComputerDialogueTrigger : MonoBehaviour
@@ -14,7 +15,7 @@ public class ComputerDialogueTrigger : MonoBehaviour
 
     private void Start()
     {
-        if (!config.newGameEmail)
+        if (File.Exists(Application.persistentDataPath + "/email.json"))
             dialogueManager.LoadEmail();
         else
             config.newGameEmail = false;

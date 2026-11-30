@@ -155,9 +155,7 @@ public class ComputerDialogueManager : MonoBehaviour
         else
         {
            // Debug.LogWarning("Btn1 Prefab não foi atribuído no Inspector.");
-        }
-        emailCount++;
-        SaveEmail();
+        }      
         AtualizarAlturaDoContent();
     }
 
@@ -226,8 +224,9 @@ public class ComputerDialogueManager : MonoBehaviour
     private void EscolherOpcao(ComputerDialogueSO.Opcao opcao)
     {
         if (dialogoAtual == null) return;
-
-       // Debug.Log("ESCOLHEU -> botao: '" + opcao.textoBotao + "' | resposta: '" + opcao.resposta + "'");
+        emailCount++;
+        SaveEmail();
+        // Debug.Log("ESCOLHEU -> botao: '" + opcao.textoBotao + "' | resposta: '" + opcao.resposta + "'");
 
         botaoOpcao1.interactable = false;
 
@@ -641,5 +640,12 @@ public class ComputerDialogueManager : MonoBehaviour
         DialogueEmail dialogueEmail = JsonUtility.FromJson<DialogueEmail>(json);
         _config.newGameEmail = dialogueEmail.newGame;
         emailCount = dialogueEmail.emailCount;
+        for(int i = 0; i < emailCount; i++)
+        {
+            AtualizarAlturaDoContent();
+            CriarEmail(dialogoAtual);
+            PosicionarBalao(email1, false, false);
+            PreencherEmail(email1, dialogoAtual.opcao1.textoBotao);
+        }
     }
 }

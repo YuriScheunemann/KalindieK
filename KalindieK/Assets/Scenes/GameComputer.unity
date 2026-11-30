@@ -8711,6 +8711,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b3ae774a8f7bec549b221195d23c65b7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ComputerDialogueManager
+  _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   painelDialogo: {fileID: 692765366}
   btn1Prefab: {fileID: 0}
   paiDoEmail: {fileID: 122889118}
@@ -10412,6 +10413,7 @@ MonoBehaviour:
   dialogo: {fileID: 11400000, guid: 36ffbf290a7ffe84393c76512ce92b7b, type: 2}
   conversaLiberada: 1
   dialogueManager: {fileID: 609773039}
+  config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
 --- !u!1 &699319399
 GameObject:
   m_ObjectHideFlags: 0
