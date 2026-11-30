@@ -15,6 +15,8 @@ public class ComputerDialogueTrigger : MonoBehaviour
 
     private void Start()
     {
+        if(config.newGameEmail)
+            File.Delete(Application.persistentDataPath + "/email.json");
         if (File.Exists(Application.persistentDataPath + "/email.json"))
             dialogueManager.LoadEmail();
         else
