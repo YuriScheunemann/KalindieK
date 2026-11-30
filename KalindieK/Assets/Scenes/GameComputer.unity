@@ -21820,17 +21820,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MissaoNotificacao
   empregado: {fileID: 1801130266}
-  moneyManager: {fileID: 1346579021}
   dialogueManager: {fileID: 609773039}
+  _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   painelNotificacao: {fileID: 1017402894}
   botaoEntregar: {fileID: 777026168}
   botaoFechar: {fileID: 843912772}
   textoNotificacao: {fileID: 1091153504}
   feedbackText: {fileID: 958093709}
   feedbackDuration: 2
-  intervaloNotificacao: 20
+  intervaloNotificacao: 150
   tempoMissao: 10
-  tempoParaAceitar: 8
+  tempoParaAceitar: 10
   recompensa: 150
 --- !u!4 &1855441047
 Transform:

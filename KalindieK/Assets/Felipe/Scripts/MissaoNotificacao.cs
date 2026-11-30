@@ -7,9 +7,9 @@ public class MissaoNotificacao : MonoBehaviour
 {
     [Header("Referências")]
     public Empregado empregado;
-    public MoneyManager moneyManager;
+    //public MoneyManager moneyManager;
     public ComputerDialogueManager dialogueManager;   // pra saber se o email está aberto
-
+    [SerializeField] private PostsMoneyScriptableObjects _config;
     [Header("UI da Notificação")]
     public GameObject painelNotificacao;
     public Button botaoEntregar;
@@ -21,9 +21,9 @@ public class MissaoNotificacao : MonoBehaviour
     public float feedbackDuration = 2f;
 
     [Header("Tempos")]
-    public float intervaloNotificacao = 20f;   // a cada quantos segundos aparece
+    public float intervaloNotificacao = 150f;   // a cada quantos segundos aparece
     public float tempoMissao = 10f;            // tempo até o empregado voltar e pagar
-    public float tempoParaAceitar = 8f;        // tempo que a notificação fica na tela (0 = infinito)
+    public float tempoParaAceitar = 10f;        // tempo que a notificação fica na tela (0 = infinito)
 
     [Header("Recompensa")]
     public float recompensa = 150f;
@@ -116,8 +116,8 @@ public class MissaoNotificacao : MonoBehaviour
         yield return new WaitForSeconds(tempoMissao);
 
         empregado.ReleaseEmployee();
-        moneyManager.AddMoney(recompensa);
-
+        _config.moneyAtualizated += recompensa;
+        GameController.Instance.UpdateUI();
         ShowFeedback($"Missão concluída! +${recompensa:F0}");
     }
 

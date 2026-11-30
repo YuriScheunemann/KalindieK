@@ -78,7 +78,6 @@ public class GameController : MonoBehaviour
     void Awake()
     {
         Instance = this;
-
         _likeAndDislike = GetComponent<LikeAndDislike>();
         _upgradeManager = GetComponent<UpgradeManager>();
     }

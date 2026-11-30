@@ -13,16 +13,16 @@ MonoBehaviour:
   m_Name: PostsMoneyScriptableObjects
   m_EditorClassIdentifier: Assembly-CSharp::PostsMoneyScriptableObjects
   moneyWinPerSecond: 2
-  moneyAtualizated: 0
+  moneyAtualizated: 15.656933
   maxMoneyWin: 0
   moneyInBank: 0
   newGame: 0
-  newGameViews: 1
+  newGameViews: 0
   newGameUpgrades: 0
   newGameImages: 0
   newGameAvaliation: 0
-  newGameComments: 1
-  newGameLoadPost: 1
+  newGameComments: 0
+  newGameLoadPost: 0
   newGameQuest: 0
   newAdvertising: 0
   newGameCutscene: 1
