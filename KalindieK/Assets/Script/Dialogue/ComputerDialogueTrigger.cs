@@ -10,7 +10,15 @@ public class ComputerDialogueTrigger : MonoBehaviour
 
     [Header("Manager")]
     [SerializeField] private ComputerDialogueManager dialogueManager;
+    [SerializeField] private PostsMoneyScriptableObjects config;
 
+    private void Start()
+    {
+        if (!config.newGameEmail)
+            dialogueManager.LoadEmail();
+        else
+            config.newGameEmail = false;
+    }
     public void LiberarConversa()
     {
         conversaLiberada = true;

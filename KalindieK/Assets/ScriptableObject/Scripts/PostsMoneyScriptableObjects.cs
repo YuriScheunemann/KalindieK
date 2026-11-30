@@ -18,16 +18,17 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newGameQuest = true;
     public bool newAdvertising = true;
     public bool newGameCutscene = true;
-   /* private void OnEnable()
-    {
-        if (newGame == true)
-        {
-            moneyAtualizated = 0f;
-            moneyInBank = 0f;
-            newGame = false;
-           Debug.Log("NEWGAMEFALSE");
-        }
-    }*/
+    public bool newGameEmail = true;
+    /* private void OnEnable()
+     {
+         if (newGame == true)
+         {
+             moneyAtualizated = 0f;
+             moneyInBank = 0f;
+             newGame = false;
+            Debug.Log("NEWGAMEFALSE");
+         }
+     }*/
 
     public void NewGameBtn()
     {
@@ -41,5 +42,6 @@ public class PostsMoneyScriptableObjects : ScriptableObject
         newGameQuest = true;
         newAdvertising = true;
         newGameCutscene = true;
+        newGameEmail = true;
     }
 }

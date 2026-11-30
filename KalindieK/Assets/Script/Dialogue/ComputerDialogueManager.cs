@@ -1,15 +1,30 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
+public class DialogueEmail
+{    
+    public bool newGame = true;
+    public int emailCount;
+    public DialogueEmail( bool newGame, int emailCount)
+    {       
+        this.newGame = newGame;
+        this.emailCount = emailCount;
+    }
+    public bool NewGame { get => newGame; }
+    public int PostCount { get => emailCount; }
+}
 public class ComputerDialogueManager : MonoBehaviour
 {
     // Disparado quando um diálogo termina (última resposta, sem próximo diálogo)
     public event System.Action OnDialogoConcluido;
     public bool PainelAberto => painelDialogo != null && painelDialogo.activeSelf;
 
+    [Header("SaveSystem")]
+    [SerializeField] private PostsMoneyScriptableObjects _config;
+    private int emailCount;
     [Header("Painel")]
     [SerializeField] private GameObject painelDialogo;
 
@@ -141,7 +156,8 @@ public class ComputerDialogueManager : MonoBehaviour
         {
            // Debug.LogWarning("Btn1 Prefab não foi atribuído no Inspector.");
         }
-
+        emailCount++;
+        SaveEmail();
         AtualizarAlturaDoContent();
     }
 
@@ -396,8 +412,6 @@ public class ComputerDialogueManager : MonoBehaviour
         img.preserveAspect = true;
         img.raycastTarget = false;
 
-        Debug.Log($"Imagem do Pete: {sprite.name} | {imgLargura:F0} x {imgAltura:F0} | balão {larguraBalao} x {alturaTotal:F0}");
-
         AtualizarLayout();
     }
 
@@ -450,9 +464,7 @@ public class ComputerDialogueManager : MonoBehaviour
         string lista = "";
 
         for (int i = 0; i < todos.Length; i++)
-            lista += $"[{i}] {todos[i].name}  ";
-
-        Debug.Log($"Balão '{objeto.name}' TMPs: {lista}");
+            lista += $"[{i}] {todos[i].name}  ";       
 
         if (todos.Length > 1)
         {
@@ -613,5 +625,21 @@ public class ComputerDialogueManager : MonoBehaviour
         DestruirEmail();
 
         painelDialogo.SetActive(false);
+    }
+
+    private void SaveEmail()
+    {
+        DialogueEmail dialogueEmail = new DialogueEmail(_config.newGame, emailCount);
+        string json = JsonUtility.ToJson(dialogueEmail);
+        string path = Application.persistentDataPath + "/email.json";
+        File.WriteAllText(path, json);
+    }
+
+    public void LoadEmail()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/email.json");
+        DialogueEmail dialogueEmail = JsonUtility.FromJson<DialogueEmail>(json);
+        _config.newGameEmail = dialogueEmail.newGame;
+        emailCount = dialogueEmail.emailCount;
     }
 }
