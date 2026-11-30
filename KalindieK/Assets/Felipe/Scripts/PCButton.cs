@@ -91,7 +91,7 @@ public class PCButton : MonoBehaviour
 
     public void BtnContinue()
     {
-        if (!_config.newGame)
+        if (File.Exists(Application.persistentDataPath + "/cutscene.json"))
         {
             if (jaIniciou)
                 return;
