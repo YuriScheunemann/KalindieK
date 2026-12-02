@@ -5,8 +5,7 @@ using UnityEngine;
 public class PatronTimeLeft : MonoBehaviour
 {
     [SerializeField] private MissaoNotificacao missaoNotificacao;
-    bool _isCoroutineRunning = false;
-    [SerializeField] private GameObject painelQuest;
+    bool _isCoroutineRunning = false;   
     [SerializeField] private TextMeshProUGUI _timeLeftTxt;
     void Update()
     {
@@ -17,8 +16,7 @@ public class PatronTimeLeft : MonoBehaviour
         }
         if(missaoNotificacao.timeToDo <= 0 && missaoNotificacao.IsQuestAccepted())
         {
-            _isCoroutineRunning = false;
-            painelQuest.SetActive(false);
+            _isCoroutineRunning = false;           
             missaoNotificacao.ResetQuest();
         }
     }

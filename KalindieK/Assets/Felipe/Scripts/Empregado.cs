@@ -44,7 +44,8 @@ public class Empregado : MonoBehaviour
     public float feedbackDuration = 2f;
 
     [SerializeField] private PostsMoneyScriptableObjects _config;
-    private bool _canSave = true;   
+    private bool _canSave = true;
+    [SerializeField] private GameObject btnBuy;
     void Start()
     {
         if (!_config.newAdvertising)
@@ -125,16 +126,15 @@ public class Empregado : MonoBehaviour
         GameController.Instance.SpendMoney(employeePrice);
 
         totalEmployees++;
-        employeePrice *= priceMultiplier;       
+        employeePrice *= priceMultiplier;
+        btnBuy.SetActive(false);
         UpdateUI();
         SaveAdvertising();
         ShowFeedback(
             "Você comprou um empregado!"
         );
 
-        Debug.Log(
-            "Comprou empregado!"
-        );
+       
 
         // =====================================================
         // PRIMEIRO EVENTO DO VÍRUS

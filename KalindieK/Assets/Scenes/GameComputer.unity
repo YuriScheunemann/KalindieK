@@ -1668,7 +1668,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PatronTimeLeft
   missaoNotificacao: {fileID: 1855441046}
-  painelQuest: {fileID: 1017402894}
   _timeLeftTxt: {fileID: 141829374}
 --- !u!1 &149272666
 GameObject:
@@ -21578,6 +21577,7 @@ MonoBehaviour:
   feedbackText: {fileID: 0}
   feedbackDuration: 2
   _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+  btnBuy: {fileID: 301420276}
 --- !u!4 &1801130267
 Transform:
   m_ObjectHideFlags: 0
@@ -22178,7 +22178,7 @@ MonoBehaviour:
   recompensa: 150
   makeAnAdvertising: {fileID: 301420276}
   launchAnAdvertising: {fileID: 467606365}
-  painelTimeLeft: {fileID: 1017402894}
+  painelQuest: {fileID: 0}
   painelTime: {fileID: 141829372}
 --- !u!4 &1855441047
 Transform:

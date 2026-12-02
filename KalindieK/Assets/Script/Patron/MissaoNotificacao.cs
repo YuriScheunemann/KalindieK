@@ -28,14 +28,14 @@ public class MissaoNotificacao : MonoBehaviour
 
     [Header("Recompensa")]
     public float recompensa = 150f;
-    private bool notificacaoAtiva = false;
+    private bool notificationActive = false;
     private Coroutine rotinaExpirar;
 
     private bool EmailAberto => dialogueManager != null && dialogueManager.PainelAberto;
     [Header("ShopBtns")]
     [SerializeField] private GameObject makeAnAdvertising;
     [SerializeField] private GameObject launchAnAdvertising;
-    [SerializeField] private GameObject painelTimeLeft;
+    [SerializeField] private GameObject painelQuest;
     [SerializeField] private GameObject painelTime;
     bool _acceptedQuest = false;
     void Start()
@@ -50,16 +50,18 @@ public class MissaoNotificacao : MonoBehaviour
         StartCoroutine(LoopNotificacoes());
     }
 
-    /* void Update()
-     {
-         // se o player abrir o email com a notificação na tela, ela some
-         if (notificacaoAtiva && EmailAberto)
-             FecharNotificacao();
-     }*/
+    void Update()
+    {
+        // se o player abrir o email com a notificação na tela, ela some
+        /*if (notificacaoAtiva && EmailAberto)
+            FecharNotificacao();*/
+        if (!notificationActive)
+            StartCoroutine(LoopNotificacoes());
+    }
 
     IEnumerator LoopNotificacoes()
     {
-        while (true)
+        while (!notificationActive)
         {
             yield return new WaitForSeconds(intervaloNotificacao);
 
@@ -68,7 +70,7 @@ public class MissaoNotificacao : MonoBehaviour
                 yield return null;
 
             // Não empilha notificações
-            if (!notificacaoAtiva)
+            if (!notificationActive)
                 MostrarNotificacao();
         }
     }
@@ -77,7 +79,7 @@ public class MissaoNotificacao : MonoBehaviour
     {
         if (EmailAberto) return;
 
-        notificacaoAtiva = true;
+        notificationActive = true;
         painelNotificacao.SetActive(true);
 
         if (textoNotificacao != null)
@@ -91,7 +93,11 @@ public class MissaoNotificacao : MonoBehaviour
     {
         yield return new WaitForSeconds(tempoParaAceitar);
         if (!_acceptedQuest)
+        {
             FecharNotificacao();
+            notificationActive = false;
+        }
+
     }
 
     public void FecharNotificacao()
@@ -103,23 +109,21 @@ public class MissaoNotificacao : MonoBehaviour
         }
 
         painelNotificacao.SetActive(false);
-        notificacaoAtiva = false;
     }
 
     void OnAccept()
     {
-        // Só fecha o painel se conseguiu pegar um empregado livre
-        print("Tentando aceitar a missão...");
+        // Só fecha o painel se conseguiu pegar um empregado livre     
         /* if (empregado.TryUseEmployee())
          {*/
         makeAnAdvertising.SetActive(true);
         launchAnAdvertising.SetActive(true);
-        painelTimeLeft.SetActive(true);
+        painelQuest.SetActive(true);
         //painelTimeLeft. (timeToDo)
         btnAcceptQuestObject.SetActive(false);
         _acceptedQuest = true;
         painelTime.SetActive(true);
-        FecharNotificacao();        
+        FecharNotificacao();
         //}
         // Se não tinha empregado livre, o Empregado já mostra "Sem empregados livres!"
         // e o painel continua aberto até expirar.
@@ -135,7 +139,7 @@ public class MissaoNotificacao : MonoBehaviour
         _config.moneyAtualizated += recompensa;
         makeAnAdvertising.SetActive(false);
         launchAnAdvertising.SetActive(false);
-        painelTimeLeft.SetActive(false);
+        painelQuest.SetActive(false);
         painelTime.SetActive(false);
         btnAcceptQuestObject.SetActive(true);
         GameController.Instance.UpdateUI();
@@ -162,5 +166,11 @@ public class MissaoNotificacao : MonoBehaviour
     {
         _acceptedQuest = false;
         timeToDo = 25f;
+        notificationActive = false;
+        painelTime.SetActive(false);
+        makeAnAdvertising.SetActive(false);
+        launchAnAdvertising.SetActive(false);
+        btnAcceptQuestObject.SetActive(true);
+        painelQuest.SetActive(false);
     }
 }
