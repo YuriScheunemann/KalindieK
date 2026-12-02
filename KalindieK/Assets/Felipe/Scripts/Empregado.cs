@@ -44,8 +44,7 @@ public class Empregado : MonoBehaviour
     public float feedbackDuration = 2f;
 
     [SerializeField] private PostsMoneyScriptableObjects _config;
-    private bool _canSave = true;
-
+    private bool _canSave = true;   
     void Start()
     {
         if (!_config.newAdvertising)

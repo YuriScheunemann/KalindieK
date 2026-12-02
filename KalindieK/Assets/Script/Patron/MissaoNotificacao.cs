@@ -36,7 +36,7 @@ public class MissaoNotificacao : MonoBehaviour
     [SerializeField] private GameObject makeAnAdvertising;
     [SerializeField] private GameObject launchAnAdvertising;
     [SerializeField] private GameObject painelTimeLeft;
-
+    [SerializeField] private GameObject painelTime;
     bool _acceptedQuest = false;
     void Start()
     {
@@ -118,6 +118,7 @@ public class MissaoNotificacao : MonoBehaviour
         //painelTimeLeft. (timeToDo)
         btnAcceptQuestObject.SetActive(false);
         _acceptedQuest = true;
+        painelTime.SetActive(true);
         FecharNotificacao();        
         //}
         // Se não tinha empregado livre, o Empregado já mostra "Sem empregados livres!"
@@ -135,6 +136,7 @@ public class MissaoNotificacao : MonoBehaviour
         makeAnAdvertising.SetActive(false);
         launchAnAdvertising.SetActive(false);
         painelTimeLeft.SetActive(false);
+        painelTime.SetActive(false);
         btnAcceptQuestObject.SetActive(true);
         GameController.Instance.UpdateUI();
         ShowFeedback($"Missão concluída! +${recompensa:F0}");
@@ -151,5 +153,14 @@ public class MissaoNotificacao : MonoBehaviour
         feedbackText.text = msg;
         yield return new WaitForSeconds(feedbackDuration);
         feedbackText.text = "";
+    }
+    public bool IsQuestAccepted()
+    {
+        return _acceptedQuest;
+    }
+    public void ResetQuest()
+    {
+        _acceptedQuest = false;
+        timeToDo = 25f;
     }
 }
