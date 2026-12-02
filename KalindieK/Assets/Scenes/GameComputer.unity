@@ -8719,7 +8719,7 @@ MonoBehaviour:
   contentChat: {fileID: 122889118}
   prefabMensagemIA: {fileID: 540174519384400001, guid: a078dafa223f36642b47f3614f4862d8, type: 3}
   prefabMensagemJogador: {fileID: 923355038341154941, guid: 25ffe91f91a7f384ca85748c151fa9e2, type: 3}
-  nomeJogador: You
+  nomeJogador: Voce
   nomeIA: Pete
   larguraBalao: 490
   alturaBalao: 63
