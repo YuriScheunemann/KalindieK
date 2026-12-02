@@ -5568,7 +5568,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &301420277
 RectTransform:
   m_ObjectHideFlags: 0
@@ -5636,6 +5636,18 @@ MonoBehaviour:
       - m_Target: {fileID: 1801130266}
         m_TargetAssemblyTypeName: Empregado, Assembly-CSharp
         m_MethodName: BuyEmployee
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+      - m_Target: {fileID: 1801130266}
+        m_TargetAssemblyTypeName: Empregado, Assembly-CSharp
+        m_MethodName: AdvertisingCanLoad
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7264,12 +7276,12 @@ GameObject:
   - component: {fileID: 467606368}
   - component: {fileID: 467606367}
   m_Layer: 5
-  m_Name: vender
+  m_Name: launchBtn
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &467606366
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7334,9 +7346,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1801130266}
-        m_TargetAssemblyTypeName: Empregado, Assembly-CSharp
-        m_MethodName: ReleaseEmployee
+      - m_Target: {fileID: 1855441046}
+        m_TargetAssemblyTypeName: MissaoNotificacao, Assembly-CSharp
+        m_MethodName: AdvertisingLaunch
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -11390,7 +11402,7 @@ GameObject:
   - component: {fileID: 777026169}
   - component: {fileID: 777026168}
   m_Layer: 0
-  m_Name: btnReward
+  m_Name: btnAcceptQuest
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -21825,15 +21837,19 @@ MonoBehaviour:
   dialogueManager: {fileID: 609773039}
   _config: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   painelNotificacao: {fileID: 1017402894}
-  botaoEntregar: {fileID: 777026168}
-  botaoFechar: {fileID: 843912772}
+  btnAcceptQuest: {fileID: 777026168}
+  btnCloseQuest: {fileID: 843912772}
   textoNotificacao: {fileID: 1091153504}
   feedbackText: {fileID: 958093709}
   feedbackDuration: 2
-  intervaloNotificacao: 150
+  intervaloNotificacao: 2
   tempoMissao: 10
+  timeToDo: 25
   tempoParaAceitar: 10
   recompensa: 150
+  makeAnAdvertising: {fileID: 301420276}
+  launchAnAdvertising: {fileID: 467606365}
+  painelTimeLeft: {fileID: 1017402894}
 --- !u!4 &1855441047
 Transform:
   m_ObjectHideFlags: 0

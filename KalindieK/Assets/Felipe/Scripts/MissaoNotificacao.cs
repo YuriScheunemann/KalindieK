@@ -12,10 +12,10 @@ public class MissaoNotificacao : MonoBehaviour
     [SerializeField] private PostsMoneyScriptableObjects _config;
     [Header("UI da Notificação")]
     public GameObject painelNotificacao;
-    public Button botaoEntregar;
-    public Button botaoFechar;
+    public Button btnAcceptQuest;
+    public Button btnCloseQuest;
     public TextMeshProUGUI textoNotificacao;
-
+    private GameObject btnAcceptQuestObject;
     [Header("Feedback")]
     public TextMeshProUGUI feedbackText;
     public float feedbackDuration = 2f;
@@ -28,7 +28,6 @@ public class MissaoNotificacao : MonoBehaviour
 
     [Header("Recompensa")]
     public float recompensa = 150f;
-
     private bool notificacaoAtiva = false;
     private Coroutine rotinaExpirar;
 
@@ -37,23 +36,26 @@ public class MissaoNotificacao : MonoBehaviour
     [SerializeField] private GameObject makeAnAdvertising;
     [SerializeField] private GameObject launchAnAdvertising;
     [SerializeField] private GameObject painelTimeLeft;
+
+    bool _acceptedQuest = false;
     void Start()
     {
         painelNotificacao.SetActive(false);
-        botaoEntregar.onClick.AddListener(OnAccept);
+        btnAcceptQuest.onClick.AddListener(OnAccept);
 
-        if (botaoFechar != null)
-            botaoFechar.onClick.AddListener(FecharNotificacao);
+        if (btnCloseQuest != null)
+            btnCloseQuest.onClick.AddListener(FecharNotificacao);
 
+        btnAcceptQuestObject = btnAcceptQuest.gameObject;
         StartCoroutine(LoopNotificacoes());
     }
 
-    void Update()
-    {
-        // se o player abrir o email com a notificação na tela, ela some
-        if (notificacaoAtiva && EmailAberto)
-            FecharNotificacao();
-    }
+    /* void Update()
+     {
+         // se o player abrir o email com a notificação na tela, ela some
+         if (notificacaoAtiva && EmailAberto)
+             FecharNotificacao();
+     }*/
 
     IEnumerator LoopNotificacoes()
     {
@@ -81,14 +83,15 @@ public class MissaoNotificacao : MonoBehaviour
         if (textoNotificacao != null)
             textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda ({tempoMissao:F0}s) e ganhe ${recompensa:F0}";
 
-        if (tempoParaAceitar > 0)
+        if (tempoParaAceitar > 0 && !_acceptedQuest)
             rotinaExpirar = StartCoroutine(ExpirarNotificacao());
     }
 
     IEnumerator ExpirarNotificacao()
     {
         yield return new WaitForSeconds(tempoParaAceitar);
-        FecharNotificacao();
+        if (!_acceptedQuest)
+            FecharNotificacao();
     }
 
     public void FecharNotificacao()
@@ -106,24 +109,33 @@ public class MissaoNotificacao : MonoBehaviour
     void OnAccept()
     {
         // Só fecha o painel se conseguiu pegar um empregado livre
-        if (empregado.TryUseEmployee())
-        {
-            makeAnAdvertising.SetActive(true);
-            launchAnAdvertising.SetActive(true);
-            painelTimeLeft.SetActive(true);
-            //painelTimeLeft. (timeToDo)
-            FecharNotificacao();
-            StartCoroutine(MissaoRoutine());
-        }
+        print("Tentando aceitar a missão...");
+        /* if (empregado.TryUseEmployee())
+         {*/
+        makeAnAdvertising.SetActive(true);
+        launchAnAdvertising.SetActive(true);
+        painelTimeLeft.SetActive(true);
+        //painelTimeLeft. (timeToDo)
+        btnAcceptQuestObject.SetActive(false);
+        _acceptedQuest = true;
+        FecharNotificacao();        
+        //}
         // Se não tinha empregado livre, o Empregado já mostra "Sem empregados livres!"
         // e o painel continua aberto até expirar.
     }
-
+    public void AdvertisingLaunch()
+    {
+        StartCoroutine(MissaoRoutine());
+    }
     IEnumerator MissaoRoutine()
     {
         yield return new WaitForSeconds(tempoMissao);
         empregado.ReleaseEmployee();
         _config.moneyAtualizated += recompensa;
+        makeAnAdvertising.SetActive(false);
+        launchAnAdvertising.SetActive(false);
+        painelTimeLeft.SetActive(false);
+        btnAcceptQuestObject.SetActive(true);
         GameController.Instance.UpdateUI();
         ShowFeedback($"Missão concluída! +${recompensa:F0}");
     }
