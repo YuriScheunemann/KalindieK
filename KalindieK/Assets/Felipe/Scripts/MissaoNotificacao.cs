@@ -32,11 +32,14 @@ public class MissaoNotificacao : MonoBehaviour
     private Coroutine rotinaExpirar;
 
     private bool EmailAberto => dialogueManager != null && dialogueManager.PainelAberto;
-
+    [Header("ShopBtns")]
+    [SerializeField] private GameObject makeAnAdvertising;
+    [SerializeField] private GameObject launchAnAdvertising;
+    [SerializeField] private GameObject painelTimeLeft;
     void Start()
     {
         painelNotificacao.SetActive(false);
-        botaoEntregar.onClick.AddListener(AoClicarEntregar);
+        botaoEntregar.onClick.AddListener(OnAccept);
 
         if (botaoFechar != null)
             botaoFechar.onClick.AddListener(FecharNotificacao);
@@ -75,7 +78,7 @@ public class MissaoNotificacao : MonoBehaviour
         painelNotificacao.SetActive(true);
 
         if (textoNotificacao != null)
-            textoNotificacao.text = $"Nova missão! Envie 1 empregado ({tempoMissao:F0}s) e ganhe ${recompensa:F0}";
+            textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda ({tempoMissao:F0}s) e ganhe ${recompensa:F0}";
 
         if (tempoParaAceitar > 0)
             rotinaExpirar = StartCoroutine(ExpirarNotificacao());
@@ -99,11 +102,14 @@ public class MissaoNotificacao : MonoBehaviour
         notificacaoAtiva = false;
     }
 
-    void AoClicarEntregar()
+    void OnAccept()
     {
         // Só fecha o painel se conseguiu pegar um empregado livre
         if (empregado.TryUseEmployee())
         {
+            makeAnAdvertising.SetActive(true);
+            launchAnAdvertising.SetActive(true);
+            painelTimeLeft.SetActive(true);
             FecharNotificacao();
             StartCoroutine(MissaoRoutine());
         }
@@ -114,7 +120,6 @@ public class MissaoNotificacao : MonoBehaviour
     IEnumerator MissaoRoutine()
     {
         yield return new WaitForSeconds(tempoMissao);
-
         empregado.ReleaseEmployee();
         _config.moneyAtualizated += recompensa;
         GameController.Instance.UpdateUI();
