@@ -91,8 +91,7 @@ public class GameController : MonoBehaviour
             activeConfig.moneyAtualizated = 0f;
             activeConfig.moneyInBank = 0f;
             _moneyWinPerButtonMax = 0f;
-            postCount = 0;
-            print("NEWGAME");
+            postCount = 0;           
             SaveMoney();
         }
         else
@@ -100,14 +99,12 @@ public class GameController : MonoBehaviour
             if (File.Exists(Application.persistentDataPath + "/money.json"))
             {
                 LoadMoney();
-                OnLoadGame.AddListener(LoadMoney);
-                print("Arquivo de dinheiro carregado com sucesso!");
+               // OnLoadGame.AddListener(LoadMoney);              
             }
             else
             {
                 SaveMoney();
-                OnSaveGame.AddListener(SaveMoney);
-                print("Arquivo de dinheiro criado com sucesso!");
+               // OnSaveGame.AddListener(SaveMoney);              
             }
         }
         UpdateUI();

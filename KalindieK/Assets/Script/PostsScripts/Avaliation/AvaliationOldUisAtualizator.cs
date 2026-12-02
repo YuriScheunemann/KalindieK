@@ -13,11 +13,6 @@ public class AtualizateOldUis
 public class AvaliationOldUisAtualizator : MonoBehaviour
 {
     bool atualizateOldUis = false;
-    private void Start()
-    {
-        GameController.Instance.OnSaveGame.AddListener(SaveAtualizationOldUis);
-        LoadAtualizationOldUis();
-    }
     private void OnEnable()
     {
         if (GameController.Instance.UpgradeManager.AvaliationsOn && !atualizateOldUis)
@@ -27,8 +22,18 @@ public class AvaliationOldUisAtualizator : MonoBehaviour
             StartCoroutine(likeAndDislike.OldLikesUis());
             StartCoroutine(likeAndDislike.OldDislikesUis());
             atualizateOldUis = true;
+            SaveAtualizationOldUis();
         }
     }
+    private void Start()
+    {
+        if (GameController.Instance.UpgradeManager.AvaliationsOn && !atualizateOldUis)
+        {
+            LoadAtualizationOldUis();          
+        }
+            
+    }
+   
     void SaveAtualizationOldUis()
     {
         AtualizateOldUis atualizatedOldUis = new AtualizateOldUis(atualizateOldUis);

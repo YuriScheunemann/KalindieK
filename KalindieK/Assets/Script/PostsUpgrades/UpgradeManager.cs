@@ -55,8 +55,7 @@ public class UpgradeManager : MonoBehaviour
         Instance = this;
     }
     void Start()
-    {
-        GameController.Instance.OnSaveGame.AddListener(SaveGameUpgrades);
+    {       
         if (Configuration.newGameUpgrades)
         {
             AbaComentsOn = false;

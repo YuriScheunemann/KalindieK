@@ -13,17 +13,20 @@ public class LastQuest
     public float dinheiroAtual;
     public int empregadosAtual;
     public int postsAtual;
+    public bool questActived;
     public bool _newGame = true;
-    public LastQuest(float dinheiroAtual, int empregadosAtual, int postsAtual, bool newGame)
+    public LastQuest(float dinheiroAtual, int empregadosAtual, int postsAtual, bool questActived, bool newGame)
     {
         this.dinheiroAtual = dinheiroAtual;
         this.empregadosAtual = empregadosAtual;
         this.postsAtual = postsAtual;
+        this.questActived = questActived;
         _newGame = newGame;
     }
     public float MoneyAtualizated { get => dinheiroAtual; }
     public int MoneyInBank { get => empregadosAtual; }
     public int MoneyWinPerButtonMax { get => postsAtual; }
+    public bool QuestActived { get => questActived; }
     public bool NewGame { get => _newGame; }
 }
 
@@ -66,7 +69,7 @@ public class EndGameQuest : MonoBehaviour
     public string nomeCenaCutscene = "Cutscene";
 
     private bool liberado = false;
-    private bool questAtiva = false;
+    private bool _questActive = false;
     private int dialogosConcluidos = 0;
     private Vector2 posicaoAberta;
     private Vector2 posicaoFechada;
@@ -75,7 +78,7 @@ public class EndGameQuest : MonoBehaviour
     [Header("ActualValues")]
     float dinheiroAtual;
     int empregadosAtual;
-    int postsAtual;
+    int postsAtual;  
     bool _canSave = true;
     void Start()
     {
@@ -127,13 +130,13 @@ public class EndGameQuest : MonoBehaviour
     {
         dialogosConcluidos++;
 
-        if (!questAtiva && dialogosConcluidos >= dialogosNecessarios)
+        if (!_questActive && dialogosConcluidos >= dialogosNecessarios)
             AtivarQuest();
     }
 
     void AtivarQuest()
     {
-        questAtiva = true;
+        _questActive = true;
         AbrirPainel(); // já aparece deslizando; o botão de abrir só surge depois de fechar
     }
 
@@ -200,7 +203,7 @@ public class EndGameQuest : MonoBehaviour
         if (_canSave)
             StartCoroutine(saveCooldown());
 
-        if (!questAtiva) return;
+        if (!_questActive) return;
 
         dinheiroAtual = _config.moneyAtualizated;
 
@@ -251,7 +254,7 @@ public class EndGameQuest : MonoBehaviour
     }
     private void SaveQuest()
     {
-        LastQuest lastQuest = new LastQuest(dinheiroAtual, empregadosAtual, postsAtual, _config.newGameQuest);
+        LastQuest lastQuest = new LastQuest(dinheiroAtual, empregadosAtual, postsAtual, _questActive, _config.newGameQuest);
         string json = JsonUtility.ToJson(lastQuest);
         string path = Application.persistentDataPath + "/quest.json";
         File.WriteAllText(path, json);
@@ -260,10 +263,16 @@ public class EndGameQuest : MonoBehaviour
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/quest.json");
         LastQuest lastQuest = JsonUtility.FromJson<LastQuest>(json);
+        if (lastQuest.questActived)
+        {
+            print("Quest ativa carregada");
+            _questActive = true;
+            AbrirPainel();
+        }
         dinheiroAtual = lastQuest.dinheiroAtual;
         empregadosAtual = lastQuest.empregadosAtual;
         postsAtual = lastQuest.postsAtual;
-        _config.newGameQuest = lastQuest._newGame;
+        _config.newGameQuest = lastQuest._newGame;  
     }
     private IEnumerator saveCooldown()
     {

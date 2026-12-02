@@ -52,13 +52,16 @@ public class Empregado : MonoBehaviour
             LoadAdvertising();
         else
         {
-            File.Delete(Application.persistentDataPath + "/advertising.json");
-            _config.newAdvertising = false;
+            File.Delete(Application.persistentDataPath + "/advertising.json");            
         }
         UpdateUI();
 
         if (feedbackText != null)
             feedbackText.text = "";
+    }
+    public void AdvertisingCanLoad()
+    {
+        _config.newAdvertising = false;
     }
    /* private void Update()
     {

@@ -92,15 +92,11 @@ public class Patrocinio : MonoBehaviour
 
     IEnumerator PatrocinioRoutine()
     {
-        painelPatrocinio.SetActive(false);
-
-        Debug.Log("Patrocínio iniciado...");
+        painelPatrocinio.SetActive(false);        
 
         yield return new WaitForSeconds(60f);
 
-        moneySO.moneyAtualizated += recompensaAtual;
-
-        Debug.Log("Ganhou: $" + recompensaAtual);
+        moneySO.moneyAtualizated += recompensaAtual;     
 
         empregado.ReleaseEmployee();
 

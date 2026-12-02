@@ -214,8 +214,6 @@ public class ComputerDialogueManager : MonoBehaviour
 
     private void ClicouOpcao1()
     {
-        Debug.Log("CLICOU OPCAO 1");
-
         if (dialogoAtual == null)
         {
             return;

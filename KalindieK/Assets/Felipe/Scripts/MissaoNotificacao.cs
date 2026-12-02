@@ -23,6 +23,7 @@ public class MissaoNotificacao : MonoBehaviour
     [Header("Tempos")]
     public float intervaloNotificacao = 150f;   // a cada quantos segundos aparece
     public float tempoMissao = 10f;            // tempo até o empregado voltar e pagar
+    public float timeToDo = 25f;
     public float tempoParaAceitar = 10f;        // tempo que a notificação fica na tela (0 = infinito)
 
     [Header("Recompensa")]
@@ -110,6 +111,7 @@ public class MissaoNotificacao : MonoBehaviour
             makeAnAdvertising.SetActive(true);
             launchAnAdvertising.SetActive(true);
             painelTimeLeft.SetActive(true);
+            //painelTimeLeft. (timeToDo)
             FecharNotificacao();
             StartCoroutine(MissaoRoutine());
         }
