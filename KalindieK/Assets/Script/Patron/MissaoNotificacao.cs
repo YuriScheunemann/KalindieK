@@ -2,7 +2,29 @@ using UnityEngine;
 using TMPro;
 using System.Collections;
 using UnityEngine.UI;
+using System.IO;
 
+public class MissionPatron
+{
+    public float timeLeft;
+    public bool notificationActive;
+    public bool newGame = true;
+    public bool launchBtn = true;
+    public bool buyBtn = true;
+    public MissionPatron(float leftTime, bool notificationActive, bool _newGame, bool launchBtn, bool buyBtn)
+    {
+        this.timeLeft = leftTime;
+        this.notificationActive = notificationActive;
+        this.newGame = _newGame;
+        this.launchBtn = launchBtn;
+        this.buyBtn = BuyBtn;
+    }
+    public float LeftTime { get => timeLeft; }
+    public bool NotificationActive { get => notificationActive; }
+    public bool NewGame { get => newGame; }
+    public bool LaunchBtn { get => launchBtn; }
+    public bool BuyBtn { get => buyBtn; }
+}
 public class MissaoNotificacao : MonoBehaviour
 {
     [Header("Referências")]
@@ -172,5 +194,17 @@ public class MissaoNotificacao : MonoBehaviour
         launchAnAdvertising.SetActive(false);
         btnAcceptQuestObject.SetActive(true);
         painelQuest.SetActive(false);
+    }
+    private void PatronSave()
+    {
+        MissionPatron missionPatron = new MissionPatron(timeToDo, notificationActive, notificationActive, notificationActive, notificationActive);
+        string json = JsonUtility.ToJson(missionPatron);
+        string path = Application.persistentDataPath + "/money.json";
+        File.WriteAllText(path, json);
+    }
+    private void PatronLoad()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/money.json");
+        MissionPatron missionPatron = JsonUtility.FromJson<MissionPatron>(json);
     }
 }
