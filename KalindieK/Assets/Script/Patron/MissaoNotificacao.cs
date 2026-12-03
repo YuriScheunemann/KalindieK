@@ -13,7 +13,8 @@ public class MissionPatron
     public bool questAccepted = false;
     public string questTxt;
     public bool newGamePatron = true;
-    public MissionPatron(float leftTime, bool notificationActive, bool launchBtn, bool buyBtn, bool questAccepted, string questTxt, bool newGamePatron)
+    public float timeToAcceptQuest;
+    public MissionPatron(float leftTime, bool notificationActive, bool launchBtn, bool buyBtn, bool questAccepted, string questTxt, bool newGamePatron, float timeToAcceptQuest)
     {
         this.timeLeft = leftTime;
         this.notificationActive = notificationActive;
@@ -22,6 +23,7 @@ public class MissionPatron
         this.questAccepted = questAccepted;
         this.questTxt = questTxt;
         this.newGamePatron = newGamePatron;
+        this.timeToAcceptQuest = timeToAcceptQuest;
     }
     public float LeftTime { get => timeLeft; }
     public bool NotificationActive { get => notificationActive; }
@@ -30,6 +32,7 @@ public class MissionPatron
     public bool QuestAccepted { get => questAccepted; }
     public string QuestTxt { get => questTxt; }
     public bool NewGamePatron { get => newGamePatron; }
+    public float TimeToAcceptQuest { get => timeToAcceptQuest; }
 }
 public class MissaoNotificacao : MonoBehaviour
 {
@@ -51,9 +54,9 @@ public class MissaoNotificacao : MonoBehaviour
 
     [Header("Tempos")]
     public float intervaloNotificacao = 150f;   // a cada quantos segundos aparece
-    public float tempoMissao = 10f;            // tempo até o empregado voltar e pagar
+    public float MissionTime = 10f;            // tempo até o empregado voltar e pagar
     public float timeToDo = 25f;
-    public float tempoParaAceitar = 10f;        // tempo que a notificação fica na tela (0 = infinito)
+    public float timeToAccept = 10f;        // tempo que a notificação fica na tela (0 = infinito)
 
     [Header("Recompensa")]
     public float recompensa = 150f;
@@ -79,12 +82,12 @@ public class MissaoNotificacao : MonoBehaviour
         {
             _config.newGamePatron = false;
             painelNotificacao.SetActive(false);
-        }          
-        btnAcceptQuest.onClick.AddListener(OnAccept);       
-           
+        }
+        btnAcceptQuest.onClick.AddListener(OnAccept);
+
         if (btnCloseQuest != null)
             btnCloseQuest.onClick.AddListener(FecharNotificacao);
-        
+
         if (!_acceptedQuest)
             StartCoroutine(LoopNotificacoes());
     }
@@ -129,18 +132,18 @@ public class MissaoNotificacao : MonoBehaviour
             textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda ({timeToDo:F0}s) e ganhe ${recompensa:F0}";
 
         questText.text = textoNotificacao.text;
-        if (tempoParaAceitar > 0 && !_acceptedQuest)
+        if (timeToAccept > 0 && !_acceptedQuest)
             rotinaExpirar = StartCoroutine(ExpirarNotificacao());
     }
 
     IEnumerator ExpirarNotificacao()
     {
         bool acceptquest;
-        yield return new WaitForSeconds(tempoParaAceitar);
+        yield return new WaitForSeconds(timeToAccept);
         acceptquest = _acceptedQuest;
         if (!acceptquest)
         {
-            FecharNotificacao();            
+            FecharNotificacao();
         }
 
     }
@@ -179,7 +182,7 @@ public class MissaoNotificacao : MonoBehaviour
     }
     IEnumerator MissaoRoutine()
     {
-        yield return new WaitForSeconds(tempoMissao);
+        yield return new WaitForSeconds(MissionTime);
         empregado.ReleaseEmployee();
         _config.moneyAtualizated += recompensa;
         makeAnAdvertising.SetActive(false);
@@ -229,7 +232,7 @@ public class MissaoNotificacao : MonoBehaviour
     }
     private void PatronSave()
     {
-        MissionPatron missionPatron = new MissionPatron(timeToDo, notificationActive, launchBtn, buyBtn, _acceptedQuest, textoNotificacao.text, _config.newGamePatron);
+        MissionPatron missionPatron = new MissionPatron(timeToDo, notificationActive, launchBtn, buyBtn, _acceptedQuest, textoNotificacao.text, _config.newGamePatron, timeToAccept);
         string json = JsonUtility.ToJson(missionPatron);
         string path = Application.persistentDataPath + "/patron.json";
         File.WriteAllText(path, json);
@@ -247,6 +250,7 @@ public class MissaoNotificacao : MonoBehaviour
         timeToDo = missionPatron.LeftTime;
         textoNotificacao.text = missionPatron.QuestTxt;
         questText.text = missionPatron.QuestTxt;
+        timeToAccept = missionPatron.TimeToAcceptQuest;
         print("LoadNotBool " + notificationActive);
         painelNotificacao.SetActive(notificationActive);
         print("PainelActive " + painelNotificacao.activeSelf);
