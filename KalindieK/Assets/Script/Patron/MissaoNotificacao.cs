@@ -116,7 +116,7 @@ public class MissaoNotificacao : MonoBehaviour
                 yield return null;
 
             // Não empilha notificações
-            if (!notificationActive)
+            if (!notificationActive && !_acceptedQuest)
                 MostrarNotificacao();
         }
     }
@@ -129,7 +129,7 @@ public class MissaoNotificacao : MonoBehaviour
         painelNotificacao.SetActive(true);
 
         if (textoNotificacao != null)
-            textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda ({timeToDo:F0}s) e ganhe ${recompensa:F0}";
+            textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda em ({MissionTime:F0}s) e ganhe ${recompensa:F0}";
 
         questText.text = textoNotificacao.text;
         if (timeToAccept > 0 && !_acceptedQuest)
@@ -154,27 +154,21 @@ public class MissaoNotificacao : MonoBehaviour
             StopCoroutine(rotinaExpirar);
             rotinaExpirar = null;
         }
-
         painelNotificacao.SetActive(false);
         notificationActive = false;
     }
 
     void OnAccept()
-    {
-        // Só fecha o painel se conseguiu pegar um empregado livre     
+    {   
         /* if (empregado.TryUseEmployee())
          {*/
         makeAnAdvertising.SetActive(true);
         launchAnAdvertising.SetActive(true);
-        painelQuest.SetActive(true);
-        //painelTimeLeft. (timeToDo)
+        painelQuest.SetActive(true);        
         btnAcceptQuestObject.SetActive(false);
         _acceptedQuest = true;
         painelTime.SetActive(true);
-        FecharNotificacao();
-        //}
-        // Se não tinha empregado livre, o Empregado já mostra "Sem empregados livres!"
-        // e o painel continua aberto até expirar.
+        FecharNotificacao();       
     }
     public void AdvertisingLaunch()
     {
@@ -240,8 +234,7 @@ public class MissaoNotificacao : MonoBehaviour
     private void PatronLoad()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/patron.json");
-        MissionPatron missionPatron = JsonUtility.FromJson<MissionPatron>(json);
-        print("MissaoNotificacao: PatronLoad() - " + missionPatron.NotificationActive);
+        MissionPatron missionPatron = JsonUtility.FromJson<MissionPatron>(json);       
         _config.newGamePatron = missionPatron.NewGamePatron;
         notificationActive = missionPatron.NotificationActive;
         launchBtn = missionPatron.LaunchBtn;
@@ -250,10 +243,8 @@ public class MissaoNotificacao : MonoBehaviour
         timeToDo = missionPatron.LeftTime;
         textoNotificacao.text = missionPatron.QuestTxt;
         questText.text = missionPatron.QuestTxt;
-        timeToAccept = missionPatron.TimeToAcceptQuest;
-        print("LoadNotBool " + notificationActive);
-        painelNotificacao.SetActive(notificationActive);
-        print("PainelActive " + painelNotificacao.activeSelf);
+        timeToAccept = missionPatron.TimeToAcceptQuest;       
+        painelNotificacao.SetActive(notificationActive);        
         painelQuest.SetActive(_acceptedQuest);
         makeAnAdvertising.SetActive(buyBtn);
         painelTime.SetActive(_acceptedQuest);
