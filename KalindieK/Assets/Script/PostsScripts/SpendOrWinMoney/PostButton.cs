@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 public class PostButton : MonoBehaviour
 {
@@ -29,7 +30,7 @@ public class PostButton : MonoBehaviour
         cam = Camera.main;       
         viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         PostIndexList.Instance.postButtonList.Add(this);
-        PostIndexList.Instance.postBtns.Add(actived);
+        PostIndexList.Instance.postBtns.Add(actived);       
         PostsLoad.Instance.LoadBTNs();
         if (viewsSystem == null)
             return;
@@ -54,7 +55,7 @@ public class PostButton : MonoBehaviour
             avaliationObject.SetActive(true);
         if (viewsSystem != null)
             viewsSystem.ResetAndStartViews();     
-        actived = false;
+        actived = false;       
         gameObject.SetActive(actived);
     }  
 }

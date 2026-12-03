@@ -26,8 +26,8 @@ public class DayIntroController : MonoBehaviour
     {
         canvasGroup.alpha = 1f;
 
-        dayText.text = GameController.Instance.GetDay();
-        timeText.text = GameController.Instance.GetTime();
+        /*dayText.text = GameController.Instance.GetDay();
+        timeText.text = GameController.Instance.GetTime();*/
         locationText.text = GameController.Instance.GetLocation();
 
         yield return new WaitForSeconds(showTime);

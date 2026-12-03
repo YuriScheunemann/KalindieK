@@ -1,4 +1,5 @@
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 public class ViewsIdentificator : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class ViewsIdentificator : MonoBehaviour
         ViewsSystem viewsSystem = GameController.Instance.GetComponent<ViewsSystem>();
         _system = viewsSystem;
         PostIndexList.Instance.viewObject.Add(_gameObjectToActivate);
-        _system.viewsIdentificators.Add(this);
+        _system.viewsIdentificators.Add(this);        
         gameObject.SetActive(_isAddedToList);
         _system.viewsList.Add(_viewsText);
         _system.AtualizateViewString();

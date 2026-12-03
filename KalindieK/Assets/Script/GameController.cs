@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using UnityEngine;
@@ -12,6 +14,7 @@ public class Money
     public float _moneyWinPerButtonMax;
     public bool _newGame = true;
     public int postCount;
+
     public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, int postCount)
     {
         _moneyAtualizated = moneyAtualizated;
@@ -24,7 +27,7 @@ public class Money
     public float MoneyInBank { get => _moneyInBank; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
     public bool NewGame { get => _newGame; }
-    public int PostCount {  get => postCount; }
+    public int PostCount { get => postCount; }
 }
 
 public class GameController : MonoBehaviour
@@ -32,16 +35,16 @@ public class GameController : MonoBehaviour
     public static GameController Instance;
     [SerializeField] private PostAddictionInScroller postAddictionInScroller;
 
-    [Header("  DAY SYSTEM  ")]
+    /*[Header("  DAY SYSTEM  ")]
 
-    [Range(1, 999)]
+   /* [Range(1, 999)]
     public int day = 1;
 
     [Range(0, 23)]
     public int hour = 8;
 
     [Range(0, 59)]
-    public int minute = 0;
+    public int minute = 0;*/
 
     public string locationName = "Escritório";
 
@@ -74,7 +77,7 @@ public class GameController : MonoBehaviour
     public UpgradeManager UpgradeManager { get => _upgradeManager; }
 
     public int postCount = 0;
-    bool _canSave = true;
+    bool _canSave = true;   
     void Awake()
     {
         Instance = this;
@@ -115,14 +118,14 @@ public class GameController : MonoBehaviour
         _moneyWinPerButtonMax += moneyWinPerButton;
 
         isUpdating = true;
-
+        SaveMoney();
         UpdateUI();
     }
 
     void Update()
     {
-        if (_canSave)
-            StartCoroutine(SaveCoroutine());
+        /*if (_canSave)
+            StartCoroutine(SaveCoroutine());*/
         if (!isUpdating || activeConfig == null)
             return;
 
@@ -136,6 +139,7 @@ public class GameController : MonoBehaviour
         {
             isUpdating = false;
             postAddictionInScroller.AddPostInScroller();
+            SaveMoney();
             if (eventInvoked)
             {
                 onMoneyMaxReached.Invoke();
@@ -167,11 +171,13 @@ public class GameController : MonoBehaviour
             return;
         activeConfig.moneyAtualizated -= moneySpendPerButton;
         _moneyWinPerButtonMax -= moneySpendPerButton;
+        SaveMoney();
         UpdateUI();
     }
     public void NumberOfPosts(int morePost)
     {
         postCount += morePost;
+        SaveMoney();
     }
 
     private void SaveMoney()
@@ -194,7 +200,7 @@ public class GameController : MonoBehaviour
         postCount = money.postCount;
         UpdateUI();
     }
-    public string GetDay()
+    /*public string GetDay()
     {
         return $"DIA {day}";
     }
@@ -202,7 +208,7 @@ public class GameController : MonoBehaviour
     public string GetTime()
     {
         return $"{hour:00}:{minute:00}";
-    }
+    }*/
 
     public string GetLocation()
     {

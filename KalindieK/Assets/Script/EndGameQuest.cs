@@ -4,7 +4,6 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using DG.Tweening;
 using System.IO;
-using System.Collections.Generic;
 using System.Collections;
 
 [System.Serializable]
