@@ -75,10 +75,11 @@ public class MissaoNotificacao : MonoBehaviour
         btnAcceptQuestObject = btnAcceptQuest.gameObject;
         if (File.Exists(Application.persistentDataPath + "/patron.json"))
             PatronLoad();
-        else 
-            _config.newGamePatron = false;           
-
-        painelNotificacao.SetActive(false);
+        else
+        {
+            _config.newGamePatron = false;
+            painelNotificacao.SetActive(false);
+        }          
         btnAcceptQuest.onClick.AddListener(OnAccept);       
            
         if (btnCloseQuest != null)
@@ -101,7 +102,9 @@ public class MissaoNotificacao : MonoBehaviour
 
     IEnumerator LoopNotificacoes()
     {
-        while (!notificationActive)
+        bool notification = notificationActive;
+        bool acceptquest = _acceptedQuest;
+        while (!notification && !acceptquest)
         {
             yield return new WaitForSeconds(intervaloNotificacao);
 
@@ -123,7 +126,7 @@ public class MissaoNotificacao : MonoBehaviour
         painelNotificacao.SetActive(true);
 
         if (textoNotificacao != null)
-            textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda ({tempoMissao:F0}s) e ganhe ${recompensa:F0}";
+            textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda ({timeToDo:F0}s) e ganhe ${recompensa:F0}";
 
         questText.text = textoNotificacao.text;
         if (tempoParaAceitar > 0 && !_acceptedQuest)
@@ -141,7 +144,6 @@ public class MissaoNotificacao : MonoBehaviour
         }
 
     }
-
     public void FecharNotificacao()
     {
         if (rotinaExpirar != null)
@@ -236,6 +238,7 @@ public class MissaoNotificacao : MonoBehaviour
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/patron.json");
         MissionPatron missionPatron = JsonUtility.FromJson<MissionPatron>(json);
+        print("MissaoNotificacao: PatronLoad() - " + missionPatron.NotificationActive);
         _config.newGamePatron = missionPatron.NewGamePatron;
         notificationActive = missionPatron.NotificationActive;
         launchBtn = missionPatron.LaunchBtn;
@@ -244,7 +247,9 @@ public class MissaoNotificacao : MonoBehaviour
         timeToDo = missionPatron.LeftTime;
         textoNotificacao.text = missionPatron.QuestTxt;
         questText.text = missionPatron.QuestTxt;
+        print("LoadNotBool " + notificationActive);
         painelNotificacao.SetActive(notificationActive);
+        print("PainelActive " + painelNotificacao.activeSelf);
         painelQuest.SetActive(_acceptedQuest);
         makeAnAdvertising.SetActive(buyBtn);
         painelTime.SetActive(_acceptedQuest);
