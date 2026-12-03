@@ -34,7 +34,6 @@ public class CommentsRandomizer : MonoBehaviour
             _postIndexList._commentsIndexTxtList.Add(_commentIndex);
             _config.newGameLoadPost = false;
             _postIndexList.PostSave();
-        }       
-        print(alreadySaved + "After");
+        } 
     }   
 }

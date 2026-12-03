@@ -51,6 +51,7 @@ public class EndGameQuest : MonoBehaviour
     [Header("Painel")]
     public RectTransform painel;
     public CanvasGroup painelCanvasGroup;   // opcional, só pro fade
+    GameObject painelGameObject;
     public Button botaoFechar;
     public Button botaoAbrir;               // fica fora do painel
     public float duracaoAnimacao = 0.4f;
@@ -82,7 +83,8 @@ public class EndGameQuest : MonoBehaviour
     bool _canSave = true;
     void Start()
     {
-        if (!_config.newGameQuest)
+        painelGameObject = painel != null ? painel.gameObject : null;
+        if (File.Exists(Application.persistentDataPath + "/quest.json"))
             LoadQuest();
         else
             _config.newGameQuest = false;
@@ -265,9 +267,8 @@ public class EndGameQuest : MonoBehaviour
         LastQuest lastQuest = JsonUtility.FromJson<LastQuest>(json);
         if (lastQuest.questActived)
         {
-            print("Quest ativa carregada");
             _questActive = true;
-            AbrirPainel();
+            painelGameObject.SetActive(true);
         }
         dinheiroAtual = lastQuest.dinheiroAtual;
         empregadosAtual = lastQuest.empregadosAtual;

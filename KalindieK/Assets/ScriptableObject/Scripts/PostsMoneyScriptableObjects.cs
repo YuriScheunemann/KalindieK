@@ -1,3 +1,4 @@
+using System.IO;
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PostsMoneyScriptableObjects", menuName = "ScriptableObjects/PostsMoneyScriptableObjects", order = 1)]
@@ -19,6 +20,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newAdvertising = true;
     public bool newGameCutscene = true;
     public bool newGameEmail = true;
+    public bool newGamePatron = true;
     /* private void OnEnable()
      {
          if (newGame == true)
@@ -43,5 +45,9 @@ public class PostsMoneyScriptableObjects : ScriptableObject
         newAdvertising = true;
         newGameCutscene = true;
         newGameEmail = true;
+        newGamePatron = true;
+        File.Delete(Application.persistentDataPath + "/patron.json");
+        File.Exists(Application.persistentDataPath + "/quest.json");
+        File.Delete(Application.persistentDataPath + "/upgrades.json");
     }
 }

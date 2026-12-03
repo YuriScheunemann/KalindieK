@@ -56,16 +56,17 @@ public class UpgradeManager : MonoBehaviour
     }
     void Start()
     {       
-        if (Configuration.newGameUpgrades)
+        if (File.Exists(Application.persistentDataPath + "/upgrades.json"))
         {
-            AbaComentsOn = false;
-            AvaliationsOn = false;
+            LoadGameUpgrades();
         }
         else
         {
-           LoadGameUpgrades();
-        }
-        Configuration.newGameUpgrades = false;
+            File.Delete(Application.persistentDataPath + "/upgrades.json");
+            AbaComentsOn = false;
+            AvaliationsOn = false;
+            Configuration.newGameUpgrades = false;
+        }        
     }
     public void UpgradeAbaComentarios(SpendMoneyButton spendBtn)
     {

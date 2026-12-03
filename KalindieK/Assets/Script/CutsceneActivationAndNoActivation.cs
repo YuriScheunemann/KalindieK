@@ -27,8 +27,7 @@ public class CutsceneActivationAndNoActivation : MonoBehaviour
                 telephoneEvent.PararTelefone();
                 for (int i = 0; i < _gameObjects.Length; i++)
                 {
-                    _gameObjects[i].SetActive(false);
-                    print("Load " + i);
+                    _gameObjects[i].SetActive(false);                   
                 }
             }
         }
@@ -39,7 +38,6 @@ public class CutsceneActivationAndNoActivation : MonoBehaviour
                 _gameObjects[i].SetActive(true);
             }
             _config.newGameCutscene = false;
-            print("NEWCUTSCENE");
             SaveCutscene();
         }
     }
