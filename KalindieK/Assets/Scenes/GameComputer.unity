@@ -12848,7 +12848,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 843912773}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1855441046}
+        m_TargetAssemblyTypeName: MissaoNotificacao, Assembly-CSharp
+        m_MethodName: FecharNotificacao
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &843912773
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -21226,17 +21238,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
---- !u!114 &1616369591 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3958072720906950895, guid: c515b1278c75eb6478e5c64ea6f8541e, type: 3}
-  m_PrefabInstance: {fileID: 8964227601394585409}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1e20c27987d21814c9edc59c64b137ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ViewsIdentificator
 --- !u!1 &1621808359
 GameObject:
   m_ObjectHideFlags: 0
@@ -22363,7 +22364,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 603277505}
   m_Direction: 2
   m_Value: 1
-  m_Size: 1
+  m_Size: 0.9999999
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -23041,7 +23042,7 @@ MonoBehaviour:
   questText: {fileID: 1545487048}
   feedbackText: {fileID: 958093709}
   feedbackDuration: 2
-  intervaloNotificacao: 2
+  intervaloNotificacao: 30
   MissionTime: 10
   timeToDo: 25
   timeToAccept: 10
@@ -27914,7 +27915,6 @@ MonoBehaviour:
   postIndexList: {fileID: 8950075604578928879}
   _congfig: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
   commentsSO: {fileID: 11400000, guid: a23e7643d65c8284e99d88f37629430a, type: 2}
-  viewsIdentificator: {fileID: 1616369591}
 --- !u!114 &8950075604578928879
 MonoBehaviour:
   m_ObjectHideFlags: 0
