@@ -51,7 +51,7 @@ public class EndGameQuest : MonoBehaviour
     [Header("Painel")]
     public RectTransform painel;
     public CanvasGroup painelCanvasGroup;   // opcional, só pro fade
-    GameObject painelGameObject;
+    private GameObject _painelGameObject;
     public Button botaoFechar;
     public Button botaoAbrir;               // fica fora do painel
     public float duracaoAnimacao = 0.4f;
@@ -79,15 +79,20 @@ public class EndGameQuest : MonoBehaviour
     [Header("ActualValues")]
     float dinheiroAtual;
     int empregadosAtual;
-    int postsAtual;  
+    int postsAtual;
     bool _canSave = true;
     void Start()
     {
-        painelGameObject = painel != null ? painel.gameObject : null;
+        _painelGameObject = painel.gameObject;
         if (File.Exists(Application.persistentDataPath + "/quest.json"))
             LoadQuest();
         else
+        {
+            _questActive = false;
             _config.newGameQuest = false;
+            _painelGameObject.SetActive(false);
+        }
+
 
         if (botaoFinal != null)
         {
@@ -97,10 +102,9 @@ public class EndGameQuest : MonoBehaviour
 
         if (painel != null)
         {
+            // posição que você deixou no editor = posição "aberta"
             posicaoAberta = painel.anchoredPosition;
             posicaoFechada = posicaoAberta + new Vector2(painel.rect.width + margemFora, 0f);
-
-            painel.gameObject.SetActive(false);
         }
 
         if (botaoFechar != null)
@@ -188,7 +192,7 @@ public class EndGameQuest : MonoBehaviour
 
         seq.OnComplete(() =>
         {
-            painel.gameObject.SetActive(false);
+            // painel.gameObject.SetActive(false);
 
             if (botaoAbrir != null)
                 botaoAbrir.gameObject.SetActive(true);
@@ -266,12 +270,12 @@ public class EndGameQuest : MonoBehaviour
         if (lastQuest.questActived)
         {
             _questActive = true;
-            painelGameObject.SetActive(true);
+            _painelGameObject.SetActive(true);
         }
         dinheiroAtual = lastQuest.dinheiroAtual;
         empregadosAtual = lastQuest.empregadosAtual;
         postsAtual = lastQuest.postsAtual;
-        _config.newGameQuest = lastQuest._newGame;  
+        _config.newGameQuest = lastQuest._newGame;
     }
     private IEnumerator saveCooldown()
     {

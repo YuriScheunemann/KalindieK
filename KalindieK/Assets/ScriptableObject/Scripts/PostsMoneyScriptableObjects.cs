@@ -47,7 +47,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
         newGameEmail = true;
         newGamePatron = true;
         File.Delete(Application.persistentDataPath + "/patron.json");
-        File.Exists(Application.persistentDataPath + "/quest.json");
+        File.Delete(Application.persistentDataPath + "/quest.json");
         File.Delete(Application.persistentDataPath + "/upgrades.json");
     }
 }
