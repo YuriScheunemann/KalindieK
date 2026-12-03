@@ -48,8 +48,8 @@ public class PostButton : MonoBehaviour
     { 
         moneyWinPerButton = 12.5f;
         viewsIdentificator.Posted();
-        GameController.Instance.StartUpdating(moneyWinPerButton);
-        if(upgradeManager.AbaComentsOn)
+        GameController.Instance.StartUpdating(moneyWinPerButton);       
+        if (upgradeManager.AbaComentsOn)
             commentBtn.SetActive(true);
         if(upgradeManager.AvaliationsOn)
             avaliationObject.SetActive(true);

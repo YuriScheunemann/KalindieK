@@ -25,9 +25,7 @@ public class PostIndexList : MonoBehaviour
     public List<TextMeshProUGUI> commentsTxt = new List<TextMeshProUGUI>();
     public List<int> _commentsIndexTxtList = new List<int>();
     public List<bool> _alreadySavedComments = new List<bool>();
-    public List<CommentsRandomizer> _commentsRandomizerList = new List<CommentsRandomizer>();
-
-    [SerializeField] private PostsLoad _postLoad;
+    public List<CommentsRandomizer> _commentsRandomizerList = new List<CommentsRandomizer>();    [SerializeField] private PostsLoad _postLoad;
     private void Awake()
     {
         Instance = this;
