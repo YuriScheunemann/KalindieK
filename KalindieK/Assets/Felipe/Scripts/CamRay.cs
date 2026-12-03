@@ -94,7 +94,7 @@ public class CamRay : MonoBehaviour
         {
             TocarSom();
 
-            SceneManager.LoadScene(currentTrigger.nomeCena);
+            CRTEntrar.Entrar(currentTrigger.nomeCena);
         }
     }
 
