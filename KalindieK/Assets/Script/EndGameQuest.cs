@@ -97,11 +97,9 @@ public class EndGameQuest : MonoBehaviour
 
         if (painel != null)
         {
-            // posição que você deixou no editor = posição "aberta"
             posicaoAberta = painel.anchoredPosition;
             posicaoFechada = posicaoAberta + new Vector2(painel.rect.width + margemFora, 0f);
 
-            // a quest começa escondida
             painel.gameObject.SetActive(false);
         }
 
