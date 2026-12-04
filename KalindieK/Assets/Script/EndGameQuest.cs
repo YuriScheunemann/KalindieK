@@ -91,8 +91,6 @@ public class EndGameQuest : MonoBehaviour
             _config.newGameQuest = false;
             _painelGameObject.SetActive(false);
         }
-
-
         if (botaoFinal != null)
         {
             botaoFinal.gameObject.SetActive(false);

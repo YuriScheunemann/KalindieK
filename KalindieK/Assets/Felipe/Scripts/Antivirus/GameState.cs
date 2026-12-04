@@ -80,10 +80,6 @@ public class GameState : MonoBehaviour
     {
         virusSystemUnlocked = true;
         virusTimer = 0f;
-
-        Debug.Log(
-            "Sistema de vírus liberado."
-        );
     }
 
     // =========================================================
@@ -106,14 +102,7 @@ public class GameState : MonoBehaviour
 
         // Libera o evento
         virusEventStarted = true;
-
-        Debug.Log(
-            "NOVO EVENTO DE VÍRUS!"
-        );
-
-        Debug.Log(
-            "Infecção começou em 0."
-        );
+      
 
         if (VirusEventManager.Instance != null)
         {
@@ -212,11 +201,7 @@ public class GameState : MonoBehaviour
     public void StartAntivirusTreatment()
     {
         if (!virusActive)
-        {
-            Debug.Log(
-                "ANTIVÍRUS: nenhum vírus ativo."
-            );
-
+        {         
             return;
         }
 
@@ -229,10 +214,6 @@ public class GameState : MonoBehaviour
         {
             VirusEventManager.Instance.EndVirus();
         }
-
-        Debug.Log(
-            "ANTIVÍRUS INICIADO!"
-        );
     }
 
     // =========================================================

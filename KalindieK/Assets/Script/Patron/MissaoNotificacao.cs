@@ -74,6 +74,7 @@ public class MissaoNotificacao : MonoBehaviour
     bool buyBtn = true;
     bool launchBtn = true;
     bool _canSave = true;
+    bool loopNotification;
     void Start()
     {
         btnAcceptQuestObject = btnAcceptQuest.gameObject;
@@ -95,7 +96,7 @@ public class MissaoNotificacao : MonoBehaviour
 
     void Update()
     {
-        if (!notificationActive && !_acceptedQuest)
+        if (!notificationActive && !_acceptedQuest && loopNotification)
             StartCoroutine(LoopNotificacoes());
         if (_canSave)
             StartCoroutine(SaveCoroutine());
@@ -105,14 +106,16 @@ public class MissaoNotificacao : MonoBehaviour
     {
         bool notification = notificationActive;
         bool acceptquest = _acceptedQuest;
-        while (!notification && !acceptquest)
+        bool loopNotificationIE = loopNotification;
+        if (!notification && !acceptquest /*&& loopNotificationIE*/)
         {
             yield return new WaitForSeconds(intervaloNotificacao);
-
+            /*loopNotificationIE = false;
+            loopNotification = loopNotificationIE;*/
             while (EmailAberto)
                 yield return null;
 
-            if (!notificationActive && !_acceptedQuest)
+            if (!notificationActive && !_acceptedQuest && loopNotification)
                 MostrarNotificacao();
         }
     }
@@ -150,10 +153,19 @@ public class MissaoNotificacao : MonoBehaviour
             StopCoroutine(rotinaExpirar);
             rotinaExpirar = null;
         }
+        StopCoroutine(LoopNotificacoes());
         painelNotificacao.SetActive(false);
         notificationActive = false;
+        StartCoroutine(CanLoopNotification());
     }
-
+    IEnumerator CanLoopNotification()
+    {
+        bool loopNotificationIE = false;
+        loopNotification = loopNotificationIE;
+        yield return new WaitForSeconds(5);
+        loopNotificationIE = true;
+        loopNotification = loopNotificationIE;
+    }
     void OnAccept()
     {
         makeAnAdvertising.SetActive(true);
@@ -164,17 +176,17 @@ public class MissaoNotificacao : MonoBehaviour
         painelTime.SetActive(true);
         FecharNotificacao();
     }
-    public void AdvertisingLaunch()
+    public void NoAdvertising()
     {
-        StartCoroutine(MissaoRoutine());
+        ShowFeedback($"Não foi criada a propaganda.");
     }
-    IEnumerator MissaoRoutine()
+    public void MissaoRoutine()
     {
-        yield return new WaitForSeconds(MissionTime);
-        empregado.ReleaseEmployee();
-        _config.moneyAtualizated += recompensa;
-        makeAnAdvertising.SetActive(false);
         launchAnAdvertising.SetActive(false);
+        // yield return new WaitForSeconds(MissionTime);
+        empregado.ReleaseEmployee();
+        GameController.Instance.QuestMoney(recompensa);
+        makeAnAdvertising.SetActive(false);
         painelQuest.SetActive(false);
         painelTime.SetActive(false);
         btnAcceptQuestObject.SetActive(true);

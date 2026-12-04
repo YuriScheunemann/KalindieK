@@ -7,8 +7,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     [Header("Money")]
     public float moneyWinPerSecond = 2f;
     public float moneyAtualizated;
-    public float maxMoneyWin = 100f;
-    public float moneyInBank = 0f;
+    public float maxMoneyWin = 100f;   
     public bool newGame = true;
     public bool newGameViews = true;
     public bool newGameUpgrades = true;
@@ -20,17 +19,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newAdvertising = true;
     public bool newGameCutscene = true;
     public bool newGameEmail = true;
-    public bool newGamePatron = true;
-    /* private void OnEnable()
-     {
-         if (newGame == true)
-         {
-             moneyAtualizated = 0f;
-             moneyInBank = 0f;
-             newGame = false;
-            Debug.Log("NEWGAMEFALSE");
-         }
-     }*/
+    public bool newGamePatron = true;  
 
     public void NewGameBtn()
     {

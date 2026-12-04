@@ -9,23 +9,20 @@ using UnityEngine.Events;
 [System.Serializable]
 public class Money
 {
-    public float _moneyAtualizated;
-    public float _moneyInBank;
+    public float _moneyAtualizated;   
     public float _moneyWinPerButtonMax;
     public bool _newGame = true;
     public int postCount;
    // public bool alreadyPublished;
-    public Money(float moneyAtualizated, float moneyInBank, float moneyWinPerButtonMax, bool newGame, int postCount /*bool isAddedToList*/)
+    public Money(float moneyAtualizated, float moneyWinPerButtonMax, bool newGame, int postCount /*bool isAddedToList*/)
     {
-        _moneyAtualizated = moneyAtualizated;
-        _moneyInBank = moneyInBank;
+        _moneyAtualizated = moneyAtualizated;       
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
         _newGame = newGame;
         this.postCount = postCount;
        // this.alreadyPublished = isAddedToList;
     }
-    public float MoneyAtualizated { get => _moneyAtualizated; }
-    public float MoneyInBank { get => _moneyInBank; }
+    public float MoneyAtualizated { get => _moneyAtualizated; }   
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
     public bool NewGame { get => _newGame; }
     public int PostCount { get => postCount; }
@@ -91,8 +88,7 @@ public class GameController : MonoBehaviour
         {
             File.Delete(Application.persistentDataPath + "/money.json");
             activeConfig.newGame = false;
-            activeConfig.moneyAtualizated = 0f;
-            activeConfig.moneyInBank = 0f;
+            activeConfig.moneyAtualizated = 0f;          
             _moneyWinPerButtonMax = 0f;
             postCount = 0;
             SaveMoney();
@@ -114,7 +110,11 @@ public class GameController : MonoBehaviour
         isUpdating = true;     
         UpdateUI();
     }
-
+    public void QuestMoney(float moneyReward)
+    {
+        _moneyWinPerButtonMax += moneyReward;
+        activeConfig.moneyAtualizated += moneyReward;
+    }
     void Update()
     {
         if (!isUpdating || activeConfig == null)
@@ -160,7 +160,7 @@ public class GameController : MonoBehaviour
 
     private void SaveMoney()
     {
-        Money money = new Money(activeConfig.moneyAtualizated, activeConfig.moneyInBank, _moneyWinPerButtonMax, activeConfig.newGame, postCount);
+        Money money = new Money(activeConfig.moneyAtualizated, _moneyWinPerButtonMax, activeConfig.newGame, postCount);
         string json = JsonUtility.ToJson(money);
         string path = Application.persistentDataPath + "/money.json";
         File.WriteAllText(path, json);
@@ -170,8 +170,7 @@ public class GameController : MonoBehaviour
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/money.json");
         Money money = JsonUtility.FromJson<Money>(json);
-        activeConfig.moneyAtualizated = money.MoneyAtualizated;
-        activeConfig.moneyInBank = money.MoneyInBank;
+        activeConfig.moneyAtualizated = money.MoneyAtualizated;       
         _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
         activeConfig.newGame = money.NewGame;
         postCount = money.postCount;

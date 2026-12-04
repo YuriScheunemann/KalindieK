@@ -9,68 +9,59 @@ public class BotaoAntivirus : MonoBehaviour
     public GameObject tutorialPanel;
     public TMP_Text tutorialText;
     public GameObject antivirusGroup;
-
+    [SerializeField] private GameObject virusObjectMiniGame;
     public AntivirusMinigame minigame;
-
-    [SerializeField] private AudioSource listener;
-    [SerializeField] private AudioClip clickSound;
-
     private bool tutorialActive = false;
-
+    private bool oneTimeTutorial = false;
     // =========================================================
     // CLIQUE NO BOTÃO
     // =========================================================
 
     public void StartFlow()
     {
-        if (listener != null && clickSound != null)
-            listener.PlayOneShot(clickSound);
-
-        // Evita abrir o tutorial de novo enquanto ele já está rodando
-        if (tutorialActive)
-            return;
-
         if (VirusEventManager.Instance == null)
             return;
 
         if (!VirusEventManager.Instance.virusActive)
         {
-            Debug.Log("Sem vírus ativo");
             return;
+        }        
+        if (!tutorialActive)
+        {
+            GameState.Instance.StartAntivirusTreatment();
+            tutorialPanel.SetActive(true);
+            tutorialText.text =
+                "<line-height=400%><b>ENCONTRE O NÚMERO CORRETO\n" +
+                "PRESSIONE E PARA PULAR</b></line-height>";
+            tutorialActive = true; 
+            StopAllCoroutines();
+            StartCoroutine(TutorialTimer());
         }
-
-        // Desliga o vírus atual
-        GameState.Instance.StartAntivirusTreatment();
-
-        tutorialPanel.SetActive(true);
-
-        tutorialText.text =
-            "<line-height=400%><b>ENCONTRE O NÚMERO CORRETO\n" +
-            "USE AS SETAS PARA NAVEGAR\n" +
-            "PRESSIONE ENTER PARA CONFIRMAR\n" +
-            "PRESSIONE E PARA PULAR</b></line-height>";
-
-        tutorialActive = true;
-
-        StopAllCoroutines();
-        StartCoroutine(TutorialTimer());
+        else
+        {
+            GameState.Instance.StartAntivirusTreatment(); 
+            StopAllCoroutines();
+            StartGame();
+        }
+       
     }
 
     void Update()
     {
-        if (!tutorialActive)
+        if (tutorialActive && oneTimeTutorial)
             return;
 
         if (Input.GetKeyDown(KeyCode.E))
         {
             SkipTutorial();
+            oneTimeTutorial = true;
         }
     }
 
     IEnumerator TutorialTimer()
     {
-        yield return new WaitForSeconds(20f);
-
+        yield return new WaitForSeconds(8f);
+        oneTimeTutorial = true;
         StartGame();
     }
 
@@ -83,14 +74,10 @@ public class BotaoAntivirus : MonoBehaviour
 
     void StartGame()
     {
-        tutorialActive = false;
-
+        oneTimeTutorial = true;
         tutorialPanel.SetActive(false);
-
         antivirusGroup.SetActive(true);
-
         minigame.StartMinigame();
-
-        Debug.Log("Minigame iniciado");
+        virusObjectMiniGame.SetActive(true);
     }
 }

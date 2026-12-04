@@ -22,7 +22,7 @@ public class PatronTimeLeft : MonoBehaviour
     }
     private IEnumerator timePass()
     {
-        while (missaoNotificacao.timeToDo > 0)
+        while (missaoNotificacao.timeToDo > 0 && missaoNotificacao.IsQuestAccepted())
         {
             missaoNotificacao.timeToDo -= Time.deltaTime;
             _timeLeftTxt.text = missaoNotificacao.timeToDo.ToString("F0") + " tempo para concluir a comissão de patrocínio";

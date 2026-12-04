@@ -67,9 +67,6 @@ public class AntivirusMinigame : MonoBehaviour
         {
             cells[i].SetMinigame(this, i);
         }
-
-        Debug.Log("Cells: " + cells.Count);
-        Debug.Log("Columns: " + columns);
     }
 
     void StartGame()
@@ -98,10 +95,6 @@ public class AntivirusMinigame : MonoBehaviour
         if (timeLeft <= 0)
         {
             active = false;
-
-            Debug.Log(
-                "ANTIVIRUS: tempo acabou!"
-            );
 
             if (GameState.Instance != null)
             {
@@ -238,15 +231,19 @@ public class AntivirusMinigame : MonoBehaviour
         popupText.text =
             "ACESSO LIBERADO";
 
-        yield return new WaitForSeconds(
-            2.5f
-        );
+        yield return new WaitForSeconds(2.5f);
 
         antivirusGroup.SetActive(false);
 
         popupAcerto.SetActive(false);
 
         sistemaSeguroPanel.SetActive(true);
+        StartCoroutine(DesactiveSuccesPainel());
+    }
+    IEnumerator DesactiveSuccesPainel()
+    {
+        yield return new WaitForSeconds(2f);
+        sistemaSeguroPanel.SetActive(false);
     }
 public void HoverCell(int index)
 {

@@ -44,6 +44,7 @@ public class Empregado : MonoBehaviour
     public float feedbackDuration = 2f;
 
     [SerializeField] private PostsMoneyScriptableObjects _config;
+    [SerializeField] private MissaoNotificacao _missionNotification;
     private bool _canSave = true;
     [SerializeField] private GameObject btnBuy;
     void Start()
@@ -52,7 +53,7 @@ public class Empregado : MonoBehaviour
             LoadAdvertising();
         else
         {
-            File.Delete(Application.persistentDataPath + "/advertising.json");            
+            File.Delete(Application.persistentDataPath + "/advertising.json");
         }
         UpdateUI();
 
@@ -63,11 +64,11 @@ public class Empregado : MonoBehaviour
     {
         _config.newAdvertising = false;
     }
-   /* private void Update()
-    {
-        if (_canSave)
-            StartCoroutine(SaveIE());
-    }*/
+    /* private void Update()
+     {
+         if (_canSave)
+             StartCoroutine(SaveIE());
+     }*/
     public bool HasFreeEmployee()
     {
         return busyEmployees < totalEmployees;
@@ -88,10 +89,16 @@ public class Empregado : MonoBehaviour
 
         return false;
     }
+    public void CanReleaseAdvertising()
+    {
+        if (busyEmployees >= totalEmployees)
+            _missionNotification.NoAdvertising();           
+        else        
+            _missionNotification.MissaoRoutine();    
 
+    }
     public void ReleaseEmployee()
     {
-
         if (busyEmployees < 0)
             busyEmployees = 0;
 
@@ -99,7 +106,7 @@ public class Empregado : MonoBehaviour
         {
             busyEmployees++;
             SaveAdvertising();
-        }           
+        }
 
         else if (busyEmployees > totalEmployees)
             busyEmployees = totalEmployees;
@@ -134,7 +141,7 @@ public class Empregado : MonoBehaviour
             "Você comprou um empregado!"
         );
 
-       
+
 
         // =====================================================
         // PRIMEIRO EVENTO DO VÍRUS
@@ -146,10 +153,6 @@ public class Empregado : MonoBehaviour
         )
         {
             virusTriggered = true;
-
-            Debug.Log(
-                "EVENTO DO VÍRUS DISPARADO!"
-            );
 
             if (GameState.Instance != null)
             {
@@ -199,15 +202,15 @@ public class Empregado : MonoBehaviour
 
         feedbackText.text = "";
     }
-   /* IEnumerator SaveIE()
-    {
-        bool _canSaveIE = false;
-        _canSave = _canSaveIE;
-        SaveAdvertising();
-        yield return new WaitForSeconds(10f);
-        _canSaveIE = true;
-        _canSave = _canSaveIE;
-    }*/
+    /* IEnumerator SaveIE()
+     {
+         bool _canSaveIE = false;
+         _canSave = _canSaveIE;
+         SaveAdvertising();
+         yield return new WaitForSeconds(10f);
+         _canSaveIE = true;
+         _canSave = _canSaveIE;
+     }*/
     void SaveAdvertising()
     {
         Advertising advertising = new Advertising(totalEmployees, busyEmployees, employeePrice, _config.newAdvertising);
