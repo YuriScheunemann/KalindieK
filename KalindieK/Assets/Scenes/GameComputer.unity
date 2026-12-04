@@ -10034,7 +10034,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &751715695
 RectTransform:
   m_ObjectHideFlags: 0
@@ -23122,9 +23122,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "Aqui voce pode comprar melhorias de visibilidade de EMPRESA\nComo qualquer
-    um, voc\xEA tambem quer crescer.\nEnt\xE3o vamos la. Clique aqui e veja a magica
-    acontecer"
+  m_text: "Aqui voc\xEA pode comprar melhorias para o seu site\nComo qualquer um,
+    voc\xEA tambem quer crescer.\nEnt\xE3o vamos l\xE1. Clique aqui e veja a m\xE1gica
+    acontecer."
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -23192,7 +23192,7 @@ MonoBehaviour:
   m_margin: {x: 0, y: 0, z: -1673.8665, w: -813.9498}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
-  m_hasFontAssetChanged: 1
+  m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
 --- !u!222 &1973719914
