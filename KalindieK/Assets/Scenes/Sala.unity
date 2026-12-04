@@ -474,9 +474,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "4KTiledGroundTexture\n \n\nAddressableAssetData \n\n\nMini First Person
-    Controller\n\n\nDotween\n\n\nQuickOutline \n\n\nVHS_Effect-main\n\n\nVolumetric
-    Light\n\n\n WorldSkies\n\n\nCNN\n\n\nJeannie Novak Obrigadoo"
+  m_text: "Cr\xE9ditos: \nAssets de terceiros:\n\nWello Soft\n\nAwessets\n\nDemigiant\n\nLowlyPoly\n\nDarcy
+    Studios\n\nSimi Canari\n\nChris Nolet\n\nPULSAR BYTES\n\n\nAgrade\xE7imento:\n\nJeannie
+    Novak Obrigado"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
