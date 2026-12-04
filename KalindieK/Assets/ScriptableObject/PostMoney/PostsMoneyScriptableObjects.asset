@@ -16,15 +16,15 @@ MonoBehaviour:
   moneyAtualizated: 62.5
   maxMoneyWin: 0
   moneyInBank: 0
-  newGame: 0
-  newGameViews: 0
-  newGameUpgrades: 0
-  newGameImages: 0
-  newGameAvaliation: 0
-  newGameComments: 0
-  newGameLoadPost: 0
-  newGameQuest: 0
+  newGame: 1
+  newGameViews: 1
+  newGameUpgrades: 1
+  newGameImages: 1
+  newGameAvaliation: 1
+  newGameComments: 1
+  newGameLoadPost: 1
+  newGameQuest: 1
   newAdvertising: 1
   newGameCutscene: 1
-  newGameEmail: 0
-  newGamePatron: 0
+  newGameEmail: 1
+  newGamePatron: 1

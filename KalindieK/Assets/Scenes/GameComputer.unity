@@ -19390,21 +19390,6 @@ MonoBehaviour:
   closePanel: {fileID: 0}
   listener: {fileID: 808547407}
   clickSound: {fileID: 8300000, guid: 32d201e7251ca5a45801bd15409593ce, type: 3}
---- !u!114 &1470985196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1095525468}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 82170511f06ae22489aecf3043d4dca2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PatronActivation
-  missaoNotificacao: {fileID: 1855441046}
-  patronPanel: {fileID: 1017402894}
-  patronActivationButton: {fileID: 0}
 --- !u!1 &1475689152
 GameObject:
   m_ObjectHideFlags: 0
@@ -23051,6 +23036,7 @@ MonoBehaviour:
   launchAnAdvertising: {fileID: 467606365}
   painelQuest: {fileID: 990509434}
   painelTime: {fileID: 774314479}
+  openpainelQuestBtn: {fileID: 1602112413}
 --- !u!4 &1855441047
 Transform:
   m_ObjectHideFlags: 0
@@ -26986,7 +26972,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6669428650691596573, guid: 3a99efb55b022c64d870d80ec0d1a418, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6669428650691596573, guid: 3a99efb55b022c64d870d80ec0d1a418, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -27003,7 +26989,7 @@ PrefabInstance:
     - target: {fileID: 6669428650691596573, guid: 3a99efb55b022c64d870d80ec0d1a418, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1470985196}
+      objectReference: {fileID: 0}
     - target: {fileID: 6669428650691596573, guid: 3a99efb55b022c64d870d80ec0d1a418, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
@@ -27047,9 +27033,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3999427196277314533, guid: 3a99efb55b022c64d870d80ec0d1a418, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1470985191}
-    - targetCorrespondingSourceObject: {fileID: 3999427196277314533, guid: 3a99efb55b022c64d870d80ec0d1a418, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1470985196}
   m_SourcePrefab: {fileID: 100100000, guid: 3a99efb55b022c64d870d80ec0d1a418, type: 3}
 --- !u!224 &4329156235023339130
 RectTransform:

@@ -69,6 +69,7 @@ public class MissaoNotificacao : MonoBehaviour
     [SerializeField] private GameObject launchAnAdvertising;
     [SerializeField] private GameObject painelQuest;
     [SerializeField] private GameObject painelTime;
+    [SerializeField] private GameObject openpainelQuestBtn;
     bool _acceptedQuest = false;
     bool buyBtn = true;
     bool launchBtn = true;
@@ -94,9 +95,6 @@ public class MissaoNotificacao : MonoBehaviour
 
     void Update()
     {
-        // se o player abrir o email com a notificação na tela, ela some
-        /*if (notificacaoAtiva && EmailAberto)
-            FecharNotificacao();*/
         if (!notificationActive && !_acceptedQuest)
             StartCoroutine(LoopNotificacoes());
         if (_canSave)
@@ -111,11 +109,9 @@ public class MissaoNotificacao : MonoBehaviour
         {
             yield return new WaitForSeconds(intervaloNotificacao);
 
-            // espera o player sair do email antes de mostrar
             while (EmailAberto)
                 yield return null;
 
-            // Não empilha notificações
             if (!notificationActive && !_acceptedQuest)
                 MostrarNotificacao();
         }
@@ -129,7 +125,7 @@ public class MissaoNotificacao : MonoBehaviour
         painelNotificacao.SetActive(true);
 
         if (textoNotificacao != null)
-            textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda em ({MissionTime:F0}s) e ganhe ${recompensa:F0}";
+            textoNotificacao.text = $"Nova missão! Faça e envie uma propaganda para ganhar ${recompensa:F0}"; //$"Nova missão! Faça e envie uma propaganda em ({MissionTime:F0}s) e ganhe ${recompensa:F0}";
 
         questText.text = textoNotificacao.text;
         if (timeToAccept > 0 && !_acceptedQuest)
@@ -159,16 +155,14 @@ public class MissaoNotificacao : MonoBehaviour
     }
 
     void OnAccept()
-    {   
-        /* if (empregado.TryUseEmployee())
-         {*/
+    {
         makeAnAdvertising.SetActive(true);
         launchAnAdvertising.SetActive(true);
-        painelQuest.SetActive(true);        
+        painelQuest.SetActive(true);
         btnAcceptQuestObject.SetActive(false);
         _acceptedQuest = true;
         painelTime.SetActive(true);
-        FecharNotificacao();       
+        FecharNotificacao();
     }
     public void AdvertisingLaunch()
     {
@@ -214,6 +208,7 @@ public class MissaoNotificacao : MonoBehaviour
         launchAnAdvertising.SetActive(false);
         btnAcceptQuestObject.SetActive(true);
         painelQuest.SetActive(false);
+        openpainelQuestBtn.SetActive(false);
     }
     private IEnumerator SaveCoroutine()
     {
@@ -234,7 +229,7 @@ public class MissaoNotificacao : MonoBehaviour
     private void PatronLoad()
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/patron.json");
-        MissionPatron missionPatron = JsonUtility.FromJson<MissionPatron>(json);       
+        MissionPatron missionPatron = JsonUtility.FromJson<MissionPatron>(json);
         _config.newGamePatron = missionPatron.NewGamePatron;
         notificationActive = missionPatron.NotificationActive;
         launchBtn = missionPatron.LaunchBtn;
@@ -243,8 +238,8 @@ public class MissaoNotificacao : MonoBehaviour
         timeToDo = missionPatron.LeftTime;
         textoNotificacao.text = missionPatron.QuestTxt;
         questText.text = missionPatron.QuestTxt;
-        timeToAccept = missionPatron.TimeToAcceptQuest;       
-        painelNotificacao.SetActive(notificationActive);        
+        timeToAccept = missionPatron.TimeToAcceptQuest;
+        painelNotificacao.SetActive(notificationActive);
         painelQuest.SetActive(_acceptedQuest);
         makeAnAdvertising.SetActive(buyBtn);
         painelTime.SetActive(_acceptedQuest);
