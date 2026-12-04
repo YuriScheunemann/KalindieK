@@ -3,7 +3,24 @@ using TMPro;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine.UI;
+using System.IO;
 
+[System.Serializable]
+public class MiniGameStarted
+{
+    public bool miniGameActived;
+    public string target;
+    public float timeLeft;
+    public MiniGameStarted(bool tutorialActive, string target, float timeLeft)
+    {
+        this.miniGameActived = tutorialActive;
+        this.target = target;
+        this.timeLeft = timeLeft;
+    }
+    public bool MiniGameActived { get => miniGameActived; }
+    public string Target { get => target; }
+    public float TimeLeft { get => timeLeft; }
+}
 public class AntivirusMinigame : MonoBehaviour
 {
     [Header("Panels")]
@@ -29,10 +46,17 @@ public class AntivirusMinigame : MonoBehaviour
     [Header("Game")]
     public float timeLeft = 30f;
     public float updateInterval = 0.5f;
+    [Header("References")]
+    BotaoAntivirus btnAntiVirus;
 
     private string target;
-    private bool active;
-
+    private bool active = false;
+    private bool _canSaveTime;
+    private void Start()
+    {
+        if (File.Exists(Application.persistentDataPath + "/virusminigame.json"))
+            LoadMiniGame();
+    }
     public void StartMinigame()
     {
         StopAllCoroutines();
@@ -71,9 +95,11 @@ public class AntivirusMinigame : MonoBehaviour
 
     void StartGame()
     {
-        timeLeft = 30f;
-
-        GenerateTarget();
+        if (!active) 
+        {
+            timeLeft = 30f;
+            GenerateTarget();
+        }     
 
         FillGrid();
 
@@ -88,6 +114,8 @@ public class AntivirusMinigame : MonoBehaviour
             return;
 
         timeLeft -= Time.deltaTime;
+        if(_canSaveTime)
+            StartCoroutine(SaveTime());
 
         timerText.text =
             Mathf.Ceil(timeLeft).ToString();
@@ -103,7 +131,15 @@ public class AntivirusMinigame : MonoBehaviour
             }
         }
     }
-
+    IEnumerator SaveTime()
+    {
+        bool canSave = false;
+        _canSaveTime = canSave; 
+        SaveMiniGame();
+        yield return new WaitForSeconds(5f);
+        canSave = false;
+        _canSaveTime = canSave;
+    }
     void SelectCell(int index)
     {
         if (cells.Count == 0)
@@ -154,7 +190,7 @@ public class AntivirusMinigame : MonoBehaviour
         if (value == target)
         {
             active = false;
-
+            SaveMiniGame();
             if (GameState.Instance != null)
             {
                 GameState.Instance
@@ -186,6 +222,7 @@ public class AntivirusMinigame : MonoBehaviour
             ).ToString();
 
         targetText.text = target;
+        SaveMiniGame();
     }
 
     void FillGrid()
@@ -245,17 +282,35 @@ public class AntivirusMinigame : MonoBehaviour
         yield return new WaitForSeconds(2f);
         sistemaSeguroPanel.SetActive(false);
     }
-public void HoverCell(int index)
-{
-    if (!active)
-        return;
+    public void HoverCell(int index)
+    {
+        if (!active)
+            return;
 
-    if (index < 0 || index >= cells.Count)
-        return;
+        if (index < 0 || index >= cells.Count)
+            return;
 
-    if (index == selectedIndex)
-        return;
+        if (index == selectedIndex)
+            return;
 
-    SelectCell(index);
-}
+        SelectCell(index);
+    }
+    private void SaveMiniGame()
+    {
+        MiniGameStarted miniGameStarted = new MiniGameStarted(active, target, timeLeft);
+        string json = JsonUtility.ToJson(miniGameStarted);
+        string path = Application.persistentDataPath + "/virusminigame.json";
+        File.WriteAllText(path, json);
+    }
+
+    private void LoadMiniGame()
+    {
+        string json = File.ReadAllText(Application.persistentDataPath + "/virusminigame.json");
+        MiniGameStarted miniGameStarted = JsonUtility.FromJson<MiniGameStarted>(json);
+        active = miniGameStarted.miniGameActived;
+        target = miniGameStarted.target;
+        timeLeft = miniGameStarted.timeLeft;
+        if (active == true)
+            btnAntiVirus.ActiveminigameLoad();
+    }
 }

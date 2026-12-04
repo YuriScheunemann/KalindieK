@@ -20,7 +20,7 @@ public class PostsMoneyScriptableObjects : ScriptableObject
     public bool newGameCutscene = true;
     public bool newGameEmail = true;
     public bool newGamePatron = true;  
-
+    public bool newGameMiniGameVirus = true;
     public void NewGameBtn()
     {
         newGame = true;
@@ -35,8 +35,10 @@ public class PostsMoneyScriptableObjects : ScriptableObject
         newGameCutscene = true;
         newGameEmail = true;
         newGamePatron = true;
+        newGameMiniGameVirus = true;
         File.Delete(Application.persistentDataPath + "/patron.json");
         File.Delete(Application.persistentDataPath + "/quest.json");
         File.Delete(Application.persistentDataPath + "/upgrades.json");
+        File.Delete(Application.persistentDataPath + "/virusminigame.json");
     }
 }

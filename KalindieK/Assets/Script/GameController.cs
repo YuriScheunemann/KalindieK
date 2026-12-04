@@ -1,6 +1,3 @@
-using NUnit.Framework;
-using System.Collections;
-using System.Collections.Generic;
 using System.IO;
 using TMPro;
 using UnityEngine;
@@ -13,37 +10,24 @@ public class Money
     public float _moneyWinPerButtonMax;
     public bool _newGame = true;
     public int postCount;
-   // public bool alreadyPublished;
-    public Money(float moneyAtualizated, float moneyWinPerButtonMax, bool newGame, int postCount /*bool isAddedToList*/)
+  
+    public Money(float moneyAtualizated, float moneyWinPerButtonMax, bool newGame, int postCount )
     {
         _moneyAtualizated = moneyAtualizated;       
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
         _newGame = newGame;
-        this.postCount = postCount;
-       // this.alreadyPublished = isAddedToList;
+        this.postCount = postCount;       
     }
     public float MoneyAtualizated { get => _moneyAtualizated; }   
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
     public bool NewGame { get => _newGame; }
-    public int PostCount { get => postCount; }
-    //public bool IsAddedToList { get => alreadyPublished; }
+    public int PostCount { get => postCount; }   
 }
 
 public class GameController : MonoBehaviour
 {
     public static GameController Instance;
     [SerializeField] private PostAddictionInScroller postAddictionInScroller;
-
-    /*[Header("  DAY SYSTEM  ")]
-
-   /* [Range(1, 999)]
-    public int day = 1;
-
-    [Range(0, 23)]
-    public int hour = 8;
-
-    [Range(0, 59)]
-    public int minute = 0;*/
 
     public string locationName = "Escritório";
 
@@ -173,19 +157,9 @@ public class GameController : MonoBehaviour
         activeConfig.moneyAtualizated = money.MoneyAtualizated;       
         _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
         activeConfig.newGame = money.NewGame;
-        postCount = money.postCount;
-       // alreadyPublished = money.IsAddedToList;
+        postCount = money.postCount;      
         UpdateUI();
-    }
-    /*public string GetDay()
-    {
-        return $"DIA {day}";
-    }
-
-    public string GetTime()
-    {
-        return $"{hour:00}:{minute:00}";
-    }*/
+    }  
 
     public string GetLocation()
     {
