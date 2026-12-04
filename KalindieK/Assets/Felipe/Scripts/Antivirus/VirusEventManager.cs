@@ -30,12 +30,7 @@ public class VirusEventManager : MonoBehaviour
     public void StartVirus()
     {
         virusActive = true;
-
-        Debug.Log("================================");
-        Debug.Log("VIRUS INICIADO");
-        Debug.Log("CHAMANDO OnVirusStart");
-        Debug.Log("================================");
-
+             
         OnVirusStart?.Invoke();
     }
 
@@ -46,9 +41,6 @@ public class VirusEventManager : MonoBehaviour
     public void EndVirus()
     {
         virusActive = false;
-
-        Debug.Log("VIRUS FINALIZADO");
-
         OnVirusEnd?.Invoke();
     }
 }

@@ -182,8 +182,7 @@ public class MissaoNotificacao : MonoBehaviour
     }
     public void MissaoRoutine()
     {
-        launchAnAdvertising.SetActive(false);
-        // yield return new WaitForSeconds(MissionTime);
+        launchAnAdvertising.SetActive(false);        
         empregado.ReleaseEmployee();
         GameController.Instance.QuestMoney(recompensa);
         makeAnAdvertising.SetActive(false);

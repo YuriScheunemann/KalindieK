@@ -2,23 +2,37 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using System.Collections;
 using TMPro;
+using UnityEngine.UI;
+using System.IO;
 
+[System.Serializable]
+public class HaveGameOver
+{
+    public bool haveGameOver = true;
+    public HaveGameOver(bool haveGameOver)
+    {
+        this.haveGameOver = haveGameOver;
+    }
+    public bool HavegameOver { get => haveGameOver; }
+}
 public class GameOverController : MonoBehaviour
 {
     public TextMeshProUGUI gameOverText;
     public AudioSource typingAudio;
-
+    [SerializeField] private Image BackGroundGameOverTxt;
     [Header("Config")]
     public float typingSpeed = 0.03f;
     public float fadeDuration = 1.5f;
     [Header("Audio Tuning")]
-public float minTimeBetweenSounds = 0.07f; // Tempo mínimo entre um bip e outro
-private float lastSoundTime;
-
+    public float minTimeBetweenSounds = 0.07f; // Tempo mínimo entre um bip e outro
+    private float lastSoundTime;
+    [SerializeField] private PostsMoneyScriptableObjects _config;
     void Start()
-{
-    StartCoroutine(GameOverFlow());
-}
+    {
+        StartCoroutine(GameOverFlow());
+        _config.haveGameOver = true;
+        SavegameOver();
+    }
 
     IEnumerator GameOverFlow()
     {
@@ -40,29 +54,29 @@ private float lastSoundTime;
 
         yield return StartCoroutine(FadeText(1, 0, fadeDuration));
 
-        yield return SceneManager.LoadSceneAsync("TesteJogo");
+        yield return SceneManager.LoadSceneAsync("Menu");
 
     }
-IEnumerator TypeText(string text)
-{
-    gameOverText.text = "";
-
-    foreach (char c in text)
+    IEnumerator TypeText(string text)
     {
-        gameOverText.text += c;
+        gameOverText.text = "";
 
-        if (c != ' ' && typingAudio != null)
+        foreach (char c in text)
         {
-            if (Time.time - lastSoundTime >= minTimeBetweenSounds)
-            {
-                typingAudio.PlayOneShot(typingAudio.clip);
-                lastSoundTime = Time.time;
-            }
-        }
+            gameOverText.text += c;
 
-        yield return new WaitForSeconds(typingSpeed);
+            if (c != ' ' && typingAudio != null)
+            {
+                if (Time.time - lastSoundTime >= minTimeBetweenSounds)
+                {
+                    typingAudio.PlayOneShot(typingAudio.clip);
+                    lastSoundTime = Time.time;
+                }
+            }
+
+            yield return new WaitForSeconds(typingSpeed);
+        }
     }
-}
     IEnumerator FadeText(float start, float end, float duration)
     {
         float t = 0;
@@ -85,5 +99,16 @@ IEnumerator TypeText(string text)
         Color c = gameOverText.color;
         c.a = a;
         gameOverText.color = c;
+
+        Color background = BackGroundGameOverTxt.color;
+        background.a = a;
+        BackGroundGameOverTxt.color = background;
+    }
+    void SavegameOver()
+    {
+        HaveGameOver haveGameOver = new HaveGameOver(_config.haveGameOver);
+        string json = JsonUtility.ToJson(haveGameOver);
+        string path = Application.persistentDataPath + "/gameOver.json";
+        File.WriteAllText(path, json);
     }
 }

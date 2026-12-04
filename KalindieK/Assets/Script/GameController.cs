@@ -6,22 +6,22 @@ using UnityEngine.Events;
 [System.Serializable]
 public class Money
 {
-    public float _moneyAtualizated;   
+    public float _moneyAtualizated;
     public float _moneyWinPerButtonMax;
     public bool _newGame = true;
     public int postCount;
-  
-    public Money(float moneyAtualizated, float moneyWinPerButtonMax, bool newGame, int postCount )
+
+    public Money(float moneyAtualizated, float moneyWinPerButtonMax, bool newGame, int postCount)
     {
-        _moneyAtualizated = moneyAtualizated;       
+        _moneyAtualizated = moneyAtualizated;
         _moneyWinPerButtonMax = moneyWinPerButtonMax;
         _newGame = newGame;
-        this.postCount = postCount;       
+        this.postCount = postCount;
     }
-    public float MoneyAtualizated { get => _moneyAtualizated; }   
+    public float MoneyAtualizated { get => _moneyAtualizated; }
     public float MoneyWinPerButtonMax { get => _moneyWinPerButtonMax; }
     public bool NewGame { get => _newGame; }
-    public int PostCount { get => postCount; }   
+    public int PostCount { get => postCount; }
 }
 
 public class GameController : MonoBehaviour
@@ -71,8 +71,9 @@ public class GameController : MonoBehaviour
         if (activeConfig.newGame)
         {
             File.Delete(Application.persistentDataPath + "/money.json");
+            File.Delete(Application.persistentDataPath + "/gameOver.json");
             activeConfig.newGame = false;
-            activeConfig.moneyAtualizated = 0f;          
+            activeConfig.moneyAtualizated = 0f;
             _moneyWinPerButtonMax = 0f;
             postCount = 0;
             SaveMoney();
@@ -80,18 +81,34 @@ public class GameController : MonoBehaviour
         else
         {
             if (File.Exists(Application.persistentDataPath + "/money.json"))
-                LoadMoney();                          
-            
+                LoadMoney();
+
             else
-                SaveMoney();        
+                SaveMoney();
+
+            if (File.Exists(Application.persistentDataPath + "/gameOver.json"))
+            {
+                _moneyWinPerButtonMax = _moneyWinPerButtonMax / 2;
+                activeConfig.moneyAtualizated = activeConfig.moneyAtualizated / 2;
+                UpdateUI();
+            }
         }
         UpdateUI();
     }
     public void StartUpdating(float moneyWinPerButton)
     {
-        if (activeConfig == null) return;     
-        _moneyWinPerButtonMax += moneyWinPerButton;
-        isUpdating = true;     
+        if (activeConfig == null) return;
+
+        if (postCount <= 10)
+            _moneyWinPerButtonMax += moneyWinPerButton;
+        else if (postCount > 10 && postCount <= 20)
+            _moneyWinPerButtonMax += moneyWinPerButton * 2;
+        else if (postCount > 20 && postCount <= 30)
+            _moneyWinPerButtonMax += moneyWinPerButton * 4;
+        else if (postCount > 30 && postCount <= 40)
+            _moneyWinPerButtonMax += moneyWinPerButton * 8;
+
+        isUpdating = true;
         UpdateUI();
     }
     public void QuestMoney(float moneyReward)
@@ -113,11 +130,11 @@ public class GameController : MonoBehaviour
         else if (activeConfig.moneyAtualizated >= _moneyWinPerButtonMax)
         {
             isUpdating = false;
-            postAddictionInScroller.AddPostInScroller();          
-            activeConfig.moneyAtualizated = _moneyWinPerButtonMax;           
+            postAddictionInScroller.AddPostInScroller();
+            activeConfig.moneyAtualizated = _moneyWinPerButtonMax;
             SaveMoney();
         }
-    }   
+    }
     public void UpdateUI()
     {
         if (moneyValuetxt != null && activeConfig != null)
@@ -154,12 +171,12 @@ public class GameController : MonoBehaviour
     {
         string json = File.ReadAllText(Application.persistentDataPath + "/money.json");
         Money money = JsonUtility.FromJson<Money>(json);
-        activeConfig.moneyAtualizated = money.MoneyAtualizated;       
+        activeConfig.moneyAtualizated = money.MoneyAtualizated;
         _moneyWinPerButtonMax = money.MoneyWinPerButtonMax;
         activeConfig.newGame = money.NewGame;
-        postCount = money.postCount;      
+        postCount = money.postCount;
         UpdateUI();
-    }  
+    }
 
     public string GetLocation()
     {

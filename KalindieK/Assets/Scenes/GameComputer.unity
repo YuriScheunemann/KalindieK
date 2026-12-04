@@ -11357,6 +11357,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 849254880}
     - target: {fileID: 8208107458803895681, guid: 588d2d252d6460940b8c5fc3c732d44d, type: 3}
+      propertyPath: _config
+      value: 
+      objectReference: {fileID: 11400000, guid: 5274b066ecaf48245ad2a864b6ea8abe, type: 2}
+    - target: {fileID: 8208107458803895681, guid: 588d2d252d6460940b8c5fc3c732d44d, type: 3}
       propertyPath: listener
       value: 
       objectReference: {fileID: 808547407}
