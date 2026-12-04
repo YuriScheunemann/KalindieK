@@ -12,13 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bddd4bac3d1d49e43ba2dde301a88043, type: 3}
   m_Name: Dialogo4
   m_EditorClassIdentifier: Assembly-CSharp::ComputerDialogueSO
-  mensagemInicial: enquanto isso vou tentar achar alguem que queira nos patrocinar,
-    ja imaginou?
+  mensagemInicial: "Enquanto isso vou tentar achar alguem que queira nos patrocinar,
+    j\xE1 imaginou?"
   imagemInicial: {fileID: 0}
   opcao1:
-    textoBotao: "fa\xE7a isso mesmo"
-    resposta: "Alias vou te mandar o que voc\xEA precisa fazer pra deixar simples
-      teu trabalho"
+    textoBotao: "Fa\xE7a isso mesmo"
+    resposta: "Ali\xE1s vou te mandar o que voc\xEA precisa fazer pra deixar simples
+      teu trabalho."
     imagemResposta: {fileID: 0}
     audioResposta: {fileID: 0}
     proximoDialogo: {fileID: 0}

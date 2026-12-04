@@ -15,7 +15,7 @@ MonoBehaviour:
   mensagemInicial: ....
   imagemInicial: {fileID: 0}
   opcao1:
-    textoBotao: "caramba, como que voc\xEA conseguiu acabar com o projeto em menos
+    textoBotao: "Caramba, como que voc\xEA conseguiu acabar com o projeto em menos
       de uma tarde?"
     resposta: eii eu to tentando trabalhar ta? volta daqui a pouco, eu consigo arrumar.
     imagemResposta: {fileID: 0}

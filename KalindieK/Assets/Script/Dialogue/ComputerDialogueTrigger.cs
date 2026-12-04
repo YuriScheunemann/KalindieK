@@ -25,15 +25,12 @@ public class ComputerDialogueTrigger : MonoBehaviour
     public void LiberarConversa()
     {
         conversaLiberada = true;
-
-        Debug.Log("Conversa do computador liberada!");
     }
 
     public void AbrirConversa()
     {
         if (!conversaLiberada)
         {
-            Debug.Log("Essa conversa ainda não está liberada.");
             return;
         }
 

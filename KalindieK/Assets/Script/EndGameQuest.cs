@@ -238,8 +238,6 @@ public class EndGameQuest : MonoBehaviour
 
             if (botaoFinal != null)
                 botaoFinal.gameObject.SetActive(true);
-
-            Debug.Log("Condições do final cumpridas!");
         }
     }
 

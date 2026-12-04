@@ -46,7 +46,7 @@ public class ComputerDialogueManager : MonoBehaviour
     [SerializeField] private GameObject prefabMensagemJogador;
 
     [Header("Nomes nos balões")]
-    [SerializeField] private string nomeJogador = "You";
+    [SerializeField] private string nomeJogador = "Você";
     [SerializeField] private string nomeIA = "Pete";
 
     [Header("Tamanho e posição dos balões")]
