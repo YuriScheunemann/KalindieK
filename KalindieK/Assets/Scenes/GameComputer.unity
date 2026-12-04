@@ -20790,7 +20790,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 603277505}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.9999999
+  m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -20865,7 +20865,7 @@ MonoBehaviour:
   totalEmployees: 0
   busyEmployees: 0
   employeePrice: 30
-  priceMultiplier: 1.2
+  addMorePrice: 16
   moneyManager: {fileID: 1346579021}
   employeeText: {fileID: 2137969398}
   priceText: {fileID: 926552117}

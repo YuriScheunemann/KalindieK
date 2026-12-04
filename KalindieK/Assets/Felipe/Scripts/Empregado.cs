@@ -32,7 +32,7 @@ public class Empregado : MonoBehaviour
 
     [Header("Preço")]
     public float employeePrice = 100;
-    public float priceMultiplier = 1.2f;
+    public float addMorePrice = 16;
 
     [Header("Referências")]
     public MoneyManager moneyManager;
@@ -64,11 +64,7 @@ public class Empregado : MonoBehaviour
     {
         _config.newAdvertising = false;
     }
-    /* private void Update()
-     {
-         if (_canSave)
-             StartCoroutine(SaveIE());
-     }*/
+  
     public bool HasFreeEmployee()
     {
         return busyEmployees < totalEmployees;
@@ -118,22 +114,18 @@ public class Empregado : MonoBehaviour
     {
         if (_config.moneyAtualizated < employeePrice)
         {
-            ShowFeedback("Dinheiro insuficiente!");
-
-            //Debug.Log("Dinheiro insuficiente!");
-
+            ShowFeedback("Dinheiro insuficiente!");     
             return;
         }
 
         // =====================================================
         // COMPRA DO EMPREGADO
         // =====================================================
-
-        // moneyManager.SpendMoney(employeePrice);
+       
         GameController.Instance.SpendMoney(employeePrice);
 
         totalEmployees++;
-        employeePrice *= priceMultiplier;
+        employeePrice += addMorePrice;
         btnBuy.SetActive(false);
         UpdateUI();
         SaveAdvertising();
@@ -202,15 +194,7 @@ public class Empregado : MonoBehaviour
 
         feedbackText.text = "";
     }
-    /* IEnumerator SaveIE()
-     {
-         bool _canSaveIE = false;
-         _canSave = _canSaveIE;
-         SaveAdvertising();
-         yield return new WaitForSeconds(10f);
-         _canSaveIE = true;
-         _canSave = _canSaveIE;
-     }*/
+  
     void SaveAdvertising()
     {
         Advertising advertising = new Advertising(totalEmployees, busyEmployees, employeePrice, _config.newAdvertising);
