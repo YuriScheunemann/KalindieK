@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: PostsMoneyScriptableObjects
   m_EditorClassIdentifier: Assembly-CSharp::PostsMoneyScriptableObjects
   moneyWinPerSecond: 2
-  moneyAtualizated: 62.5
+  moneyAtualizated: 0
   maxMoneyWin: 0
-  moneyInBank: 0
   newGame: 1
   newGameViews: 1
   newGameUpgrades: 1
@@ -28,3 +27,5 @@ MonoBehaviour:
   newGameCutscene: 1
   newGameEmail: 1
   newGamePatron: 1
+  newGameMiniGameVirus: 1
+  haveGameOver: 0
